@@ -9,7 +9,7 @@
 - 邀请用户、私人收藏/笔记权限隔离，先做跨用户访问负向测试。
 
 ## P2
-- ADS/OpenAlex 来源映射与凭据接入。
+- ADS/OpenAlex/Semantic Scholar 来源标识映射及入库。
 - 评估开源 embedding，定义标注样本与检索质量基线。
 - 跟进 Starlette TestClient 的 httpx2 迁移，当前警告保留。
 
@@ -18,6 +18,7 @@
 - 二期公开注册、信誉、身份与公开评价，仅一期验证后启动。
 
 ## Blocked
+- 三个 API Secret 尚未创建：GitHub 插件不支持 Secrets API，服务器无写凭据；需所有者在仓库 Actions Secrets 添加。工作流合入 main 后执行真实授权探测。
 - 官方 arXiv API HTTP 403：真实 GA 抓取、真实 v1/v2 入库与论文页面闭环。恢复后运行 scripts/verify_live.py 和 frontend/smoke.spec.ts。
 - AstroZotero 上游许可差异：复用代码前核实；不影响独立实现。
 
@@ -31,3 +32,4 @@
 - 本机前后端 HTTP 与 API 代理均返回 200，空库状态真实。
 - Chromium 真实空结果搜索与移动布局测试通过（1 passed），截图已检查。
 - GitHub 插件同步分支，创建草稿 PR #1；远端 1e1ba47 的 CI 全部通过。
+- 三个文献来源共用查询接口，环境选择与 Secret 替换、请求头认证及脱敏；20 项合成接口契约/凭据保护测试通过，完整回归 26 passed。

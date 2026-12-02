@@ -2,6 +2,12 @@
 
 分支 feat/project-bootstrap，基于 main 9757044。原仓库只有 Apache-2.0 LICENSE；现有后端/前端、迁移、测试、依赖锁和交接文档。尚未打通真实 arXiv 数据闭环，不能将本次交付称为完整 Paper Loop。
 
+## 本次增量：外部 API 凭据封装
+
+继续未合并的 feat/project-bootstrap / PR #1；最新 main 仍只有 LICENSE，本次依赖当前初始化代码，不重建空白骨架。新增 providers.py 统一 ADS/OpenAlex/Semantic Scholar 查询，SecretStr 运行时脱敏、固定 HTTPS 请求头认证、无重定向；provider-probe 仅手动/main/单一 Secret 注入。API 凭据不写 .env。20 项新增契约测试通过；完整回归为 26 passed、1 条既有弃用警告（0.85s）。新增契约使用合成凭据/响应，不是实际授权成功。
+
+真实 Secrets 创建受工具权限阻塞：GitHub 插件不支持 Secrets API，服务器无 GitHub 写凭据。未持久化或通过日志输出用户提供的值；三个服务真实授权尚未验证。操作入口与名称见 docs/api-secrets.md。
+
 ## 已验证
 
 - 项目独立 Python 3.12.16、PostgreSQL 17.12、pgvector 0.8.1；Node 24.22.2。无 sudo / 全局配置变更。

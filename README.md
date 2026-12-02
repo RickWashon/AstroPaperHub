@@ -67,3 +67,7 @@ pytest 使用真实 PostgreSQL，每个数据库用例在事务内回滚；合�
 变更 API 后同时提交生成的 `docs/openapi.json` 和 `frontend/src/api.d.ts`。Python 精确依赖在 `requirements.lock`，前端在 `package-lock.json`。运行数据、日志、浏览器和依赖都在忽略目录；不提交私人论文与凭据。
 
 开发规范：[AGENTS.md](AGENTS.md)；路线图：[PLAN.md](PLAN.md)；实体：[docs/data-model.md](docs/data-model.md)；许可：[docs/licensing.md](docs/licensing.md)。保留仓库既有 Apache-2.0；本次未复制参考项目代码。
+
+## ADS / OpenAlex / Semantic Scholar
+
+已提供可切换的公共元数据查询封装；通过 `APH_METADATA_PROVIDER` 选择来源，三个 API 密钥仅由 GitHub Secrets 注入后端运行环境。创建/替换 Secret、手动连通性探测及当前权限阻塞见 [密钥管理说明](docs/api-secrets.md)。真实凭据不写入 `.env` 或前端；这三个来源尚未接入文献入库/页面，也未完成真实授权验证。

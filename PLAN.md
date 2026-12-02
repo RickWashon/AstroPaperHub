@@ -4,6 +4,7 @@
 
 进行中（外部阻塞）：首个 arXiv GA/CO 元数据 → PostgreSQL → FastAPI → React 真实数据闭环，官方 API 返回 HTTP 403。
 已实现代码：三张核心表、Alembic 首次迁移、CLI 导入、只读查询、React 检索页面、契约生成和自动化测试。验收状态以 NOTES.md / TASKS.md 为准。
+已新增：ADS/OpenAlex/Semantic Scholar 统一查询与 Secrets 工作流；真实 Secret 创建/授权探测待完成，不参与现有入库。
 后续计划：AI、图谱、私人文献库、协作、评阅，均未实现；当前版本不接收私人资料、不提供用户系统。
 
 ## 架构

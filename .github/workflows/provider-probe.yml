@@ -1,0 +1,33 @@
+name: provider-probe
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Public metadata provider to verify
+        type: choice
+        required: true
+        options: [ads, openalex, semantic_scholar]
+permissions:
+  contents: read
+jobs:
+  probe:
+    # Only main branch code can receive production provider credentials.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.lock
+      - run: pip install --no-deps -e .
+      - name: Query selected provider
+        env:
+          APH_METADATA_PROVIDER: ${{ inputs.provider }}
+          ADS_API_KEY: ${{ inputs.provider == 'ads' && secrets.ADS_API_KEY || '' }}
+          OPENALEX_API_KEY: ${{ inputs.provider == 'openalex' && secrets.OPENALEX_API_KEY || '' }}
+          SEMANTIC_SCHOLAR_API_KEY: ${{ inputs.provider == 'semantic_scholar' && secrets.SEMANTIC_SCHOLAR_API_KEY || '' }}
+        run: python scripts/probe_provider.py

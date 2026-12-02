@@ -8,3 +8,5 @@
 - 上游 main 9757044 已有 Apache-2.0，保留。AstroZotero 与其上游 COPYING 分别 GPLv3/AGPLv3，未厘清前不复制代码。
 - 只有真实验收才能进 TASKS Done；合成测试输入只用于单元/数据库行为验证，不作为真实导入证据。
 - 当前服务器命令行 Git 无可用 HTTPS/SSH 写凭据；已连接 GitHub 插件可写。首次同步保留原本地提交分支，文件树核对相同后跟踪远端，未重写主干。
+- 外部服务凭据唯一持久来源为 GitHub Secrets：ADS_API_KEY、OPENALEX_API_KEY、SEMANTIC_SCHOLAR_API_KEY。运行时环境注入、SecretStr 脱敏、固定 HTTPS 端点与请求头认证；不读取数据库 .env。
+- 文献来源通过 APH_METADATA_PROVIDER 切换；现阶段仅公共元数据查询，不将第三方来源强行映射为 arXiv WorkVersion。手动 probe 工作流仅 main 可运行，普通 PR CI 不接触真实密钥。
