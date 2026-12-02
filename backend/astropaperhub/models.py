@@ -63,3 +63,39 @@ class MetadataCheck(Base):
     policy: Mapped[str]
     fields: Mapped[dict] = mapped_column(JSONB)
     error: Mapped[str | None] = mapped_column(Text)
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    handle: Mapped[str] = mapped_column(String(40), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class LoginInvitation(Base):
+    __tablename__ = "login_invitations"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class LoginSession(Base):
+    __tablename__ = "login_sessions"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class PersonalPaperState(Base):
+    __tablename__ = "personal_paper_states"
+    __table_args__ = (
+        CheckConstraint("reading_status IN ('to_read', 'reading', 'read')", name="ck_reading_status"),
+        CheckConstraint("revision > 0", name="ck_personal_revision"),
+    )
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    work_id: Mapped[int] = mapped_column(ForeignKey("works.id"), primary_key=True)
+    reading_status: Mapped[str] = mapped_column(String(20))
+    tags: Mapped[list[str]] = mapped_column(JSONB)
+    note: Mapped[str] = mapped_column(Text)
+    revision: Mapped[int]
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

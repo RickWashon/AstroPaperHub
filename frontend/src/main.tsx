@@ -2,11 +2,17 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { components } from './api';
 import './style.css';
+import { Identity, PersonalLibrary, ReadingEditor, type SelectedPaper } from './reading';
 type PaperPage = components['schemas']['PaperPage'];
 
 const checkLabels = {pending:'待核验', matched:'三项书目字段匹配', differences:'存在差异 · 待人工复核', unavailable:'核验受阻'};
 const fieldLabels: Record<string, string> = {identity:'标识', title:'标题', authors:'作者（按顺序）'};
 function App() {
+  const [user, setUser] = useState<components['schemas']['UserView'] | null>();
+  const [tab,setTab] = useState<'discovery'|'library'>('discovery');
+  const [selected,setSelected] = useState<SelectedPaper|null>(null);
+  const [libraryRevision,setLibraryRevision] = useState(0);
+  useEffect(()=>{setSelected(null);setTab('discovery');}, [user]);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [filter, setFilter] = useState({q:'', category:'', offset:0});
@@ -31,7 +37,10 @@ function App() {
   function search(event: FormEvent) {event.preventDefault(); setFilter({q:query, category, offset:0});}
   return <main>
     <header><a className="brand" href="/">AstroPaperHub <span>α</span></a><span>Paper Loop / 文献发现</span></header>
-    <section className="intro"><p className="eyebrow">ASTRONOMY · ASTROPHYSICS</p><h1>从一篇论文，开始探索。</h1><p>当前为发现与来源核验原型。阅读笔记、证据关联和协同评阅尚未实现。</p></section>
+    <section className="intro"><p className="eyebrow">ASTRONOMY · ASTROPHYSICS</p><h1>从一篇论文，开始探索。</h1><p>发现论文、核对来源，积累自己的阅读记录与研究问题。</p></section>
+    <Identity user={user} onChange={setUser}/>
+    <nav className="tabs" aria-label="工作区"><button aria-pressed={tab==='discovery'} onClick={()=>setTab('discovery')}>发现论文</button><button aria-pressed={tab==='library'} disabled={!user} onClick={()=>setTab('library')}>我的文献</button></nav>
+    {tab==='library' && user ? <PersonalLibrary key={user.handle} revision={libraryRevision} onSelect={setSelected}/> : <>
     <form onSubmit={search}>
       <label>标题与摘要<input value={query} onChange={e=>setQuery(e.target.value)} maxLength={200} placeholder="搜索星系、宇宙学或关键词" /></label>
       <label>研究领域<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">全部领域</option><option value="astro-ph.GA">星系天体物理 · GA</option><option value="astro-ph.CO">宇宙学 · CO</option><option value="journal">期刊论文</option></select></label>
@@ -58,9 +67,12 @@ function App() {
           {paper.verification.response_sha256 && <p className="digest">响应 SHA256：{paper.verification.response_sha256}</p>}
         </details>
         <a className="source" href={paper.source_url} target="_blank" rel="noreferrer">查看原文</a>{paper.metadata_source_url && <> · <a className="source" href={paper.metadata_source_url} target="_blank" rel="noreferrer">元数据来源</a></>}
+        {user && <div className="actions"><button onClick={()=>setSelected(paper)}>收藏 / 阅读笔记</button></div>}
       </article>)}
       <nav aria-label="分页"><button disabled={page.offset===0} onClick={()=>setFilter({...filter, offset:Math.max(0, page.offset-20)})}>上一页</button><button disabled={page.offset+page.limit>=page.total} onClick={()=>setFilter({...filter, offset:page.offset+20})}>下一页</button></nav>
-    </>}</div><footer>Astro Radar 是本批次发现入口；来源核验状态独立记录 · 本地开发原型</footer>
+    </>}</div></>}
+    {selected && user && <ReadingEditor key={`${user.handle}-${selected.work_id}`} paper={selected} onClose={()=>setSelected(null)} onSaved={()=>setLibraryRevision(v=>v+1)}/>}
+    <footer>Astro Radar 是本批次发现入口；来源核验状态独立记录 · 本地开发原型</footer>
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

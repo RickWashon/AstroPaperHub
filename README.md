@@ -1,6 +1,6 @@
 # AstroPaperHub
 
-天文学 AI 辅助文献发现与科研知识管理平台，目标是贯通 Paper Loop。当前已通过用户指定的 Astro Radar 快照导入 126 条真实来源记录（89 arXiv、37 期刊），支持真实列表测试；官方 arXiv API 仍受 HTTP 403 阻塞。已实现：arXiv `astro-ph.GA` / `astro-ph.CO` 公开元数据导入、论文版本去重、FastAPI 查询、React 检索与摘要展示。AI、个人文献库、图谱、团组和评阅尚未实现。不要将当前无鉴权服务作为公网或私人文献服务部署。
+天文学 AI 辅助文献发现与科研知识管理平台，目标是贯通 Paper Loop。当前已通过用户指定的 Astro Radar 快照导入 126 条真实来源记录（89 arXiv、37 期刊），支持真实列表测试；官方 arXiv API 仍受 HTTP 403 阻塞。已实现：arXiv `astro-ph.GA` / `astro-ph.CO` 公开元数据导入、论文版本去重、FastAPI 查询、React 检索与摘要展示。已加入邀请登录、私人收藏、阅读状态、标签、笔记和个人 JSON 导出。AI、图谱、PDF 锚点、团组和评阅尚未实现。当前仍为本地试用，不部署公网。
 
 ## 目录
 
@@ -80,4 +80,17 @@ pytest 使用真实 PostgreSQL，每个数据库用例在事务内回滚；合�
 
 当前是发现/导入/核验基础原型，不是完整科研知识平台。每篇可展开“来源核验”查看范围、失败原因、依据和历史。本批次 37 条期刊的 DOI、标题、作者与 Crossref 匹配；89 条 arXiv 因官方 HTTP 403 仍未核实。摘要、日期、版本与论文结论未获认证。[核验流程与运行命令](docs/source-verification.md)。
 
-下一项核心交付为有用户隔离的收藏、阅读状态和私人笔记，再连接具体文档版本的证据锚点与导出；这些功能目前尚未实现。升级本地代码后运行 `.local/runtime/bin/alembic upgrade head` 并重启 API。
+已实现有用户隔离的收藏、阅读状态、标签、私人笔记和 JSON 导出；文档版本证据锚点尚未实现。升级本地代码后运行 `.local/runtime/bin/alembic upgrade head` 并重启 API。
+
+## 试用私人阅读空间
+
+在服务器仓库根目录生成一次性邀请码（24 小时有效）：
+
+```bash
+.local/runtime/bin/python scripts/invite_user.py owner
+cat .local/invitations/owner.txt
+```
+
+在页面粘贴邀请码登录，点击论文上的“收藏 / 阅读笔记”，保存后到“我的文献”查看、筛选或导出。已有身份重发邀请码保留阅读数据；退出或会话过期后可同名重发。撤销该用户全部会话：`.local/runtime/bin/python scripts/invite_user.py owner --revoke`。
+
+邀请码不入 Git，数据库只保存令牌哈希；本地文件权限 0600。完整操作、Mac SSH 转发、权限边界与测试说明见 [私人阅读说明](docs/private-reading.md)。笔记目前关联 Work，未绑定 PDF 段落/图表。

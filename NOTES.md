@@ -1,41 +1,32 @@
 # 当前状态（2026-12-02，Asia/Shanghai）
 
-当前在未合并的 feat/project-bootstrap / 草稿 PR #1 增量开发；main 仍为初始 LICENSE。代码同步通过 GitHub 插件，服务器命令行 Git 无 HTTPS/SSH 写凭据。
+当前继续未合并的 feat/project-bootstrap / 草稿 PR #1；main 仍为初始 LICENSE，私人阅读依赖已有初始化代码。通过 GitHub 插件同步，服务器命令行没有 GitHub 写凭据；不强推、不合并主干。
 
-## 已导入：126 条来源快照（非完整 Paper Loop）
+## 最新交付：私人阅读工作流
 
-按用户指定从 astro.ricktu.com 的公开 radar.json 导入 126 条：89 arXiv、37 期刊。网站批次日期为 2026-12-01，顶层生成时间换算北京时间为 12 月 2 日；不是全部于 12 月 2 日发表。首次新增 126，重复导入新增 0。数据库现有 126 个来源记录。
+- 迁移 0004：User、LoginInvitation、LoginSession、PersonalPaperState。24 小时一次性邀请，7 天 Cookie 会话，支持退出和 CLI 全部会话撤销；令牌仅存哈希。
+- 发现页面可收藏；“我的文献”保存待读/在读/已读、标签和论文级私人笔记，按状态筛选、分页、编辑、删除并导出个人 JSON。
+- 每个操作由会话限定用户；拒绝输入 user_id；公共 API 不返回私人字段。写入校验 Origin，私人响应 no-store；revision 冲突 409，不静默覆盖。笔记不会发送外部服务。
+- 登录、Mac SSH 转发与完整边界见 docs/private-reading.md。已准备本地 owner 试用邀请，忽略文件权限 0600；过期或使用后通过同名 CLI 重发，不重置阅读数据。
+- API 127.0.0.1:8000、前端 127.0.0.1:5173 当前保留运行；若执行会话退出，按 README 重启。现阶段只支持 loopback HTTP + SSH 隧道，不开放公网。
 
-- GA 61、CO 42（存在交叉分类）、journal 37。
-- 126 条无版本号、29 条无摘要，均存 NULL，页面明确提示；不伪造 v1/摘要。
-- 迁移 0002 增加未知版本快照、记录摘要哈希和实际元数据来源；arXiv/DOI 身份分开，不做未经核实的跨来源合并。
-- 原始快照保存在忽略目录 `.local/imports/astro-radar/2026-12-01-421dd0c5.json`，复现与完整 SHA 见 docs/radar-import.md。
+## 实测与修复
 
-## 验证结果
+- 52 项后端测试通过（1.47s），仅保留既有 Starlette/httpx 弃用警告；覆盖身份生命周期、双用户 CRUD/导出隔离、非法 Origin、修订冲突、参数边界。
+- 全部 Chromium 4 passed（5.8s）；新增 CLI 撤销后私人阅读用例再次通过（1 passed / 4.1s）。用现有真实论文和两个临时身份完成登录、收藏、笔记/标签、刷新持久性、筛选、导出下载、同文不同笔记、删除隔离和移动布局；未伪造论文响应。截图已检查。
+- 先前浏览器测试因下拉框/已有笔记的隐式标签匹配失败；已改为显式 label 关联。清理逻辑调整为先删除临时身份再关闭浏览器，避免超时留下账号；中断时残留的两个测试身份已精确删除。初次在错误 cwd 执行导致浏览器路径错误，按 frontend 目录重跑通过。
+- Alembic check 无差异；独立库 0004 升级/降级/再升级通过。OpenAPI 声明 Cookie 身份，类型生成/TypeScript/Vite 构建通过，JS gzip 74.71kB。
+- 自动审批曾因工作区额度耗尽中断，恢复后完成上述测试；未绕过审批。
 
-- 32 项后端测试通过（0.93s），保留 1 条 Starlette/httpx 弃用警告。
-- Alembic check 无差异；独立空库 0002 升级/降级/再升级通过。
-- 真实 HTTP 全部 126 条逐字段核对、7 页无遗漏/重复，分类/关键词正确；11 请求约 0.134s，非容量压测。
-- Chromium 2 passed（2.6s）：真实列表、分页、期刊/GA 筛选、空搜索、摘要和 390px 移动布局，截图已检查。
-- OpenAPI 类型生成、TypeScript 检查、Vite 构建通过（JS gzip 71.42kB）。
-- 首次 nohup 启动未能保留子进程，连通性检查明确失败；改为持续会话启动后重新验证通过。当前后端 127.0.0.1:8000、前端 127.0.0.1:5173 留作用户测试，数据库使用既有私有 socket；Mac 需 SSH 转发。若会话进程退出，按 README 启动即可，数据已持久化。
+## 现有真实数据与来源边界
 
-## 仍未完成
+- Radar 批次日期 2026-12-01、生成时间为北京时间 12 月 2 日；126 条来源快照（89 arXiv、37 期刊），重复导入新增 0。GA 61/CO 42（交叉分类），journal 37。
+- 126 条无版本、29 条无摘要，均为 NULL。公开元数据原文件只保存在忽略目录，SHA 和导入复现见 docs/radar-import.md。
+- 权威来源检查：37 条期刊 DOI/标题/有序作者与 Crossref 匹配，89 条 arXiv 两批均 HTTP 403，明确受阻。检查策略、历史和证据见 docs/source-verification.md。摘要/日期/分类/文档版本及科学结论尚未核实。
 
-- 官方 export.arxiv.org 返回 403；原 verify_live.py 的真实 arXiv 版本校验尚未通过。本次 Radar 为用户明确指定的数据入口。
-- ADS/OpenAlex/Semantic Scholar 查询封装及 20 项凭据保护契约测试已实现；GitHub 插件不支持 Secrets API，三个 Secret 尚未创建，真实授权未验证。值未写项目文件，说明见 docs/api-secrets.md。
-- AstroZotero 与上游许可差异未核实，本项目未复制参考源码。
-- 私人文献、用户/团组权限、AI、图谱和评阅尚未实现。
+## 下一步与阻塞
 
-## 最新修正：独立来源核验
-
-- 新增 MetadataCheck 和迁移 0003，按快照保存核验状态、策略、字段差异、时间、请求及响应哈希，原值不覆盖。默认待核验；页面可以展开依据并查看历史。
-- 真实 126 条核验：37 条 Crossref 的 DOI/标题/有序作者匹配；89 条 arXiv 两批均 HTTP 403，明确受阻。CLI 退出 2；无“全部通过”结论。
-- 仅三字段比对，摘要/时间/分类/文档版本及科学结论不在核验范围。详情与命令见 docs/source-verification.md。
-- 最新回归：39 passed（1.00s，仅既有 Starlette 弃用警告）；Alembic check 无差异，独立库 0003 升/降/再升通过；真实 HTTP 126 条状态与历史一致。Chromium 3 passed（3.3s）；修正测试自身相对 URL 未指定基址后重跑通过。移动截图已检查，OpenAPI/类型生成及生产构建通过。
-
-## 下一步
-
-1. 恢复 arXiv 权威来源检查，补版本与字段级核验；设计带处理人/理由的差异复核操作。
-2. 优先实现邀请身份、私人收藏、阅读状态和笔记，测试跨用户隔离；随后打通可定位原文证据与导出。不要把继续增加论文列表当作 Paper Loop。
-3. GitHub Secrets 和官方 API 的既有阻塞仍存在。
+1. 合法文件私有存储、确定文档版本和 Anchor，再连接 Claim/Evidence；当前笔记只关联 Work，不宣称定位原文证据。
+2. 恢复 arXiv 官方核验和版本抓取；差异人工处理需额外明确维护者权限，普通邀请用户没有审核权限。
+3. ADS/OpenAlex/Semantic Scholar 封装已实现，但三个 GitHub Secret 尚未创建；插件不支持 Secrets API，真实授权尚未验证。值没有写项目文件。
+4. 多收藏夹、导出重导、AI、图谱、团组与评阅尚未实现；AstroZotero 上游许可差异未解决，未复制参考项目代码。

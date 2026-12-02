@@ -2,3 +2,17 @@
 
 .verification { margin: 1rem 0; padding: .75rem; border: 1px solid #cbd5e1; border-radius: .5rem; overflow-wrap: anywhere; }
 .digest { font-size: .75rem; }
+
+.identity { margin: 16px 0; }
+.identity-row,.library-tools,.actions { display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.actions { justify-content:flex-start; margin-top:16px; }
+.tabs { justify-content:flex-start; }
+.tabs button[aria-pressed="false"],.secondary { background:#24364d; color:#e4eaf3; }
+dialog { width:min(760px,calc(100% - 24px)); max-height:90vh; overflow-y:auto; border:1px solid #536780; border-radius:12px; background:#172235; color:#e4eaf3; padding:24px; }
+dialog::backdrop { background:rgb(0 0 0 / .75); }
+dialog h2 { margin:0; }
+dialog p { overflow-wrap:anywhere; }
+.reading-form { display:flex; flex-direction:column; align-items:stretch; padding:0; border:0; }
+textarea { width:100%; resize:vertical; font:inherit; color:#e4eaf3; background:#0d1421; border:1px solid #536780; border-radius:6px; padding:12px; line-height:1.6; }
+.note-preview { white-space:pre-wrap; overflow-wrap:anywhere; max-height:9em; overflow:auto; line-height:1.6; }
+.muted { font-size:.85rem; color:#adbed3; }

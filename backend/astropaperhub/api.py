@@ -1,14 +1,35 @@
 from datetime import datetime
 from typing import Annotated, Literal
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 from .db import get_session
 from .models import DataSource, MetadataCheck, Work, WorkVersion
 from .verification import CheckView
+from .auth import router as auth_router
+from .library import router as library_router
 
-app = FastAPI(title="AstroPaperHub", version="0.1.0")
+app = FastAPI(title="AstroPaperHub", version="0.2.0")
+app.include_router(auth_router)
+app.include_router(library_router)
+
+
+@app.middleware("http")
+async def private_cache_policy(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith(("/api/me/", "/api/auth/")):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    # Never echo login credentials or private notes in validation error bodies.
+    return JSONResponse(status_code=422, content={"detail": [
+        {k: error[k] for k in ("type", "loc", "msg")} for error in exc.errors()]})
 
 
 class Paper(BaseModel):

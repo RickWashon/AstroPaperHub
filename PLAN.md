@@ -3,25 +3,25 @@
 ## 当前范围
 
 已验收：用户指定的 Astro Radar 126 条来源快照 → PostgreSQL → FastAPI → React 的导入展示切片。不是完整 Paper Loop，也不等同于原始来源已核实。独立核验：37 条期刊 DOI/标题/作者与 Crossref 匹配；89 条 arXiv 因官方 HTTP 403 受阻。
-已实现代码：核心来源/论文/版本表、独立核验历史表、Alembic 0001–0003 迁移、CLI 导入、只读查询、React 检索页面、契约生成和自动化测试。验收状态以 NOTES.md / TASKS.md 为准。
+已实现代码：核心来源/论文/版本表、独立核验历史表、Alembic 0001–0004 迁移、CLI 导入、只读查询、React 检索页面、契约生成和自动化测试。验收状态以 NOTES.md / TASKS.md 为准。
 已新增：ADS/OpenAlex/Semantic Scholar 统一查询与 Secrets 工作流；真实 Secret 创建/授权探测待完成，不参与现有入库。
-后续计划：AI、图谱、私人文献库、协作、评阅，均未实现；当前版本不接收私人资料、不提供用户系统。
+已新增：邀请身份、私人收藏/阅读状态/标签/论文级笔记、JSON 导出；双用户隔离已验收。后续计划：AI、图谱、合法文件/PDF锚点、协作、评阅，均未实现。
 
 ## 架构
 
-前端通过 Vite 同源代理调用 FastAPI；API /api/papers 只读数据库，外部获取由独立 CLI 执行，避免公开写入入口。模块化单体按 ingestion、discovery、knowledge、groups、review 逐步扩展；当前仅建立已需要的模块文件。
+前端通过 Vite 同源代理调用 FastAPI；API /api/papers 只读数据库，外部获取由独立 CLI 执行，公共元数据无写入 HTTP 入口，个人阅读写入需会话认证。模块化单体按 ingestion、discovery、knowledge、groups、review 逐步扩展；当前仅建立已需要的模块文件。
 
 PostgreSQL 是唯一数据库，Alembic 管理 schema。pgvector 先启用扩展，暂不建 embedding 表。文件功能开始时建立统一私有存储接口，先本地、后 S3；当前无文件上传和公共文件路由。数据库外键与唯一键保证身份与版本边界。
 
 ## API 约定
 
-FastAPI 生成 docs/openapi.json；frontend/src/api.d.ts 自动生成，不手工维护重复 DTO。GET /api/papers 支持 q、category、limit(1–100)、offset；返回 items/total/limit/offset；每个 Work 优先取最大已确认版本，否则取最新元数据快照；全局 updated_at 降序、work_id 降序稳定排序。version/abstract 可为 null，source_name 和 metadata_source_url 说明来源；支持 journal 筛选。q 对标题摘要做字面大小写不敏感匹配，非语义检索。时间为带时区 ISO 8601。非法请求 422，未预期故障 500 并记录堆栈，不返回虚假的空结果。/api/health 检查数据库连通性。无鉴权的当前切片只服务本机公共元数据，不具备邀请试用上线条件。
+FastAPI 生成 docs/openapi.json；frontend/src/api.d.ts 自动生成，不手工维护重复 DTO。GET /api/papers 支持 q、category、limit(1–100)、offset；返回 items/total/limit/offset；每个 Work 优先取最大已确认版本，否则取最新元数据快照；全局 updated_at 降序、work_id 降序稳定排序。version/abstract 可为 null，source_name 和 metadata_source_url 说明来源；支持 journal 筛选。q 对标题摘要做字面大小写不敏感匹配，非语义检索。时间为带时区 ISO 8601。非法请求 422，未预期故障 500 并记录堆栈，不返回虚假的空结果。/api/health 检查数据库连通性。公共发现可匿名读取；私人 /api/me/library 与 /api/auth/me 使用 Cookie 会话，写操作校验 Origin，详情见 docs/private-reading.md。当前仅本地试用，不具备公网邀请部署条件。
 
 ## 下一项产品验收：个人阅读与证据工作流
 
-当前仍是发现与来源核验原型，功能完整度不能与 Astro Radar 的成熟发现体验相比。项目价值以知识积累与科研协作衡量，不以信息流数量衡量。
+当前已从发现与来源核验扩展到个人阅读记录，文档证据工作流尚未闭合。项目价值以知识积累与科研协作衡量，不以信息流数量衡量。
 
-下一交付优先级：用户身份与私人数据隔离 → 收藏/阅读状态/私人笔记 → 合法文档的确定版本与页码/段落锚点 → Claim/Evidence 关联与导出。验收为两位用户各完成一条“选论文—记观点—回到原文证据—导出”流程，且互不可访问私人内容。权限负向测试是前置门槛；文档版本未确认时不生成伪锚点。先做这条窄流程，再扩图谱、AI推荐和团组评阅。
+已完成身份隔离、收藏/阅读状态/私人笔记及 JSON 导出。下一交付：合法文档的确定版本与页码/段落锚点 → Claim/Evidence 关联 → 可追溯证据导出。验收为两位用户各完成一条“选论文—记观点—回到原文证据—导出”流程，且互不可访问私人内容。权限负向测试是前置门槛；文档版本未确认时不生成伪锚点。先做这条窄流程，再扩图谱、AI推荐和团组评阅。
 
 ## 九个月路线图（相对启动月，可按实测调整）
 

@@ -19,6 +19,7 @@
 - 同一论文属于同一 Work；版本在 WorkVersion；未来 Anchor 必须绑定具体 DocumentAsset / WorkVersion。
 - 公共事实、算法推断、私人判断分别存储，图谱个人布局不修改引文或语义事实。
 - 聚合站只能提供发现候选；成功导入不等于权威来源已核实。核验记录与来源快照分离，明确字段范围、依据、差异与失败。科学结论由证据和人类评阅判断，不能用元数据匹配替代。
+- 私人读取、写入、删除和导出必须以服务器会话确定所有者，不接受客户端指定 owner；扩展私有接口时保留跨用户负向测试。
 - 私人 PDF、笔记和凭据默认隔离，未经授权不进入公共语料、外部 AI 或 Git。本仓库公开；运行环境、日志和私人配置只放忽略的 .local/ 或 .env。
 - ADS/OpenAlex/Semantic Scholar 密钥只持久存储于 GitHub Secrets，由运行环境临时注入。不得写入 .env、Git、前端、命令行参数或日志；SecretStr 是脱敏，不是加密。
 - 不引入参考项目代码，除非逐文件验证来源与许可。AstroZotero 与上游 COPYING 差异见 docs/licensing.md。
