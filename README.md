@@ -1,6 +1,6 @@
 # AstroPaperHub
 
-天文学 AI 辅助文献发现与科研知识管理平台，目标是贯通 Paper Loop。当前为本地开发切片（真实 arXiv 抓取受 HTTP 403 阻塞）：arXiv `astro-ph.GA` / `astro-ph.CO` 公开元数据导入、论文版本去重、FastAPI 查询、React 检索与摘要展示。AI、个人文献库、图谱、团组和评阅尚未实现。不要将当前无鉴权服务作为公网或私人文献服务部署。
+天文学 AI 辅助文献发现与科研知识管理平台，目标是贯通 Paper Loop。当前已通过用户指定的 Astro Radar 快照导入 126 条真实来源记录（89 arXiv、37 期刊），支持真实列表测试；官方 arXiv API 仍受 HTTP 403 阻塞。已实现：arXiv `astro-ph.GA` / `astro-ph.CO` 公开元数据导入、论文版本去重、FastAPI 查询、React 检索与摘要展示。AI、个人文献库、图谱、团组和评阅尚未实现。不要将当前无鉴权服务作为公网或私人文献服务部署。
 
 ## 目录
 
@@ -58,7 +58,7 @@ npm --prefix frontend run build
 cd frontend
 PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright install chromium --no-shell
 PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright test empty.spec.ts --workers=1
-# 必须先成功执行 verify_live.py，再运行真实论文展示测试
+# 先成功导入真实文献（Radar 快照或官方 arXiv），再运行论文展示测试
 PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright test smoke.spec.ts --workers=1
 ```
 
@@ -71,3 +71,7 @@ pytest 使用真实 PostgreSQL，每个数据库用例在事务内回滚；合�
 ## ADS / OpenAlex / Semantic Scholar
 
 已提供可切换的公共元数据查询封装；通过 `APH_METADATA_PROVIDER` 选择来源，三个 API 密钥仅由 GitHub Secrets 注入后端运行环境。创建/替换 Secret、手动连通性探测及当前权限阻塞见 [密钥管理说明](docs/api-secrets.md)。真实凭据不写入 `.env` 或前端；这三个来源尚未接入文献入库/页面，也未完成真实授权验证。
+
+## 已导入的 126 篇测试论文
+
+批次日期 2026-12-01，来自 Astro Radar 在北京时间 12 月 2 日生成的公开快照。支持 GA/CO/期刊筛选、分页、摘要展开；未知版本和缺失摘要明确提示。数据在当前服务器 PostgreSQL 中持久化，未提交到 Git。重导与真实 API 校验命令见 [Radar 导入记录](docs/radar-import.md)。代码更新后先运行 `alembic upgrade head`；此批含 NULL 版本数据，不能直接降级到 0001。

@@ -2,7 +2,7 @@
 
 ## 当前范围
 
-进行中（外部阻塞）：首个 arXiv GA/CO 元数据 → PostgreSQL → FastAPI → React 真实数据闭环，官方 API 返回 HTTP 403。
+已验收：用户指定的 Astro Radar 126 篇真实元数据 → PostgreSQL → FastAPI → React 测试闭环（含 89 arXiv、37 期刊）。官方 arXiv API 仍返回 403，确认版本抓取待完成。
 已实现代码：三张核心表、Alembic 首次迁移、CLI 导入、只读查询、React 检索页面、契约生成和自动化测试。验收状态以 NOTES.md / TASKS.md 为准。
 已新增：ADS/OpenAlex/Semantic Scholar 统一查询与 Secrets 工作流；真实 Secret 创建/授权探测待完成，不参与现有入库。
 后续计划：AI、图谱、私人文献库、协作、评阅，均未实现；当前版本不接收私人资料、不提供用户系统。
@@ -15,7 +15,7 @@ PostgreSQL 是唯一数据库，Alembic 管理 schema。pgvector 先启用扩展
 
 ## API 约定
 
-FastAPI 生成 docs/openapi.json；frontend/src/api.d.ts 自动生成，不手工维护重复 DTO。GET /api/papers 支持 q、category、limit(1–100)、offset；返回 items/total/limit/offset；每个 Work 取最大版本，updated_at 降序、work_id 降序稳定排序。q 对标题摘要做字面大小写不敏感匹配，非语义检索。时间为带时区 ISO 8601。非法请求 422，未预期故障 500 并记录堆栈，不返回虚假的空结果。/api/health 检查数据库连通性。无鉴权的当前切片只服务本机公共元数据，不具备邀请试用上线条件。
+FastAPI 生成 docs/openapi.json；frontend/src/api.d.ts 自动生成，不手工维护重复 DTO。GET /api/papers 支持 q、category、limit(1–100)、offset；返回 items/total/limit/offset；每个 Work 优先取最大已确认版本，否则取最新元数据快照；全局 updated_at 降序、work_id 降序稳定排序。version/abstract 可为 null，source_name 和 metadata_source_url 说明来源；支持 journal 筛选。q 对标题摘要做字面大小写不敏感匹配，非语义检索。时间为带时区 ISO 8601。非法请求 422，未预期故障 500 并记录堆栈，不返回虚假的空结果。/api/health 检查数据库连通性。无鉴权的当前切片只服务本机公共元数据，不具备邀请试用上线条件。
 
 ## 九个月路线图（相对启动月，可按实测调整）
 

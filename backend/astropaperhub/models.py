@@ -25,12 +25,16 @@ class Work(Base):
 
 class WorkVersion(Base):
     __tablename__ = "work_versions"
-    __table_args__ = (UniqueConstraint("work_id", "version"), CheckConstraint("version > 0"))
+    __table_args__ = (
+        UniqueConstraint("work_id", "version"), CheckConstraint("version > 0"),
+        UniqueConstraint("work_id", "record_digest", name="uq_work_snapshot"),
+        CheckConstraint("version IS NOT NULL OR record_digest IS NOT NULL", name="ck_version_or_snapshot"),
+    )
     id: Mapped[int] = mapped_column(primary_key=True)
     work_id: Mapped[int] = mapped_column(ForeignKey("works.id"))
-    version: Mapped[int]
+    version: Mapped[int | None]
     title: Mapped[str] = mapped_column(Text)
-    abstract: Mapped[str] = mapped_column(Text)
+    abstract: Mapped[str | None] = mapped_column(Text)
     authors: Mapped[list[str]] = mapped_column(JSONB)
     categories: Mapped[list[str]] = mapped_column(JSONB)
     primary_category: Mapped[str] = mapped_column(String(100))
@@ -39,3 +43,6 @@ class WorkVersion(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     source_url: Mapped[str]
+    record_digest: Mapped[str | None] = mapped_column(String(64))
+    metadata_source_url: Mapped[str | None]
+    metadata_snapshot_sha256: Mapped[str | None] = mapped_column(String(64))

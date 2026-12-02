@@ -2,7 +2,7 @@
 
 - 模块化单体；Python 3.12 独立环境、React/TS/Vite、PostgreSQL/pgvector/Alembic；不使用系统默认 Python 3.8，不用 sudo。
 - OpenAPI 为接口唯一契约，docs/openapi.json 和前端类型从 FastAPI 生成。
-- DataSource + 外部无版本 ID 确定 Work，Work + 正整数版本确定 WorkVersion；数据库唯一约束，事务导入。相同版本首次快照不被重导覆盖。
+- DataSource + 外部无版本 ID 确定 Work，Work + 正整数版本确定 WorkVersion；数据库唯一约束，事务导入。相同确认版本首次快照不被重导覆盖；未提供版本号的来源使用 NULL + record_digest 唯一快照，不臆造 v1。
 - 当前只提供公共元数据只读 HTTP 接口；导入为本地 CLI；服务绑定 127.0.0.1，PG 使用权限 0700 的 Unix socket 与 peer 认证。
 - 运行环境、数据、日志、密钥均放被忽略的 .local/ 或 .env；公开文档不保存服务器私人配置。
 - 上游 main 9757044 已有 Apache-2.0，保留。AstroZotero 与其上游 COPYING 分别 GPLv3/AGPLv3，未厘清前不复制代码。
@@ -10,3 +10,5 @@
 - 当前服务器命令行 Git 无可用 HTTPS/SSH 写凭据；已连接 GitHub 插件可写。首次同步保留原本地提交分支，文件树核对相同后跟踪远端，未重写主干。
 - 外部服务凭据唯一持久来源为 GitHub Secrets：ADS_API_KEY、OPENALEX_API_KEY、SEMANTIC_SCHOLAR_API_KEY。运行时环境注入、SecretStr 脱敏、固定 HTTPS 端点与请求头认证；不读取数据库 .env。
 - 文献来源通过 APH_METADATA_PROVIDER 切换；现阶段仅公共元数据查询，不将第三方来源强行映射为 arXiv WorkVersion。手动 probe 工作流仅 main 可运行，普通 PR CI 不接触真实密钥。
+- Radar 公开快照含 arXiv 和期刊：分别以 arxiv+ID、doi+小写DOI 标识，来源 URL/文件 SHA 可追溯。版本和摘要未知时允许 NULL，前端明确显示；算法标签不进入公共事实字段。未确认版本不可建立文档锚点。
+- 查询优先已确认数字版本，再按未标版本快照的来源更新时间/抓取时间排序；跨来源论文合并尚未实现。

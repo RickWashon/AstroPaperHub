@@ -52,7 +52,8 @@
                 {
                   "enum": [
                     "astro-ph.GA",
-                    "astro-ph.CO"
+                    "astro-ph.CO",
+                    "journal"
                   ],
                   "type": "string"
                 },
@@ -138,15 +139,44 @@
             "title": "External Id"
           },
           "version": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Version"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "metadata_source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Source Url"
           },
           "title": {
             "type": "string",
             "title": "Title"
           },
           "abstract": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Abstract"
           },
           "authors": {
@@ -198,6 +228,8 @@
           "work_id",
           "external_id",
           "version",
+          "source_name",
+          "metadata_source_url",
           "title",
           "abstract",
           "authors",

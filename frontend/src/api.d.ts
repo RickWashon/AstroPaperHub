@@ -54,11 +54,15 @@ export interface components {
             /** External Id */
             external_id: string;
             /** Version */
-            version: number;
+            version: number | null;
+            /** Source Name */
+            source_name: string;
+            /** Metadata Source Url */
+            metadata_source_url: string | null;
             /** Title */
             title: string;
             /** Abstract */
-            abstract: string;
+            abstract: string | null;
             /** Authors */
             authors: string[];
             /** Categories */
@@ -139,7 +143,7 @@ export interface operations {
         parameters: {
             query?: {
                 q?: string;
-                category?: ("astro-ph.GA" | "astro-ph.CO") | null;
+                category?: ("astro-ph.GA" | "astro-ph.CO" | "journal") | null;
                 limit?: number;
                 offset?: number;
             };

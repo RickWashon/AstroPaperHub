@@ -21,3 +21,7 @@
 | ReviewComment / AuthorResponse | 人类评阅意见对应章节/图表/结论锚点；作者回应链接意见与修订版本 |
 
 邀请试用前必须实现用户及团组授权、权限负向测试；私人表查询必须受所有者/成员范围约束，不能只靠前端隐藏。未来文件接口用存储键读写，绝不以用户给定任意本机路径访问文件。
+
+## 0002：实际来源元数据不完整
+
+Radar 批次未提供版本号，WorkVersion.version 可空，空时 record_digest 必填且与 work_id 唯一；摘要缺失同样为 NULL，不造 v1 或假摘要。新增 metadata_source_url / metadata_snapshot_sha256 保留获取出处。查询优先确认版本，未确认快照按来源更新时间与抓取时间排序。未确认快照不能作为文档锚点。期刊 DOI 与 arXiv 分来源标识，跨来源合并待实现。详见 radar-import.md。

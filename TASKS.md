@@ -1,7 +1,7 @@
 # 可执行任务
 
 ## P0
-- 恢复 arXiv API 后完成真实数据闭环；具体阻塞见下。
+- 体验已导入的 126 篇真实文献，按反馈改善检索与阅读。
 
 ## P1
 - 增量采集游标、全 astro-ph 分类与跨进程请求限流，测试中断续跑。
@@ -19,7 +19,7 @@
 
 ## Blocked
 - 三个 API Secret 尚未创建：GitHub 插件不支持 Secrets API，服务器无写凭据；需所有者在仓库 Actions Secrets 添加。工作流合入 main 后执行真实授权探测。
-- 官方 arXiv API HTTP 403：真实 GA 抓取、真实 v1/v2 入库与论文页面闭环。恢复后运行 scripts/verify_live.py 和 frontend/smoke.spec.ts。
+- 官方 arXiv API HTTP 403：官方 API 抓取与真实 v1/v2 校验；Radar 入口的真实论文页面闭环已通过。恢复后运行 scripts/verify_live.py 和 frontend/smoke.spec.ts。
 - AstroZotero 上游许可差异：复用代码前核实；不影响独立实现。
 
 ## Done
@@ -33,3 +33,5 @@
 - Chromium 真实空结果搜索与移动布局测试通过（1 passed），截图已检查。
 - GitHub 插件同步分支，创建草稿 PR #1；远端 1e1ba47 的 CI 全部通过。
 - 三个文献来源共用查询接口，环境选择与 Secret 替换、请求头认证及脱敏；20 项合成接口契约/凭据保护测试通过，完整回归 26 passed。
+- Radar 批次 126 条真实来源记录入库，重导 0 新增；未知版本/缺失摘要保持 NULL，并记录出处哈希。
+- 完整回归 32 passed；真实 HTTP 全批次/分页/分类核对通过；Chromium 2 passed，生产构建和迁移回放通过。
