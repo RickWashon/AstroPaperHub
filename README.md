@@ -56,7 +56,7 @@ npm --prefix frontend run generate:api
 npm --prefix frontend run build
 # 后端和 Vite 均运行后；首次需下载浏览器
 cd frontend
-PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright install chromium
+PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright install chromium --no-shell
 PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright test empty.spec.ts --workers=1
 # 必须先成功执行 verify_live.py，再运行真实论文展示测试
 PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright test smoke.spec.ts --workers=1

@@ -10,18 +10,22 @@
 - 1 条依赖弃用警告：当前 Starlette TestClient 对 httpx 的支持提示以后迁移 httpx2；没有过滤警告，不影响当前测试。
 - OpenAPI 导出和 TypeScript 类型生成成功；`npm run build` 通过（Vite 6.4.6，28 modules，JS gzip 71.29kB）。npm 安装审计报告 0 vulnerabilities。
 - 实际 HTTP：FastAPI health=200，papers=200/total 0；Vite 页面=200，Vite /api/papers 代理=200/total 0。数据库未灌入假文献。
-- GitHub Actions 配置已编写，远端执行结果尚未核实。
+- GitHub Actions 在远端提交 1e1ba47 上已全部通过（run 46813176918），包括依赖安装、数据库测试、迁移、契约无漂移和生产构建。
 
 ## 阻塞与限制
 
 - `python scripts/verify_live.py` 正式客户端请求官方 export.arxiv.org 返回 HTTP 403，非零退出并显示 HTTPStatusError。curl + 正式 User-Agent 同样 403；arxiv.org 官方主域名 API 重定向后仍为 403。没有替换数据源或假造成功。真实 GA 抓取、Planck v1/v2 入库与真实论文页面展示均未验收。
-- Chromium 浏览器下载仍在进行；浏览器交互验证尚未完成，HTTP 200/构建通过不等于视觉验收。
+- Chromium 159 的 empty.spec.ts 已通过（1 passed，1.5s）：真实 API 空结果、搜索和 390px 移动布局无水平溢出；截图已检查。真实论文展示 smoke.spec.ts 仍需 arXiv 恢复后验证。
 - AstroZotero 与上游 COPYING 不一致；不复制参考代码，不阻碍独立开发。
 - 当前为本机公共元数据切片，无用户/私有存储/AI/图谱/评阅，不具备邀请试用上线条件。
 
+## Git 交付
+
+已通过 GitHub 插件同步分支并创建草稿 PR #1：https://github.com/RickWashon/AstroPaperHub/pull/1 。服务器 HTTPS Git 无登录凭据、SSH publickey 被拒绝；未写入新凭据。原本地提交 3b2ea9b 保留在 local/project-bootstrap-initial，远端首个提交 1e1ba47 文件树完全一致，当前功能分支跟踪远端。后续可通过插件同步，或配置服务器 Git 身份后常规 push。
+
 ## 环境经验
 
-默认 Python 3.8、Git 2.27，无 Docker/系统 PG/GPU 工具。未发现上级 AGENTS.md。Git init -b 不可用，使用 init + checkout。沙箱禁止外网与 Unix socket；通过权限提升完成网络访问和本地服务验证。运行状态/日志/配置仅存忽略目录。
+默认 Python 3.8、Git 2.27，无 Docker/系统 PG/GPU 工具。未发现上级 AGENTS.md。Git init -b 不可用，使用 init + checkout。沙箱禁止外网与 Unix socket；通过权限提升完成网络访问和本地服务验证。运行状态/日志/配置仅存忽略目录。验证结束后停止本次前端/后端和数据库，按 README 重新启动。
 
 ## 下一步
 
