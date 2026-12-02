@@ -1,0 +1,7 @@
+name: astropaperhub
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - postgresql=17
+  - pgvector=0.8
+  - pip

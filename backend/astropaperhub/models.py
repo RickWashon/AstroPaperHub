@@ -1,0 +1,41 @@
+from datetime import datetime
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class DataSource(Base):
+    __tablename__ = "data_sources"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(40), unique=True)
+    base_url: Mapped[str]
+
+
+class Work(Base):
+    __tablename__ = "works"
+    __table_args__ = (UniqueConstraint("source_id", "external_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("data_sources.id"))
+    external_id: Mapped[str] = mapped_column(String(100))
+
+
+class WorkVersion(Base):
+    __tablename__ = "work_versions"
+    __table_args__ = (UniqueConstraint("work_id", "version"), CheckConstraint("version > 0"))
+    id: Mapped[int] = mapped_column(primary_key=True)
+    work_id: Mapped[int] = mapped_column(ForeignKey("works.id"))
+    version: Mapped[int]
+    title: Mapped[str] = mapped_column(Text)
+    abstract: Mapped[str] = mapped_column(Text)
+    authors: Mapped[list[str]] = mapped_column(JSONB)
+    categories: Mapped[list[str]] = mapped_column(JSONB)
+    primary_category: Mapped[str] = mapped_column(String(100))
+    doi: Mapped[str | None]
+    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    source_url: Mapped[str]

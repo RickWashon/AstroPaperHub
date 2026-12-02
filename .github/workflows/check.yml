@@ -1,0 +1,38 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: aph
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: aph_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U aph -d aph_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://aph:ci-only-password@127.0.0.1:5432/aph_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements.lock
+      - run: pip install --no-deps -e .
+      - run: alembic upgrade head
+      - run: alembic check
+      - run: pytest -q
+      - run: npm --prefix frontend ci
+      - run: python scripts/export_openapi.py
+      - run: npm --prefix frontend run generate:api
+      - run: git diff --exit-code -- docs/openapi.json frontend/src/api.d.ts
+      - run: npm --prefix frontend run build

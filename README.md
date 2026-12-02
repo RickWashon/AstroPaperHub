@@ -1,0 +1,69 @@
+# AstroPaperHub
+
+天文学 AI 辅助文献发现与科研知识管理平台，目标是贯通 Paper Loop。当前为本地开发切片（真实 arXiv 抓取受 HTTP 403 阻塞）：arXiv `astro-ph.GA` / `astro-ph.CO` 公开元数据导入、论文版本去重、FastAPI 查询、React 检索与摘要展示。AI、个人文献库、图谱、团组和评阅尚未实现。不要将当前无鉴权服务作为公网或私人文献服务部署。
+
+## 目录
+
+```text
+backend/astropaperhub/   FastAPI、arXiv 解析/导入、数据库模型
+backend/migrations/     Alembic 迁移
+backend/tests/          PostgreSQL 行为与边界测试
+frontend/               React + TypeScript + Vite
+scripts/                本地数据库、配置、OpenAPI、真实验收
+docs/                   数据模型、许可核查、生成的 API 契约
+```
+
+## 本地启动
+
+要求 Node.js 22+、Python 3.12、PostgreSQL 17 + pgvector 0.8。当前服务器使用项目内 micromamba 环境，不动全局环境。已有 micromamba 可直接执行下述命令；没有时按 [官方安装说明](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) 下载到 `.local/bin/`。
+
+```bash
+# 仓库根目录；首次安装
+MAMBA_ROOT_PREFIX="$PWD/.local/mamba" .local/bin/micromamba create -y -p "$PWD/.local/runtime" -f environment.yml
+export PATH="$PWD/.local/runtime/bin:$PATH"
+python -m pip install -r requirements.lock
+python -m pip install --no-deps -e .
+npm --prefix frontend ci
+python scripts/configure-local.py
+bash scripts/local-db.sh start
+createdb -h "$PWD/.local/socket" -p 55432 astropaperhub
+alembic upgrade head
+aph-ingest --category astro-ph.GA --limit 5
+uvicorn astropaperhub.api:app --host 127.0.0.1 --port 8000
+```
+
+另一个终端：
+
+```bash
+npm --prefix frontend run dev
+```
+
+浏览 [本机页面](http://127.0.0.1:5173) 和 [API 文档](http://127.0.0.1:8000/docs)。远程服务器需自行建立 SSH 本地端口转发，不能把远程 loopback 当本机地址。
+
+之后启动只需激活 PATH、启动数据库（若已运行则不要重复 start）和两个服务。停止应用用 Ctrl-C，停止数据库 `bash scripts/local-db.sh stop`。数据库采用当前 OS 用户 peer 认证，仅私有 Unix socket；`.env` 自动生成并忽略，已有配置不会覆盖。另一台机器可配置自己的 PostgreSQL `DATABASE_URL`，迁移需具备创建 vector 扩展权限。
+
+导入每次最多 50 条；多次调用之间至少等待 3 秒。请求失败非零退出并保留堆栈，不返回“空数据成功”。目前同一版本只保留首次快照；不自动刷新同版本的后续元数据纠错。
+
+## 验证与接口更新
+
+```bash
+export PATH="$PWD/.local/runtime/bin:$PATH"
+pytest -q
+# 访问真实 arXiv，写入 5 篇 GA 与 Planck 论文 v1/v2；重复执行无新增重复版本
+python scripts/verify_live.py
+python scripts/export_openapi.py
+npm --prefix frontend run generate:api
+npm --prefix frontend run build
+# 后端和 Vite 均运行后；首次需下载浏览器
+cd frontend
+PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright install chromium
+PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright test empty.spec.ts --workers=1
+# 必须先成功执行 verify_live.py，再运行真实论文展示测试
+PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright test smoke.spec.ts --workers=1
+```
+
+pytest 使用真实 PostgreSQL，每个数据库用例在事务内回滚；合成夹具明确标记。网络失败测试使用真实本地 socket 与 HTTP 503 服务，不替代 `verify_live.py` 的外部抓取。后者网络受阻会直接失败。浏览器测试使用真实 API，不拦截或注入假响应。详细实测结果和限制见 [NOTES.md](NOTES.md)。
+
+变更 API 后同时提交生成的 `docs/openapi.json` 和 `frontend/src/api.d.ts`。Python 精确依赖在 `requirements.lock`，前端在 `package-lock.json`。运行数据、日志、浏览器和依赖都在忽略目录；不提交私人论文与凭据。
+
+开发规范：[AGENTS.md](AGENTS.md)；路线图：[PLAN.md](PLAN.md)；实体：[docs/data-model.md](docs/data-model.md)；许可：[docs/licensing.md](docs/licensing.md)。保留仓库既有 Apache-2.0；本次未复制参考项目代码。

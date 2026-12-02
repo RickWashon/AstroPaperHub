@@ -1,0 +1,31 @@
+# 可执行任务
+
+## P0
+- 核验浏览器空状态交互；提交推送功能分支与 PR，核验远端 CI。
+
+## P1
+- 增量采集游标、全 astro-ph 分类与跨进程请求限流，测试中断续跑。
+- 真实 1k/10k 数据吞吐、延迟与存储基线。
+- 邀请用户、私人收藏/笔记权限隔离，先做跨用户访问负向测试。
+
+## P2
+- ADS/OpenAlex 来源映射与凭据接入。
+- 评估开源 embedding，定义标注样本与检索质量基线。
+- 跟进 Starlette TestClient 的 httpx2 迁移，当前警告保留。
+
+## Backlog
+- 图谱、PDF 版本锚点、证据问答、团组、同行评阅，按 PLAN 阶段推进。
+- 二期公开注册、信誉、身份与公开评价，仅一期验证后启动。
+
+## Blocked
+- 官方 arXiv API HTTP 403：真实 GA 抓取、真实 v1/v2 入库与论文页面闭环。恢复后运行 scripts/verify_live.py 和 frontend/smoke.spec.ts。
+- AstroZotero 上游许可差异：复用代码前核实；不影响独立实现。
+
+## Done
+- 基于已有 main 9757044 初始化功能分支，保留 Apache-2.0。
+- 建立 AGENTS/PLAN/MEMORY/NOTES/TASKS/README 与实体/许可文档。
+- 项目独立 Python/PostgreSQL/pgvector 环境；私有 socket、peer 认证，无系统改动。
+- Alembic 建表、独立库迁移回放和模型一致性验证。
+- 6 项真实 PostgreSQL/本地 HTTP/解析/失败行为测试通过，合成夹具不持久化。
+- OpenAPI 生成前端类型、TypeScript 检查及生产构建通过。
+- 本机前后端 HTTP 与 API 代理均返回 200，空库状态真实。
