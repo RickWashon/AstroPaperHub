@@ -46,3 +46,20 @@ class WorkVersion(Base):
     record_digest: Mapped[str | None] = mapped_column(String(64))
     metadata_source_url: Mapped[str | None]
     metadata_snapshot_sha256: Mapped[str | None] = mapped_column(String(64))
+
+
+class MetadataCheck(Base):
+    __tablename__ = "metadata_checks"
+    __table_args__ = (
+        CheckConstraint("status IN ('matched', 'differences', 'unavailable')", name="ck_metadata_check_status"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    work_version_id: Mapped[int] = mapped_column(ForeignKey("work_versions.id"), index=True)
+    authority: Mapped[str]
+    status: Mapped[str]
+    checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    request_url: Mapped[str] = mapped_column(Text)
+    response_sha256: Mapped[str | None] = mapped_column(String(64))
+    policy: Mapped[str]
+    fields: Mapped[dict] = mapped_column(JSONB)
+    error: Mapped[str | None] = mapped_column(Text)

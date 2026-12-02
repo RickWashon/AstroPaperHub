@@ -4,6 +4,8 @@ import type { components } from './api';
 import './style.css';
 type PaperPage = components['schemas']['PaperPage'];
 
+const checkLabels = {pending:'待核验', matched:'三项书目字段匹配', differences:'存在差异 · 待人工复核', unavailable:'核验受阻'};
+const fieldLabels: Record<string, string> = {identity:'标识', title:'标题', authors:'作者（按顺序）'};
 function App() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
@@ -29,7 +31,7 @@ function App() {
   function search(event: FormEvent) {event.preventDefault(); setFilter({q:query, category, offset:0});}
   return <main>
     <header><a className="brand" href="/">AstroPaperHub <span>α</span></a><span>Paper Loop / 文献发现</span></header>
-    <section className="intro"><p className="eyebrow">ASTRONOMY · ASTROPHYSICS</p><h1>从一篇论文，开始探索。</h1><p>浏览天文预印本与期刊论文，找到下一条研究线索。</p></section>
+    <section className="intro"><p className="eyebrow">ASTRONOMY · ASTROPHYSICS</p><h1>从一篇论文，开始探索。</h1><p>当前为发现与来源核验原型。阅读笔记、证据关联和协同评阅尚未实现。</p></section>
     <form onSubmit={search}>
       <label>标题与摘要<input value={query} onChange={e=>setQuery(e.target.value)} maxLength={200} placeholder="搜索星系、宇宙学或关键词" /></label>
       <label>研究领域<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">全部领域</option><option value="astro-ph.GA">星系天体物理 · GA</option><option value="astro-ph.CO">宇宙学 · CO</option><option value="journal">期刊论文</option></select></label>
@@ -43,10 +45,22 @@ function App() {
         <h2><a href={paper.source_url} target="_blank" rel="noreferrer">{paper.title}</a></h2>
         <p className="authors">{paper.authors.join(', ')}</p>
         {paper.abstract ? <details><summary>阅读摘要</summary><p className="abstract">{paper.abstract}</p></details> : <p className="authors">来源未提供摘要</p>}
+        <details className="verification">
+          <summary>来源核验：{checkLabels[paper.verification.status]}</summary>
+          <p>核验范围仅为标识、标题与作者，不代表论文结论通过审核。摘要、日期、分类与文档版本尚未核验。</p>
+          {paper.verification.checked_at && <p>{paper.verification.authority} · {new Date(paper.verification.checked_at).toLocaleString('zh-CN')}</p>}
+          {paper.verification.error && <p className="error">{paper.verification.error}</p>}
+          {Object.entries(paper.verification.fields).map(([name, field])=><div key={name}>
+            <strong>{fieldLabels[name] || name}：{field.status === 'matched' ? '匹配' : field.status === 'missing' ? '权威记录缺失' : '不同'}</strong>
+            {field.status !== 'matched' && <><p>导入值：{Array.isArray(field.imported) ? field.imported.join(', ') : field.imported}</p><p>权威记录：{Array.isArray(field.authority) ? field.authority.join(', ') : field.authority}</p></>}
+          </div>)}
+          {paper.verification.request_url && <p><a href={paper.verification.request_url} target="_blank" rel="noreferrer">查看核验来源</a> · <a href={`/api/versions/${paper.work_version_id}/checks`} target="_blank" rel="noreferrer">完整核验记录（JSON）</a></p>}
+          {paper.verification.response_sha256 && <p className="digest">响应 SHA256：{paper.verification.response_sha256}</p>}
+        </details>
         <a className="source" href={paper.source_url} target="_blank" rel="noreferrer">查看原文</a>{paper.metadata_source_url && <> · <a className="source" href={paper.metadata_source_url} target="_blank" rel="noreferrer">元数据来源</a></>}
       </article>)}
       <nav aria-label="分页"><button disabled={page.offset===0} onClick={()=>setFilter({...filter, offset:Math.max(0, page.offset-20)})}>上一页</button><button disabled={page.offset+page.limit>=page.total} onClick={()=>setFilter({...filter, offset:page.offset+20})}>下一页</button></nav>
-    </>}</div><footer>公开元数据来自 arXiv 与期刊，由 Astro Radar 汇集 · 当前为本地开发版本</footer>
+    </>}</div><footer>Astro Radar 是本批次发现入口；来源核验状态独立记录 · 本地开发原型</footer>
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

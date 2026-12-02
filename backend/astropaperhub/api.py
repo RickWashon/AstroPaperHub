@@ -1,17 +1,20 @@
 from datetime import datetime
 from typing import Annotated, Literal
-from fastapi import Depends, FastAPI, Query
+from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 from .db import get_session
-from .models import DataSource, Work, WorkVersion
+from .models import DataSource, MetadataCheck, Work, WorkVersion
+from .verification import CheckView
 
 app = FastAPI(title="AstroPaperHub", version="0.1.0")
 
 
 class Paper(BaseModel):
     work_id: int
+    work_version_id: int
+    verification: CheckView
     external_id: str
     version: int | None
     source_name: str
@@ -48,7 +51,7 @@ def list_papers(
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ):
-    # A verified numbered version takes precedence over unversioned snapshots.
+    # A numbered version takes precedence over unversioned snapshots.
     ranked = select(WorkVersion.id, func.row_number().over(
         partition_by=WorkVersion.work_id,
         order_by=(WorkVersion.version.desc().nulls_last(), WorkVersion.updated_at.desc(),
@@ -64,8 +67,26 @@ def list_papers(
         query = query.where(or_(WorkVersion.title.icontains(term, autoescape=True), WorkVersion.abstract.icontains(term, autoescape=True)))
     total = session.scalar(select(func.count()).select_from(query.subquery()))
     rows = session.execute(query.order_by(WorkVersion.updated_at.desc(), Work.id.desc()).limit(limit).offset(offset))
-    items = [Paper(external_id=external_id, source_name=source_name, **{
+    rows = list(rows)
+    ids = [version.id for _, _, version in rows]
+    check_ranks = select(MetadataCheck.id, func.row_number().over(
+        partition_by=MetadataCheck.work_version_id,
+        order_by=(MetadataCheck.checked_at.desc(), MetadataCheck.id.desc()),
+    ).label("rank")).where(MetadataCheck.work_version_id.in_(ids)).subquery()
+    checks = session.scalars(select(MetadataCheck).join(check_ranks,
+        (MetadataCheck.id == check_ranks.c.id) & (check_ranks.c.rank == 1))).all()
+    latest = {check.work_version_id: CheckView.model_validate(check) for check in checks}
+    items = [Paper(external_id=external_id, source_name=source_name, work_version_id=version.id,
+        verification=latest.get(version.id, CheckView()), **{
         name: getattr(version, name) for name in Paper.model_fields
-        if name not in {"external_id", "source_name"}
+        if name not in {"external_id", "source_name", "work_version_id", "verification"}
     }) for external_id, source_name, version in rows]
     return PaperPage(items=items, total=total, limit=limit, offset=offset)
+
+
+@app.get("/api/versions/{version_id}/checks", response_model=list[CheckView])
+def check_history(version_id: int, session: Annotated[Session, Depends(get_session)]):
+    if session.get(WorkVersion, version_id) is None:
+        raise HTTPException(404, "Unknown metadata version")
+    return session.scalars(select(MetadataCheck).where(MetadataCheck.work_version_id == version_id)
+        .order_by(MetadataCheck.checked_at.desc(), MetadataCheck.id.desc())).all()

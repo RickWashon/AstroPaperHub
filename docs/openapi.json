@@ -111,10 +111,196 @@
           }
         }
       }
+    },
+    "/api/versions/{version_id}/checks": {
+      "get": {
+        "summary": "Check History",
+        "operationId": "check_history_api_versions__version_id__checks_get",
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Version Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CheckView"
+                  },
+                  "title": "Response Check History Api Versions  Version Id  Checks Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "CheckView": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "matched",
+              "differences",
+              "unavailable"
+            ],
+            "title": "Status",
+            "default": "pending"
+          },
+          "authority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authority"
+          },
+          "checked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked At"
+          },
+          "request_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Url"
+          },
+          "response_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Sha256"
+          },
+          "policy": {
+            "type": "string",
+            "title": "Policy",
+            "default": "identity-title-authors-v1"
+          },
+          "fields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FieldCheck"
+            },
+            "type": "object",
+            "title": "Fields"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "authority",
+          "checked_at",
+          "request_url",
+          "response_sha256",
+          "policy",
+          "fields",
+          "error"
+        ],
+        "title": "CheckView"
+      },
+      "FieldCheck": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "different",
+              "missing"
+            ],
+            "title": "Status"
+          },
+          "imported": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Imported"
+          },
+          "authority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Authority"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "imported",
+          "authority"
+        ],
+        "title": "FieldCheck"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -133,6 +319,13 @@
           "work_id": {
             "type": "integer",
             "title": "Work Id"
+          },
+          "work_version_id": {
+            "type": "integer",
+            "title": "Work Version Id"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/CheckView"
           },
           "external_id": {
             "type": "string",
@@ -226,6 +419,8 @@
         "type": "object",
         "required": [
           "work_id",
+          "work_version_id",
+          "verification",
           "external_id",
           "version",
           "source_name",

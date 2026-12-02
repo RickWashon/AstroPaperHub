@@ -38,10 +38,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/versions/{version_id}/checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check History */
+        get: operations["check_history_api_versions__version_id__checks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** CheckView */
+        CheckView: {
+            /**
+             * Status
+             * @default pending
+             * @enum {string}
+             */
+            status: "pending" | "matched" | "differences" | "unavailable";
+            /** Authority */
+            authority: string | null;
+            /** Checked At */
+            checked_at: string | null;
+            /** Request Url */
+            request_url: string | null;
+            /** Response Sha256 */
+            response_sha256: string | null;
+            /**
+             * Policy
+             * @default identity-title-authors-v1
+             */
+            policy: string;
+            /** Fields */
+            fields: {
+                [key: string]: components["schemas"]["FieldCheck"];
+            };
+            /** Error */
+            error: string | null;
+        };
+        /** FieldCheck */
+        FieldCheck: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "matched" | "different" | "missing";
+            /** Imported */
+            imported: string | string[];
+            /** Authority */
+            authority: string | string[];
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -51,6 +108,9 @@ export interface components {
         Paper: {
             /** Work Id */
             work_id: number;
+            /** Work Version Id */
+            work_version_id: number;
+            verification: components["schemas"]["CheckView"];
             /** External Id */
             external_id: string;
             /** Version */
@@ -160,6 +220,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaperPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_history_api_versions__version_id__checks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckView"][];
                 };
             };
             /** @description Validation Error */
