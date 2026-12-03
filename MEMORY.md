@@ -10,11 +10,16 @@
 - 当前服务器命令行 Git 无可用 HTTPS/SSH 写凭据；已连接 GitHub 插件可写。首次同步保留原本地提交分支，文件树核对相同后跟踪远端，未重写主干。
 - 外部服务凭据唯一持久来源为 GitHub Secrets：ADS_API_KEY、OPENALEX_API_KEY、SEMANTIC_SCHOLAR_API_KEY。运行时环境注入、SecretStr 脱敏、固定 HTTPS 端点与请求头认证；不读取数据库 .env。
 - 文献来源通过 APH_METADATA_PROVIDER 切换；现阶段仅公共元数据查询，不将第三方来源强行映射为 arXiv WorkVersion。手动 probe 工作流仅 main 可运行，普通 PR CI 不接触真实密钥。
-- Radar 公开快照含 arXiv 和期刊：分别以 arxiv+ID、doi+小写DOI 标识，来源 URL/文件 SHA 可追溯。版本和摘要未知时允许 NULL，前端明确显示；算法标签不进入公共事实字段。未确认版本不可建立文档锚点。
+- Radar 公开快照含 arXiv 和期刊：分别以 arxiv+ID、doi+小写DOI 标识，来源 URL/文件 SHA 可追溯。版本和摘要未知时允许 NULL，前端明确显示；算法标签不进入公共事实字段。没有文件证据的元数据快照不可建立文档锚点；实际私有文件按 SHA256 确定字节版本，不能冒充已核验的来源版本。
 - 查询优先已确认数字版本，再按未标版本快照的来源更新时间/抓取时间排序；跨来源论文合并尚未实现。
 
 - 导入成功不等于来源核验通过。MetadataCheck 追加保存每个 WorkVersion 的检查历史；无检查默认待核验，最新尝试决定显示状态；三字段匹配不等于科学结论可靠。原值和核验值分离，差异不自动覆盖。
 
 - 本地试用身份：24 小时一次性邀请、7 天服务端会话；随机令牌只在数据库存 SHA256。普通用户名无管理员含义；CLI 重发邀请保留数据，--revoke 撤销全部会话/邀请。外部 API 密钥仍只能存 GitHub Secrets，与本地登录邀请分开。
-- PersonalPaperState 的 (user_id, work_id) 主键同时代表个人默认收藏与阅读记录；所有 CRUD/列表/导出由会话限定 owner，不接受客户端 user_id。纯文本论文级笔记暂存在 note，未来 Annotation/Anchor 单独承载版本证据。
+- PersonalPaperState 的 (user_id, work_id) 主键同时代表个人默认收藏与阅读记录；所有 CRUD/列表/导出由会话限定 owner，不接受客户端 user_id。纯文本论文级笔记暂存在 note，Annotation/Anchor 独立承载具体文件版本的证据。
 - 私人写请求校验固定 loopback Origin，Cookie HttpOnly/SameSite Strict，私人响应 no-store。当前 HTTP 隧道未用 Secure Cookie，公网部署前必须改为 HTTPS 并验收。
+
+- 桌面 Web 优先，原文与证据笔记在宽屏并排；移动端只做基本可访问性，完善客户端在 Web 主要功能完成后启动。
+- DocumentAsset 以 owner + Work + SHA256 去重，同一文件跨用户独立授权；固定保存页文本、解析器版本与警告。Anchor 使用 PDF 物理页（1起）、Unicode 码点区间 [start,end) 和逐字引文，归属由文档所有者确定，不跨文件自动迁移。见 docs/adr/0001-private-document-versions.md。
+- 公开 WorkVersion 不被上传修改；文件与 Work 的关联由用户指定，不是来源版本认证。文件只在私有存储，当前没有 S3、OCR、图形坐标锚点或对外分享。
+- 个人导出 schema_version=2，包含全部个人文档哈希与锚点，不嵌入 PDF 字节；原文件单独授权下载。移除收藏保留文档和证据，重新收藏可再次进入；当前不提供文件删除或导出重导。

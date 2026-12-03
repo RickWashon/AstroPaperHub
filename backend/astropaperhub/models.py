@@ -99,3 +99,46 @@ class PersonalPaperState(Base):
     note: Mapped[str] = mapped_column(Text)
     revision: Mapped[int]
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class DocumentAsset(Base):
+    __tablename__ = "document_assets"
+    __table_args__ = (UniqueConstraint('owner_id', 'work_id', 'sha256', name='uq_private_document'),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    work_id: Mapped[int] = mapped_column(ForeignKey('works.id'))
+    sha256: Mapped[str] = mapped_column(String(64))
+    storage_key: Mapped[str] = mapped_column(unique=True)
+    filename: Mapped[str]
+    byte_size: Mapped[int]
+    page_count: Mapped[int]
+    page_texts: Mapped[list[str]] = mapped_column(JSONB)
+    extraction_warnings: Mapped[list[str]] = mapped_column(JSONB)
+    extractor: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Anchor(Base):
+    __tablename__ = 'anchors'
+    __table_args__ = (
+        CheckConstraint('page > 0', name='ck_anchor_page'),
+        CheckConstraint('(text_start IS NULL AND text_end IS NULL AND quote IS NULL) OR '
+                        '(text_start IS NOT NULL AND text_end IS NOT NULL AND text_start >= 0 AND text_end > text_start AND quote IS NOT NULL)', name='ck_anchor_range'),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_asset_id: Mapped[int] = mapped_column(ForeignKey('document_assets.id', ondelete='CASCADE'), index=True)
+    page: Mapped[int]
+    text_start: Mapped[int | None]
+    text_end: Mapped[int | None]
+    quote: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Annotation(Base):
+    __tablename__ = 'annotations'
+    __table_args__ = (CheckConstraint('revision > 0', name='ck_annotation_revision'),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    anchor_id: Mapped[int] = mapped_column(ForeignKey('anchors.id', ondelete='CASCADE'), unique=True)
+    body: Mapped[str] = mapped_column(Text)
+    revision: Mapped[int]
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

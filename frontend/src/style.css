@@ -16,3 +16,26 @@ dialog p { overflow-wrap:anywhere; }
 textarea { width:100%; resize:vertical; font:inherit; color:#e4eaf3; background:#0d1421; border:1px solid #536780; border-radius:6px; padding:12px; line-height:1.6; }
 .note-preview { white-space:pre-wrap; overflow-wrap:anywhere; max-height:9em; overflow:auto; line-height:1.6; }
 .muted { font-size:.85rem; color:#adbed3; }
+
+.documents { margin-top:28px; border-top:1px solid #536780; padding-top:16px; }
+.documents select { width:100%; }
+.check { flex-direction:row; align-items:center; }
+.check input { flex:none; }
+.pdf-view canvas { display:block; width:100%; height:auto; background:white; }
+.pdf-view canvas[data-rendered="false"] { display:none; }
+.evidence { border:1px solid #536780; padding:12px; margin:12px 0; overflow-wrap:anywhere; }
+.evidence blockquote { margin:12px 0; white-space:pre-wrap; }
+
+/* The research workspace is designed for desktop web first. */
+dialog:has(.documents) { width:min(1320px,calc(100% - 48px)); }
+.document-workspace { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr); gap:24px; margin-top:20px; align-items:start; }
+.document-page,.document-evidence { min-width:0; }
+.document-page nav { margin-top:0; align-items:center; justify-content:center; }
+.document-evidence { position:sticky; top:0; max-height:80vh; overflow:auto; padding:4px; }
+.quote-preview { white-space:pre-wrap; max-height:8em; overflow:auto; }
+.extraction-warning { border-left:3px solid #e7be71; padding:0 12px; overflow-wrap:anywhere; }
+@media(max-width:900px) { .document-workspace { grid-template-columns:1fr; } .document-evidence { position:static; max-height:none; } dialog:has(.documents) { width:calc(100% - 24px); } }
+
+.document-page nav { position:sticky; top:0; z-index:1; background:#172235; padding:8px 0; flex-wrap:wrap; }
+.page-jump { display:flex; flex-direction:row; gap:8px; padding:0; border:0; background:transparent; }
+.page-jump input { width:72px; }

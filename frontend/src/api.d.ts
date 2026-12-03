@@ -108,6 +108,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/library/{work_id}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Documents */
+        get: operations["list_documents_api_me_library__work_id__documents_get"];
+        put?: never;
+        /** Upload */
+        post: operations["upload_api_me_library__work_id__documents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/documents/{document_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get File */
+        get: operations["get_file_api_me_documents__document_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/documents/{document_id}/pages/{page}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Page Text */
+        get: operations["page_text_api_me_documents__document_id__pages__page__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/documents/{document_id}/anchors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Anchors */
+        get: operations["list_anchors_api_me_documents__document_id__anchors_get"];
+        put?: never;
+        /** Add Anchor */
+        post: operations["add_anchor_api_me_documents__document_id__anchors_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/anchors/{anchor_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit Annotation */
+        put: operations["edit_annotation_api_me_anchors__anchor_id__put"];
+        post?: never;
+        /** Remove Anchor */
+        delete: operations["remove_anchor_api_me_anchors__anchor_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -163,6 +251,50 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnchorInput */
+        AnchorInput: {
+            /** Page */
+            page: number;
+            /** Text Start */
+            text_start?: number | null;
+            /** Text End */
+            text_end?: number | null;
+            /** Quote */
+            quote?: string | null;
+            /** Note */
+            note: string;
+        };
+        /** AnchorView */
+        AnchorView: {
+            /** Id */
+            id: number;
+            /** Document Asset Id */
+            document_asset_id: number;
+            /** Page */
+            page: number;
+            /** Text Start */
+            text_start: number | null;
+            /** Text End */
+            text_end: number | null;
+            /** Quote */
+            quote: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Note */
+            note: string;
+            /** Revision */
+            revision: number;
+        };
+        /** AnnotationInput */
+        AnnotationInput: {
+            /** Note */
+            note: string;
+            /** Revision */
+            revision: number;
+        };
         /** CheckView */
         CheckView: {
             /**
@@ -190,6 +322,56 @@ export interface components {
             };
             /** Error */
             error: string | null;
+        };
+        /** DocumentExport */
+        DocumentExport: {
+            /** Id */
+            id: number;
+            /** Work Id */
+            work_id: number;
+            /** Sha256 */
+            sha256: string;
+            /** Filename */
+            filename: string;
+            /** Byte Size */
+            byte_size: number;
+            /** Page Count */
+            page_count: number;
+            /** Extraction Warnings */
+            extraction_warnings: string[];
+            /** Extractor */
+            extractor: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Anchors */
+            anchors: components["schemas"]["AnchorView"][];
+        };
+        /** DocumentView */
+        DocumentView: {
+            /** Id */
+            id: number;
+            /** Work Id */
+            work_id: number;
+            /** Sha256 */
+            sha256: string;
+            /** Filename */
+            filename: string;
+            /** Byte Size */
+            byte_size: number;
+            /** Page Count */
+            page_count: number;
+            /** Extraction Warnings */
+            extraction_warnings: string[];
+            /** Extractor */
+            extractor: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** FieldCheck */
         FieldCheck: {
@@ -220,10 +402,12 @@ export interface components {
         LibraryExport: {
             /**
              * Schema Version
-             * @default 1
+             * @default 2
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
+            /** Documents */
+            documents: components["schemas"]["DocumentExport"][];
             /**
              * Exported At
              * Format: date-time
@@ -273,6 +457,17 @@ export interface components {
             limit: number;
             /** Offset */
             offset: number;
+        };
+        /** PageView */
+        PageView: {
+            /** Document Id */
+            document_id: number;
+            /** Sha256 */
+            sha256: string;
+            /** Page */
+            page: number;
+            /** Text */
+            text: string;
         };
         /** Paper */
         Paper: {
@@ -585,6 +780,268 @@ export interface operations {
             header?: never;
             path: {
                 work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_documents_api_me_library__work_id__documents_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_api_me_library__work_id__documents_post: {
+        parameters: {
+            query: {
+                filename: string;
+                rights_confirmed: boolean;
+            };
+            header?: never;
+            path: {
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/pdf": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_file_api_me_documents__document_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    page_text_api_me_documents__document_id__pages__page__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: number;
+                page: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_anchors_api_me_documents__document_id__anchors_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnchorView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_anchor_api_me_documents__document_id__anchors_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnchorInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnchorView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_annotation_api_me_anchors__anchor_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                anchor_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnotationInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnchorView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_anchor_api_me_anchors__anchor_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                anchor_id: number;
             };
             cookie?: never;
         };

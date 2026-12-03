@@ -11,10 +11,12 @@ from .models import DataSource, MetadataCheck, Work, WorkVersion
 from .verification import CheckView
 from .auth import router as auth_router
 from .library import router as library_router
+from .documents import router as documents_router
 
 app = FastAPI(title="AstroPaperHub", version="0.2.0")
 app.include_router(auth_router)
 app.include_router(library_router)
+app.include_router(documents_router)
 
 
 @app.middleware("http")

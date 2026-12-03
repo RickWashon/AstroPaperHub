@@ -9,18 +9,18 @@
 | 实体 | 边界与所有权 |
 | --- | --- |
 | User / Group / GroupMembership | User 已建；Group/GroupMembership 待建；身份与授权独立于公共文献 |
-| DocumentAsset | 具体文件、内容哈希、权限与存储键；关联 WorkVersion，私有默认 |
+| DocumentAsset | 已建：具体文件、内容哈希、owner、Work 与存储键；来源 WorkVersion 映射待证据确认，默认私有 |
 | CitationRelation | 可核查来源的客观引文；source/target Work 与来源证据 |
 | SemanticRelation | 算法推断，模型/参数/得分/生成时间；不伪装引文 |
 | Embedding | 版本、输入哈希、模型/修订/预处理/维度；摘要与全文块索引分离 |
 | Collection / PersonalPaperState | PersonalPaperState 已建；多 Collection、相关性/布局尚未实现 |
-| Annotation / Anchor | 笔记所有者与可见性；Anchor 绑定具体 DocumentAsset、版本与文本/页码/坐标，不仅 Work |
+| Annotation / Anchor | 已建：所有权继承 DocumentAsset；Anchor 绑定具体文件、页码/文本区间，Annotation 保存笔记；坐标后续实现 |
 | Claim / EvidenceRelation | 带作者/来源的主张；支持/反驳/关联证据指向可核查 Anchor |
 | Submission / Discussion | 提交权限与 WorkVersion；讨论范围明确为个人/团组/评阅 |
 | ReviewInvitation / Review | 邀请人、受邀人、COI、状态与目标版本；AI 无评阅者身份 |
 | ReviewComment / AuthorResponse | 人类评阅意见对应章节/图表/结论锚点；作者回应链接意见与修订版本 |
 
-个人用户隔离已实现；开放团组试用前必须实现团组授权、权限负向测试；私人表查询必须受所有者/成员范围约束，不能只靠前端隐藏。未来文件接口用存储键读写，绝不以用户给定任意本机路径访问文件。
+个人用户隔离已实现；开放团组试用前必须实现团组授权、权限负向测试；私人表查询必须受所有者/成员范围约束，不能只靠前端隐藏。文件接口用内部存储键读写，绝不以用户给定任意本机路径访问文件。
 
 ## 0002：实际来源元数据不完整
 
@@ -34,4 +34,12 @@ MetadataCheck 通过 work_version_id 绑定具体快照，保存 authority/statu
 
 User(handle 唯一)；LoginInvitation/LoginSession 存随机令牌哈希、user_id、expires_at；用户删除时登录材料级联删除。PersonalPaperState 的复合主键 user_id + work_id 防止重复收藏，reading_status 仅 to_read/reading/read，tags 为字符串数组，note 为论文级纯文本，revision > 0，updated_at 带时区。所有私有操作在 SQL 中使用会话用户，公共 API 不关联这张私人表。
 
-当前一篇论文一份个人笔记，与 Work 关联，不宣称属于任何 PDF 版本。未来 Annotation/Anchor 独立建表，明确 DocumentAsset/WorkVersion 证据，不能把本字段直接迁移成已确认锚点。
+当前一篇论文一份个人笔记，与 Work 关联，不宣称属于任何 PDF 版本。Annotation/Anchor 已独立建表，以 DocumentAsset 明确字节版本，不能把本字段直接当作原文锚点。
+
+## 0005 私有文件和证据
+
+DocumentAsset 的 (owner_id, work_id, sha256) 唯一，storage_key 也唯一。文件不可覆盖；同时保存 byte_size、page_count、固定 page_texts、extractor 和 extraction_warnings。上传不创建/更改公共 WorkVersion；用户指定关联不构成外部来源认证。
+
+Anchor 的 document_asset_id 指向确定的字节版本，page 为 1 起的物理页。文本锚点的 text_start/text_end/quote 全有或全空，区间使用 Unicode 码点 [start,end)，服务端与保存的页文本逐字核对。页码锚点三字段为空。一个 Anchor 对应一个 Annotation，body 和 revision 可修改，原锚点位置不可覆盖；删除 Anchor 级联删除笔记。
+
+用户删除时其文档数据库记录、锚点和笔记级联删除；本地文件不是数据库事务的一部分，物理清理需另行处理，目前没有用户删除 HTTP 接口。移除 PersonalPaperState 不删除 DocumentAsset。所有读取、写入、文件下载和导出从会话 owner 限定范围。版本约定见 adr/0001-private-document-versions.md。

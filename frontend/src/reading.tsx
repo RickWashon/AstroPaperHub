@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { components } from './api';
+const Documents=lazy(()=>import('./documents'));
 type User = components['schemas']['UserView'];
 type ReadingRecord = components['schemas']['ReadingRecord'];
 type LibraryPage = components['schemas']['LibraryPage'];
@@ -56,11 +57,13 @@ export function ReadingEditor({paper, onClose, onSaved}:{paper:SelectedPaper; on
   const dialog = useRef<HTMLDialogElement>(null);
   const [value, setValue] = useState<ReadingInput|null>(null);
   const [initial, setInitial] = useState('');
+  const [documentDirty,setDocumentDirty]=useState(false);
+  const [documentBusy,setDocumentBusy]=useState(false);
   const [tags, setTags] = useState('');
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
-  const dirty = value !== null && JSON.stringify({...value, tags}) !== initial;
+  const dirty = documentDirty || (value !== null && JSON.stringify({...value, tags}) !== initial);
   useEffect(()=>{
     dialog.current!.showModal();
     const controller = new AbortController();
@@ -77,7 +80,7 @@ export function ReadingEditor({paper, onClose, onSaved}:{paper:SelectedPaper; on
     const warn = (event:BeforeUnloadEvent)=>{if(dirty){event.preventDefault();event.returnValue='';}};
     window.addEventListener('beforeunload',warn);return ()=>window.removeEventListener('beforeunload',warn);
   }, [dirty]);
-  function close() {if(!busy && (!dirty || window.confirm('尚有未保存的草稿，确认关闭？'))) onClose();}
+  function close() {if(!busy && !documentBusy && (!dirty || window.confirm('尚有未保存的草稿，确认关闭？'))) onClose();}
   async function save(event:FormEvent) {
     event.preventDefault(); if (!value) return; setBusy(true);setError('');setMessage('');
     try {
@@ -89,24 +92,25 @@ export function ReadingEditor({paper, onClose, onSaved}:{paper:SelectedPaper; on
     } catch(e) {setError((e as Error).message);} finally {setBusy(false);}
   }
   async function remove() {
-    if (!value || !window.confirm('从我的文献移除，并删除这篇论文的私人笔记和标签？')) return;
+    if (!value || !window.confirm('移除收藏、论文级私人笔记和标签？已上传的 PDF 和原文证据仍会保留。')) return;
     setBusy(true);setError('');
     try {await request<void>(`/api/me/library/${paper.work_id}?revision=${value.revision}`, {method:'DELETE'});onSaved();onClose();}
     catch(e) {setError((e as Error).message);} finally {setBusy(false);}
   }
   return <dialog ref={dialog} aria-labelledby="reading-title" onCancel={e=>{e.preventDefault();close();}}>
-    <div className="identity-row"><h2 id="reading-title">私人阅读记录</h2><button onClick={close} disabled={busy}>关闭</button></div>
-    <p>{paper.title}</p><p className="muted">笔记关联这篇论文，尚未绑定具体文档段落；不会发送到外部 AI 服务。</p>
+    <div className="identity-row"><h2 id="reading-title">私人阅读记录</h2><button onClick={close} disabled={busy||documentBusy}>关闭</button></div>
+    <p>{paper.title}</p><p className="muted">论文级笔记记录整体想法；下方 PDF 证据区可绑定原文页码和引文。内容仅存于私人空间。</p>
     {!value && !error && <p>正在读取…</p>}
     {value && <form className="reading-form" onSubmit={save}>
-      <label htmlFor="reading-status">阅读状态</label><select id="reading-status" disabled={busy} value={value.reading_status} onChange={e=>setValue({...value,reading_status:e.target.value as ReadingInput['reading_status']})}>
+      <label htmlFor="reading-status">阅读状态</label><select id="reading-status" disabled={busy||documentBusy} value={value.reading_status} onChange={e=>setValue({...value,reading_status:e.target.value as ReadingInput['reading_status']})}>
         <option value="to_read">待读</option><option value="reading">在读</option><option value="read">已读</option>
       </select>
-      <label>标签（逗号分隔，最多20个）<input disabled={busy} value={tags} onChange={e=>setTags(e.target.value)} maxLength={820}/></label>
-      <label htmlFor="reading-note">私人笔记</label><textarea id="reading-note" disabled={busy} rows={8} maxLength={20000} value={value.note} onChange={e=>setValue({...value,note:e.target.value})} placeholder="记录问题、观点与需要回到原文核查的证据" />
-      <div className="actions"><button disabled={busy}>保存到我的文献</button>{value.revision > 0 && <button type="button" className="secondary" disabled={busy} onClick={remove}>移除收藏与笔记</button>}</div>
+      <label>标签（逗号分隔，最多20个）<input disabled={busy||documentBusy} value={tags} onChange={e=>setTags(e.target.value)} maxLength={820}/></label>
+      <label htmlFor="reading-note">私人笔记</label><textarea id="reading-note" disabled={busy||documentBusy} rows={8} maxLength={20000} value={value.note} onChange={e=>setValue({...value,note:e.target.value})} placeholder="记录问题、观点与需要回到原文核查的证据" />
+      <div className="actions"><button disabled={busy||documentBusy}>保存到我的文献</button>{value.revision > 0 && <button type="button" className="secondary" disabled={busy||documentBusy} onClick={remove}>移除收藏与笔记</button>}</div>
     </form>}
     {message && <p role="status">{message}</p>}{error && <p role="alert" className="error">{error}</p>}
+    {value && value.revision > 0 && <Suspense fallback={<p>正在加载文档工具…</p>}><Documents workId={paper.work_id} onDirtyChange={setDocumentDirty} onBusyChange={setDocumentBusy}/></Suspense>}
   </dialog>;
 }
 
