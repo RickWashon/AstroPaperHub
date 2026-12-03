@@ -15,7 +15,7 @@
 | Embedding | 版本、输入哈希、模型/修订/预处理/维度；摘要与全文块索引分离 |
 | Collection / PersonalPaperState | PersonalPaperState 已建；多 Collection、相关性/布局尚未实现 |
 | Annotation / Anchor | 已建：所有权继承 DocumentAsset；Anchor 绑定具体文件、页码/文本区间，Annotation 保存笔记；坐标后续实现 |
-| Claim / EvidenceRelation | 带作者/来源的主张；支持/反驳/关联证据指向可核查 Anchor |
+| Claim / EvidenceRelation | 已建：私人主张与支持/反驳/相关判断；关系指向同一所有者的确切 Anchor |
 | Submission / Discussion | 提交权限与 WorkVersion；讨论范围明确为个人/团组/评阅 |
 | ReviewInvitation / Review | 邀请人、受邀人、COI、状态与目标版本；AI 无评阅者身份 |
 | ReviewComment / AuthorResponse | 人类评阅意见对应章节/图表/结论锚点；作者回应链接意见与修订版本 |
@@ -43,3 +43,7 @@ DocumentAsset 的 (owner_id, work_id, sha256) 唯一，storage_key 也唯一。�
 Anchor 的 document_asset_id 指向确定的字节版本，page 为 1 起的物理页。文本锚点的 text_start/text_end/quote 全有或全空，区间使用 Unicode 码点 [start,end)，服务端与保存的页文本逐字核对。页码锚点三字段为空。一个 Anchor 对应一个 Annotation，body 和 revision 可修改，原锚点位置不可覆盖；删除 Anchor 级联删除笔记。
 
 用户删除时其文档数据库记录、锚点和笔记级联删除；本地文件不是数据库事务的一部分，物理清理需另行处理，目前没有用户删除 HTTP 接口。移除 PersonalPaperState 不删除 DocumentAsset。所有读取、写入、文件下载和导出从会话 owner 限定范围。版本约定见 adr/0001-private-document-versions.md。
+
+## 0006 私人主张与证据关系
+
+Claim 保存 owner、正文和聚合 revision；EvidenceRelation 唯一 (claim_id, anchor_id)，kind 限 supports/contradicts/related，理由必填。编辑主张、增加/修改/解除关系均锁定主张并核对修订号；关系不能指向他人锚点。被引用 Anchor 的删除接口返回 409，需先解除关系；删除主张仅级联关系，保留文件/锚点。API 所有者检查及并发行锁细节见 private-claims.md。用户判断与公共 WorkVersion、引文和算法关系分离。

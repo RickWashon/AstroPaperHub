@@ -5,7 +5,7 @@ type User = components['schemas']['UserView'];
 type ReadingRecord = components['schemas']['ReadingRecord'];
 type LibraryPage = components['schemas']['LibraryPage'];
 type ReadingInput = components['schemas']['ReadingInput'];
-export type SelectedPaper = {work_id:number; title:string};
+export type SelectedPaper = {work_id:number; title:string; target?:{document_id:number;page:number;anchor_id:number}};
 
 async function request<T>(url:string, options?:RequestInit):Promise<T> {
   const response = await fetch(url, options);
@@ -110,7 +110,7 @@ export function ReadingEditor({paper, onClose, onSaved}:{paper:SelectedPaper; on
       <div className="actions"><button disabled={busy||documentBusy}>保存到我的文献</button>{value.revision > 0 && <button type="button" className="secondary" disabled={busy||documentBusy} onClick={remove}>移除收藏与笔记</button>}</div>
     </form>}
     {message && <p role="status">{message}</p>}{error && <p role="alert" className="error">{error}</p>}
-    {value && value.revision > 0 && <Suspense fallback={<p>正在加载文档工具…</p>}><Documents workId={paper.work_id} onDirtyChange={setDocumentDirty} onBusyChange={setDocumentBusy}/></Suspense>}
+    {value && (value.revision > 0 || paper.target) && <Suspense fallback={<p>正在加载文档工具…</p>}><Documents workId={paper.work_id} target={paper.target} onDirtyChange={setDocumentDirty} onBusyChange={setDocumentBusy}/></Suspense>}
   </dialog>;
 }
 

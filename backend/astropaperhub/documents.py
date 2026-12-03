@@ -15,7 +15,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .auth import current_user, require_origin
 from .db import get_session
-from .models import User, PersonalPaperState, DocumentAsset, Anchor, Annotation
+from .models import User, PersonalPaperState, DocumentAsset, Anchor, Annotation, EvidenceRelation
 from .storage import PrivateStorage, get_storage
 
 router = APIRouter(prefix='/api/me', tags=['private documents'])
@@ -221,7 +221,12 @@ def edit_annotation(anchor_id: int,payload: AnnotationInput,session: DB,user: Ow
 
 @router.delete('/anchors/{anchor_id}',status_code=204,dependencies=[Depends(require_origin)])
 def remove_anchor(anchor_id: int,session: DB,user: Owner):
-    anchor,_=owned_anchor(session,user.id,anchor_id)
+    anchor=session.scalar(select(Anchor).join(DocumentAsset).where(Anchor.id==anchor_id,
+        DocumentAsset.owner_id==user.id).with_for_update(of=Anchor))
+    if anchor is None:
+        raise HTTPException(404,'Anchor not found')
+    if session.scalar(select(EvidenceRelation.id).where(EvidenceRelation.anchor_id==anchor.id).limit(1)) is not None:
+        raise HTTPException(409,'Anchor is linked to a claim; remove its evidence relations before deleting')
     session.execute(delete(Anchor).where(Anchor.id==anchor.id))
     session.commit()
 

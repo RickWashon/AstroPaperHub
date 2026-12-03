@@ -39,3 +39,14 @@ dialog:has(.documents) { width:min(1320px,calc(100% - 48px)); }
 .document-page nav { position:sticky; top:0; z-index:1; background:#172235; padding:8px 0; flex-wrap:wrap; }
 .page-jump { display:flex; flex-direction:row; gap:8px; padding:0; border:0; background:transparent; }
 .page-jump input { width:72px; }
+
+.claim-dialog {width:min(1320px,calc(100% - 48px))}
+.claim-workspace button {flex-shrink:0;white-space:nowrap}
+.claim-workspace form label {min-width:0}
+.claim-workspace {display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.claim-workspace section {min-width:0}
+.claim-workspace h4 {margin:0.5rem 0}
+.claim-workspace article {padding:1rem;overflow-wrap:anywhere}
+.claim-workspace blockquote {white-space:pre-wrap;max-height:12rem;overflow:auto}
+.claim-workspace .evidence-link-form, .evidence[data-target="true"] {border:2px solid #507aab;padding:1rem}
+@media(max-width:800px){.claim-workspace{grid-template-columns:1fr}}

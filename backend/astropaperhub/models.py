@@ -142,3 +142,28 @@ class Annotation(Base):
     body: Mapped[str] = mapped_column(Text)
     revision: Mapped[int]
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Claim(Base):
+    __tablename__ = 'claims'
+    __table_args__ = (CheckConstraint('revision > 0', name='ck_claim_revision'),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    body: Mapped[str] = mapped_column(Text)
+    revision: Mapped[int]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class EvidenceRelation(Base):
+    __tablename__ = 'evidence_relations'
+    __table_args__ = (
+        UniqueConstraint('claim_id', 'anchor_id', name='uq_claim_anchor'),
+        CheckConstraint("kind IN ('supports', 'contradicts', 'related')", name='ck_evidence_kind'),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    claim_id: Mapped[int] = mapped_column(ForeignKey('claims.id', ondelete='CASCADE'))
+    anchor_id: Mapped[int] = mapped_column(ForeignKey('anchors.id', ondelete='CASCADE'), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    reason: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

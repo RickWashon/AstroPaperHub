@@ -87,7 +87,7 @@ def test_anchor_quote_versions_edit_and_export(docs):
     assert a.put(anchor_path,headers=ORIGIN,json={'note':'Changed note','revision':1}).json()['revision']==2
     assert a.put(anchor_path,headers=ORIGIN,json={'note':'Stale','revision':1}).status_code==409
     exported=a.get('/api/me/library/export').json()
-    assert exported['schema_version']==2 and len(exported['documents'])==2
+    assert exported['schema_version']==3 and len(exported['documents'])==2
     assert exported['documents'][0]['anchors'][0]['note']=='Changed note'
     assert exported['documents'][0]['sha256']==first['sha256']
     assert b.get('/api/me/library/export').json()['documents']==[]

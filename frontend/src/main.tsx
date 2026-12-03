@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { components } from './api';
 import './style.css';
+import { Claims } from './claims';
 import { Identity, PersonalLibrary, ReadingEditor, type SelectedPaper } from './reading';
 type PaperPage = components['schemas']['PaperPage'];
 
@@ -9,7 +10,7 @@ const checkLabels = {pending:'待核验', matched:'三项书目字段匹配', di
 const fieldLabels: Record<string, string> = {identity:'标识', title:'标题', authors:'作者（按顺序）'};
 function App() {
   const [user, setUser] = useState<components['schemas']['UserView'] | null>();
-  const [tab,setTab] = useState<'discovery'|'library'>('discovery');
+  const [tab,setTab] = useState<'discovery'|'library'|'claims'>('discovery');
   const [selected,setSelected] = useState<SelectedPaper|null>(null);
   const [libraryRevision,setLibraryRevision] = useState(0);
   useEffect(()=>{setSelected(null);setTab('discovery');}, [user]);
@@ -39,8 +40,8 @@ function App() {
     <header><a className="brand" href="/">AstroPaperHub <span>α</span></a><span>Paper Loop / 文献发现</span></header>
     <section className="intro"><p className="eyebrow">ASTRONOMY · ASTROPHYSICS</p><h1>从一篇论文，开始探索。</h1><p>发现论文、核对来源，积累自己的阅读记录与研究问题。</p></section>
     <Identity user={user} onChange={setUser}/>
-    <nav className="tabs" aria-label="工作区"><button aria-pressed={tab==='discovery'} onClick={()=>setTab('discovery')}>发现论文</button><button aria-pressed={tab==='library'} disabled={!user} onClick={()=>setTab('library')}>我的文献</button></nav>
-    {tab==='library' && user ? <PersonalLibrary key={user.handle} revision={libraryRevision} onSelect={setSelected}/> : <>
+    <nav className="tabs" aria-label="工作区"><button aria-pressed={tab==='discovery'} onClick={()=>setTab('discovery')}>发现论文</button><button aria-pressed={tab==='library'} disabled={!user} onClick={()=>setTab('library')}>我的文献</button><button aria-pressed={tab==='claims'} disabled={!user} onClick={()=>setTab('claims')}>我的主张</button></nav>
+    {tab==='claims' && user ? <Claims key={user.handle} onSource={setSelected}/> : tab==='library' && user ? <PersonalLibrary key={user.handle} revision={libraryRevision} onSelect={setSelected}/> : <>
     <form onSubmit={search}>
       <label>标题与摘要<input value={query} onChange={e=>setQuery(e.target.value)} maxLength={200} placeholder="搜索星系、宇宙学或关键词" /></label>
       <label>研究领域<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">全部领域</option><option value="astro-ph.GA">星系天体物理 · GA</option><option value="astro-ph.CO">宇宙学 · CO</option><option value="journal">期刊论文</option></select></label>

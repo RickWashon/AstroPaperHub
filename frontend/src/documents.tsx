@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type { components } from './api';
+import type { SelectedPaper } from './reading';
 GlobalWorkerOptions.workerSrc=workerUrl;
 type Document=components['schemas']['DocumentView'];
 type Anchor=components['schemas']['AnchorView'];
@@ -54,11 +55,11 @@ function PdfPage({documentId,page}:{documentId:number;page:number}) {
     {!rendered&&!error&&<p>正在绘制原文页…</p>}<canvas ref={canvas} aria-label={`PDF 第 ${page} 页`} data-rendered={rendered}/></div>;
 }
 
-export default function Documents({workId,onDirtyChange,onBusyChange}:{workId:number;onDirtyChange:(dirty:boolean)=>void;onBusyChange:(busy:boolean)=>void}) {
+export default function Documents({workId,target,onDirtyChange,onBusyChange}:{workId:number;target?:SelectedPaper['target'];onDirtyChange:(dirty:boolean)=>void;onBusyChange:(busy:boolean)=>void}) {
   const workspace=useRef<HTMLDivElement>(null);
   const [assets,setAssets]=useState<Document[]>([]);
-  const [selected,setSelected]=useState<number|null>(null);
-  const [page,setPage]=useState(1);
+  const [selected,setSelected]=useState<number|null>(target?.document_id??null);
+  const [page,setPage]=useState(target?.page??1);
   const [pageData,setPageData]=useState<Page|null>(null);
   const [anchors,setAnchors]=useState<Anchor[]>([]);
   const [selection,setSelection]=useState<{text_start:number;text_end:number;quote:string}|null>(null);
@@ -73,6 +74,9 @@ export default function Documents({workId,onDirtyChange,onBusyChange}:{workId:nu
   useEffect(()=>{onDirtyChange(note.length>0);return ()=>onDirtyChange(false);},[note,onDirtyChange]);
   useEffect(()=>{onBusyChange(busy);return ()=>onBusyChange(false);},[busy,onBusyChange]);
   const asset=assets.find(item=>item.id===selected);
+  useEffect(()=>{
+    if(asset?.id===target?.document_id)workspace.current?.scrollIntoView({block:'start'});
+  },[asset?.id,target]);
   useEffect(()=>{
     const controller=new AbortController();
     api<Document[]>(`/api/me/library/${workId}/documents`,{signal:controller.signal}).then(setAssets)
@@ -150,7 +154,7 @@ export default function Documents({workId,onDirtyChange,onBusyChange}:{workId:nu
         <label htmlFor="evidence-note">证据笔记</label><textarea id="evidence-note" rows={3} value={note} disabled={busy} required maxLength={20000} onChange={e=>setNote(e.target.value)}/>
         <div className="actions"><button disabled={busy}>{editing?'保存证据修改':'保存原文证据'}</button>{editing&&<button type="button" disabled={busy} onClick={()=>{setEditing(null);setNote('');}}>取消编辑</button>}</div>
       </form></>}
-      <h4>此文件版本的证据笔记（{anchors.length}）</h4>{anchors.map(anchor=><div className="evidence" key={anchor.id}>
+      <h4>此文件版本的证据笔记（{anchors.length}）</h4>{anchors.map(anchor=><div className="evidence" data-target={anchor.id===target?.anchor_id} key={anchor.id}>
         <strong>第 {anchor.page} 页 · {anchor.quote?'文本锚点':'页码锚点'}</strong>{anchor.quote&&<blockquote>{anchor.quote}</blockquote>}<p className="note-preview">{anchor.note}</p>
         <div className="actions"><button disabled={busy} onClick={()=>{if(discardDraft()){workspace.current?.scrollIntoView({block:'start'});setPage(anchor.page);setSelection(null);setEditing(null);setNote('');}}}>回到原页</button>
         <button disabled={busy} onClick={()=>{if(discardDraft()){workspace.current?.scrollIntoView({block:'start'});setPage(anchor.page);setSelection(null);setEditing(anchor);setNote(anchor.note);}}}>编辑证据笔记</button><button disabled={busy} onClick={()=>remove(anchor)}>删除证据</button></div>
