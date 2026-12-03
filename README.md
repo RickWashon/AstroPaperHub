@@ -102,3 +102,14 @@ cat .local/invitations/owner.txt
 相同用户、论文和内容哈希重复导入只保存一份。文件关联由上传者确认，平台不据此宣称已核实 arXiv/出版社版本。JSON 导出包含文件哈希和证据，PDF 本身通过“下载原文件”获取。移除收藏会保留文档和原文证据；重新收藏可继续访问。
 
 单文件上限 20 MiB / 300 页；加密或损坏文件明确报错。文字提取有警告时应对照原页，不承诺 OCR 或复杂公式/图形文字完整识别。详细接口、限额、存储与真实文件验证见 [私人文档说明](docs/private-documents.md)。
+
+## 应用交付体积上限
+
+应用交付文件限制为 **100 MB（100,000,000 字节）**。源码、配置、文档等 Git 跟踪文件与 `frontend/dist` 一起计入；开发工具/依赖、数据库和私人 PDF 分开统计。构建产物内打包的依赖仍计入，不按压缩包大小计算。完整开发环境实际可能明显大于 100 MB。
+
+```bash
+npm --prefix frontend run build
+.local/runtime/bin/python scripts/check_delivery_size.py
+```
+
+CI 同样执行检查，超限返回非零状态。PDF 当前为每文件最多 20 MiB，尚未实现累计容量配额。

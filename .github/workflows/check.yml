@@ -36,3 +36,4 @@ jobs:
       - run: npm --prefix frontend run generate:api
       - run: git diff --exit-code -- docs/openapi.json frontend/src/api.d.ts
       - run: npm --prefix frontend run build
+      - run: python scripts/check_delivery_size.py
