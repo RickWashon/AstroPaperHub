@@ -8,8 +8,9 @@ import re
 
 from fastapi import HTTPException
 from pydantic import BaseModel
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select, text, true
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.orm import aliased
 
 from .embedding import Encoder, MODEL_ROOT, WINDOW_POLICY, paper_text
 from .models import DataSource, Work, WorkVersion, Embedding
@@ -136,3 +137,38 @@ def search_public(session, q, mode, category=None):
         results.append((external, name, paper, rank))
     results.sort(key=lambda r: (-r[3].fusion_score, r[1], r[0]))
     return results, total, indexed
+
+
+def related_public(session, work_id, limit):
+    # One statement snapshot for both endpoints, their vectors and coverage.
+    # LATERAL keeps work bounded to this seed's neighborhood, never all pairs.
+    base = indexed_query()
+    seed = base.where(Work.id == work_id).cte('seed')
+    distance = Embedding.vector.cosine_distance(seed.c.vector)
+    neighbors = (base.add_columns(distance.label('distance'))
+        .where(Work.id != work_id).order_by(distance).limit(limit)
+        .correlate(seed).lateral('neighbors'))
+    seed_version = aliased(WorkVersion, seed)
+    seed_embedding = aliased(Embedding, seed)
+    neighbor_version = aliased(WorkVersion, neighbors)
+    neighbor_embedding = aliased(Embedding, neighbors)
+    total = select(func.count()).select_from(latest_public().subquery()).scalar_subquery()
+    indexed = select(func.count()).select_from(base.subquery()).scalar_subquery()
+    query = (select(seed.c.external_id, seed.c.name, seed_version, seed_embedding,
+        neighbors.c.external_id, neighbors.c.name, neighbor_version, neighbor_embedding,
+        neighbors.c.distance, total, indexed,
+        func.tsvector_to_array(seed.c.search_vector), func.tsvector_to_array(neighbors.c.search_vector))
+        .select_from(seed.outerjoin(neighbors, true()))
+        .order_by(neighbors.c.distance, neighbors.c.work_id)
+        .execution_options(populate_existing=True))
+    session.execute(text('SET LOCAL hnsw.ef_search = 100'))
+    session.execute(text("SET LOCAL hnsw.iterative_scan = 'strict_order'"))
+    rows = session.execute(query).all()
+    if not rows:
+        if session.get(Work, work_id) is None:
+            raise HTTPException(404, 'Unknown public work')
+        raise HTTPException(503, 'This paper has no current public embedding; run scripts/index_public.py')
+    source = rows[0][:4]
+    items = [(r[4], r[5], r[6], r[7], 1-float(r[8]), sorted(set(r[11]).intersection(r[12])))
+             for r in rows if r[6] is not None]
+    return source, items, rows[0][9], rows[0][10]

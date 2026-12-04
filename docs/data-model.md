@@ -11,7 +11,7 @@
 | User / Group / GroupMembership | User 已建；Group/GroupMembership 待建；身份与授权独立于公共文献 |
 | DocumentAsset | 已建：具体文件、内容哈希、owner、Work 与存储键；来源 WorkVersion 映射待证据确认，默认私有 |
 | CitationRelation | 可核查来源的客观引文；source/target Work 与来源证据 |
-| SemanticRelation | 算法推断，模型/参数/得分/生成时间；不伪装引文 |
+| SemanticRelation | 当前为即时算法邻域视图，未建持久表：两端版本/Embedding/输入hash、模型/参数/余弦/生成时间，不伪装引文 |
 | Embedding | 已建：公开版本、输入哈希、模型/修订/预处理/维度、标题摘要向量；私人全文块索引未建 |
 | Collection / PersonalPaperState | PersonalPaperState 已建；多 Collection、相关性/布局尚未实现 |
 | Annotation / Anchor | 已建：所有权继承 DocumentAsset；Anchor 绑定具体文件、页码/文本区间，Annotation 保存笔记；坐标后续实现 |

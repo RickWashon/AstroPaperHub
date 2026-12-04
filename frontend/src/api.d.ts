@@ -319,6 +319,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/papers/{work_id}/related": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Related Papers */
+        get: operations["related_papers_api_papers__work_id__related_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/search": {
         parameters: {
             query?: never;
@@ -542,6 +559,27 @@ export interface components {
              */
             created_at: string;
         };
+        /** EmbeddingBasis */
+        EmbeddingBasis: {
+            /** Embedding Id */
+            embedding_id: number;
+            /** Input Sha256 */
+            input_sha256: string;
+            /**
+             * Input Scope
+             * @enum {string}
+             */
+            input_scope: "title_only" | "title_abstract";
+            /** Window Count */
+            window_count: number;
+            /** Token Count */
+            token_count: number;
+            /**
+             * Indexed At
+             * Format: date-time
+             */
+            indexed_at: string;
+        };
         /** EvidenceCreate */
         EvidenceCreate: {
             /** Revision */
@@ -647,6 +685,47 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** IndexedPaper */
+        IndexedPaper: {
+            /** Work Id */
+            work_id: number;
+            /** Work Version Id */
+            work_version_id: number;
+            verification: components["schemas"]["CheckView"];
+            /** External Id */
+            external_id: string;
+            /** Version */
+            version: number | null;
+            /** Source Name */
+            source_name: string;
+            /** Metadata Source Url */
+            metadata_source_url: string | null;
+            /** Title */
+            title: string;
+            /** Abstract */
+            abstract: string | null;
+            /** Authors */
+            authors: string[];
+            /** Categories */
+            categories: string[];
+            /** Primary Category */
+            primary_category: string;
+            /** Doi */
+            doi: string | null;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Source Url */
+            source_url: string;
+            embedding: components["schemas"]["EmbeddingBasis"];
         };
         /** InvitationLogin */
         InvitationLogin: {
@@ -837,6 +916,91 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** RelatedPage */
+        RelatedPage: {
+            source: components["schemas"]["IndexedPaper"];
+            /** Items */
+            items: components["schemas"]["RelatedPaper"][];
+            /** Limit */
+            limit: number;
+            /** Corpus Total */
+            corpus_total: number;
+            /** Indexed Total */
+            indexed_total: number;
+            /** Model Signature */
+            model_signature: string;
+            /**
+             * Model Name
+             * @default all-MiniLM-L6-v2 · local quint8 · English
+             */
+            model_name: string;
+            /**
+             * Input Policy
+             * @default title-abstract-windows-v2
+             */
+            input_policy: string;
+            /**
+             * Method
+             * @default pgvector-cosine-hnsw
+             */
+            method: string;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+        };
+        /** RelatedPaper */
+        RelatedPaper: {
+            /** Work Id */
+            work_id: number;
+            /** Work Version Id */
+            work_version_id: number;
+            verification: components["schemas"]["CheckView"];
+            /** External Id */
+            external_id: string;
+            /** Version */
+            version: number | null;
+            /** Source Name */
+            source_name: string;
+            /** Metadata Source Url */
+            metadata_source_url: string | null;
+            /** Title */
+            title: string;
+            /** Abstract */
+            abstract: string | null;
+            /** Authors */
+            authors: string[];
+            /** Categories */
+            categories: string[];
+            /** Primary Category */
+            primary_category: string;
+            /** Doi */
+            doi: string | null;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Source Url */
+            source_url: string;
+            embedding: components["schemas"]["EmbeddingBasis"];
+            /**
+             * Relation Kind
+             * @default semantic_similarity
+             * @constant
+             */
+            relation_kind: "semantic_similarity";
+            /** Cosine Similarity */
+            cosine_similarity: number;
+            /** Shared Terms */
+            shared_terms: string[];
         };
         /** SearchHit */
         SearchHit: {
@@ -1779,6 +1943,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaperPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    related_papers_api_papers__work_id__related_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RelatedPage"];
                 };
             };
             /** @description Validation Error */

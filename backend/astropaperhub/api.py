@@ -1,6 +1,6 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Annotated, Literal
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -13,7 +13,7 @@ from .auth import router as auth_router
 from .library import router as library_router
 from .documents import router as documents_router
 from .claims import router as claims_router
-from .retrieval import Ranking, search_public, model_signature
+from .retrieval import Ranking, search_public, model_signature, related_public
 
 app = FastAPI(title="AstroPaperHub", version="0.2.0")
 app.include_router(auth_router)
@@ -119,6 +119,59 @@ def paper_view(external_id, source_name, version, checks):
 
 class SearchHit(Paper):
     ranking: Ranking
+
+
+class EmbeddingBasis(BaseModel):
+    embedding_id: int
+    input_sha256: str
+    input_scope: Literal['title_only', 'title_abstract']
+    window_count: int
+    token_count: int
+    indexed_at: datetime
+
+
+class IndexedPaper(Paper):
+    embedding: EmbeddingBasis
+
+
+class RelatedPaper(IndexedPaper):
+    relation_kind: Literal['semantic_similarity'] = 'semantic_similarity'
+    cosine_similarity: float
+    shared_terms: list[str]
+
+
+class RelatedPage(BaseModel):
+    source: IndexedPaper
+    items: list[RelatedPaper]
+    limit: int
+    corpus_total: int
+    indexed_total: int
+    model_signature: str
+    model_name: str = 'all-MiniLM-L6-v2 · local quint8 · English'
+    input_policy: str = 'title-abstract-windows-v2'
+    method: str = 'pgvector-cosine-hnsw'
+    generated_at: datetime
+
+
+def indexed_paper_view(row, checks):
+    external, name, paper, embedding = row
+    return IndexedPaper(**paper_view(external, name, paper, checks).model_dump(), embedding=EmbeddingBasis(
+        embedding_id=embedding.id, input_sha256=embedding.input_sha256,
+        input_scope='title_abstract' if paper.abstract and paper.abstract.strip() else 'title_only',
+        window_count=embedding.window_count, token_count=embedding.token_count, indexed_at=embedding.created_at))
+
+
+@app.get('/api/papers/{work_id}/related', response_model=RelatedPage)
+def related_papers(session: Annotated[Session, Depends(get_session)],
+                   work_id: Annotated[int, Path(ge=1)],
+                   limit: Annotated[int, Query(ge=1, le=20)] = 10):
+    source, rows, total, indexed = related_public(session, work_id, limit)
+    checks = latest_checks(session, [source[2].id, *[r[2].id for r in rows]])
+    return RelatedPage(source=indexed_paper_view(source, checks),
+        items=[RelatedPaper(**indexed_paper_view(r[:4], checks).model_dump(),
+                            cosine_similarity=r[4], shared_terms=r[5]) for r in rows],
+        limit=limit, corpus_total=total, indexed_total=indexed, model_signature=model_signature(),
+        generated_at=datetime.now(timezone.utc))
 
 
 class SearchPage(BaseModel):

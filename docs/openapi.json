@@ -1397,6 +1397,58 @@
         }
       }
     },
+    "/api/papers/{work_id}/related": {
+      "get": {
+        "summary": "Related Papers",
+        "operationId": "related_papers_api_papers__work_id__related_get",
+        "parameters": [
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Work Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelatedPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/search": {
       "get": {
         "summary": "Search Papers",
@@ -2063,6 +2115,49 @@
         ],
         "title": "DocumentView"
       },
+      "EmbeddingBasis": {
+        "properties": {
+          "embedding_id": {
+            "type": "integer",
+            "title": "Embedding Id"
+          },
+          "input_sha256": {
+            "type": "string",
+            "title": "Input Sha256"
+          },
+          "input_scope": {
+            "type": "string",
+            "enum": [
+              "title_only",
+              "title_abstract"
+            ],
+            "title": "Input Scope"
+          },
+          "window_count": {
+            "type": "integer",
+            "title": "Window Count"
+          },
+          "token_count": {
+            "type": "integer",
+            "title": "Token Count"
+          },
+          "indexed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Indexed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "embedding_id",
+          "input_sha256",
+          "input_scope",
+          "window_count",
+          "token_count",
+          "indexed_at"
+        ],
+        "title": "EmbeddingBasis"
+      },
       "EvidenceCreate": {
         "properties": {
           "revision": {
@@ -2362,6 +2457,133 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "IndexedPaper": {
+        "properties": {
+          "work_id": {
+            "type": "integer",
+            "title": "Work Id"
+          },
+          "work_version_id": {
+            "type": "integer",
+            "title": "Work Version Id"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/CheckView"
+          },
+          "external_id": {
+            "type": "string",
+            "title": "External Id"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "metadata_source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Source Url"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "abstract": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abstract"
+          },
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Authors"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "primary_category": {
+            "type": "string",
+            "title": "Primary Category"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doi"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "embedding": {
+            "$ref": "#/components/schemas/EmbeddingBasis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "work_id",
+          "work_version_id",
+          "verification",
+          "external_id",
+          "version",
+          "source_name",
+          "metadata_source_url",
+          "title",
+          "abstract",
+          "authors",
+          "categories",
+          "primary_category",
+          "doi",
+          "published_at",
+          "updated_at",
+          "source_url",
+          "embedding"
+        ],
+        "title": "IndexedPaper"
       },
       "InvitationLogin": {
         "properties": {
@@ -2885,6 +3107,213 @@
           "updated_at"
         ],
         "title": "ReadingRecord"
+      },
+      "RelatedPage": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/IndexedPaper"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RelatedPaper"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "corpus_total": {
+            "type": "integer",
+            "title": "Corpus Total"
+          },
+          "indexed_total": {
+            "type": "integer",
+            "title": "Indexed Total"
+          },
+          "model_signature": {
+            "type": "string",
+            "title": "Model Signature"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name",
+            "default": "all-MiniLM-L6-v2 · local quint8 · English"
+          },
+          "input_policy": {
+            "type": "string",
+            "title": "Input Policy",
+            "default": "title-abstract-windows-v2"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method",
+            "default": "pgvector-cosine-hnsw"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "items",
+          "limit",
+          "corpus_total",
+          "indexed_total",
+          "model_signature",
+          "generated_at"
+        ],
+        "title": "RelatedPage"
+      },
+      "RelatedPaper": {
+        "properties": {
+          "work_id": {
+            "type": "integer",
+            "title": "Work Id"
+          },
+          "work_version_id": {
+            "type": "integer",
+            "title": "Work Version Id"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/CheckView"
+          },
+          "external_id": {
+            "type": "string",
+            "title": "External Id"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "metadata_source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Source Url"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "abstract": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abstract"
+          },
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Authors"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "primary_category": {
+            "type": "string",
+            "title": "Primary Category"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doi"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "embedding": {
+            "$ref": "#/components/schemas/EmbeddingBasis"
+          },
+          "relation_kind": {
+            "type": "string",
+            "const": "semantic_similarity",
+            "title": "Relation Kind",
+            "default": "semantic_similarity"
+          },
+          "cosine_similarity": {
+            "type": "number",
+            "title": "Cosine Similarity"
+          },
+          "shared_terms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Shared Terms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "work_id",
+          "work_version_id",
+          "verification",
+          "external_id",
+          "version",
+          "source_name",
+          "metadata_source_url",
+          "title",
+          "abstract",
+          "authors",
+          "categories",
+          "primary_category",
+          "doi",
+          "published_at",
+          "updated_at",
+          "source_url",
+          "embedding",
+          "cosine_similarity",
+          "shared_terms"
+        ],
+        "title": "RelatedPaper"
       },
       "SearchHit": {
         "properties": {

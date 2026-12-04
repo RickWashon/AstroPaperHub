@@ -114,7 +114,7 @@ export function ReadingEditor({paper, onClose, onSaved}:{paper:SelectedPaper; on
   </dialog>;
 }
 
-export function PersonalLibrary({revision, onSelect}:{revision:number; onSelect:(paper:SelectedPaper)=>void}) {
+export function PersonalLibrary({revision, onSelect, onRelated}:{revision:number; onSelect:(paper:SelectedPaper)=>void; onRelated:(workId:number)=>void}) {
   const [page,setPage] = useState<LibraryPage|null>(null);
   const [status,setStatus] = useState('');
   const [offset,setOffset] = useState(0);
@@ -144,7 +144,7 @@ export function PersonalLibrary({revision, onSelect}:{revision:number; onSelect:
         <div className="meta"><span>{{to_read:'待读',reading:'在读',read:'已读'}[item.reading_status]}</span><span>{item.tags.join(' · ')}</span></div>
         <h2><a href={item.source_url} target="_blank" rel="noreferrer">{item.title}</a></h2>
         <p className="note-preview">{item.note || '尚未记录笔记'}</p>
-        <button onClick={()=>onSelect(item)}>编辑阅读记录</button>
+        <div className="actions"><button onClick={()=>onSelect(item)}>编辑阅读记录</button><button className="secondary" onClick={()=>onRelated(item.work_id)}>查看语义关联</button></div>
       </article>)}
       <nav aria-label="私人文献分页"><button disabled={offset===0} onClick={()=>setOffset(Math.max(0,offset-20))}>上一页</button><button disabled={offset+page.limit>=page.total} onClick={()=>setOffset(offset+20)}>下一页</button></nav>
     </>}
