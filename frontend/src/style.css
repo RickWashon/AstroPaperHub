@@ -50,3 +50,6 @@ dialog:has(.documents) { width:min(1320px,calc(100% - 48px)); }
 .claim-workspace blockquote {white-space:pre-wrap;max-height:12rem;overflow:auto}
 .claim-workspace .evidence-link-form, .evidence[data-target="true"] {border:2px solid #507aab;padding:1rem}
 @media(max-width:800px){.claim-workspace{grid-template-columns:1fr}}
+
+.search-mode {display:flex;flex-direction:column;gap:10px}
+.search-evidence {font-size:.85rem;color:#adbed3;overflow-wrap:anywhere}

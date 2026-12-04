@@ -1,6 +1,7 @@
 from datetime import datetime
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import Computed, Index, CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -166,4 +167,28 @@ class EvidenceRelation(Base):
     anchor_id: Mapped[int] = mapped_column(ForeignKey('anchors.id', ondelete='CASCADE'), index=True)
     kind: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Embedding(Base):
+    __tablename__ = 'embeddings'
+    __table_args__ = (
+        UniqueConstraint('work_version_id', 'model_signature', name='uq_embedding_version_model'),
+        CheckConstraint('window_count > 0 AND token_count > 0', name='ck_embedding_counts'),
+        Index('ix_embedding_vector', 'vector', postgresql_using='hnsw',
+              postgresql_ops={'vector': 'vector_cosine_ops'}),
+        Index('ix_embedding_terms', 'search_vector', postgresql_using='gin'),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    work_version_id: Mapped[int] = mapped_column(ForeignKey('work_versions.id', ondelete='CASCADE'), index=True)
+    model_signature: Mapped[str] = mapped_column(String(64), index=True)
+    input_sha256: Mapped[str] = mapped_column(String(64))
+    model_metadata: Mapped[dict] = mapped_column(JSONB)
+    source_title: Mapped[str] = mapped_column(Text)
+    source_abstract: Mapped[str | None] = mapped_column(Text)
+    search_vector: Mapped[str] = mapped_column(TSVECTOR, Computed(
+        "to_tsvector('english'::regconfig, source_title || ' ' || coalesce(source_abstract, ''))", persisted=True))
+    vector: Mapped[list[float]] = mapped_column(Vector(384))
+    window_count: Mapped[int]
+    token_count: Mapped[int]
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

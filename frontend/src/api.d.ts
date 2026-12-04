@@ -319,6 +319,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Papers */
+        get: operations["search_papers_api_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/versions/{version_id}/checks": {
         parameters: {
             query?: never;
@@ -763,6 +780,29 @@ export interface components {
             /** Offset */
             offset: number;
         };
+        /** Ranking */
+        Ranking: {
+            /** Semantic Rank */
+            semantic_rank: number | null;
+            /** Lexical Rank */
+            lexical_rank: number | null;
+            /** Cosine Similarity */
+            cosine_similarity: number;
+            /** Lexical Score */
+            lexical_score: number;
+            /** Matched Terms */
+            matched_terms: string[];
+            /** Fusion Score */
+            fusion_score: number;
+            /** Input Scope */
+            input_scope: string;
+            /** Window Count */
+            window_count: number;
+            /** Token Count */
+            token_count: number;
+            /** Input Sha256 */
+            input_sha256: string;
+        };
         /** ReadingInput */
         ReadingInput: {
             /**
@@ -797,6 +837,94 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** SearchHit */
+        SearchHit: {
+            /** Work Id */
+            work_id: number;
+            /** Work Version Id */
+            work_version_id: number;
+            verification: components["schemas"]["CheckView"];
+            /** External Id */
+            external_id: string;
+            /** Version */
+            version: number | null;
+            /** Source Name */
+            source_name: string;
+            /** Metadata Source Url */
+            metadata_source_url: string | null;
+            /** Title */
+            title: string;
+            /** Abstract */
+            abstract: string | null;
+            /** Authors */
+            authors: string[];
+            /** Categories */
+            categories: string[];
+            /** Primary Category */
+            primary_category: string;
+            /** Doi */
+            doi: string | null;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Source Url */
+            source_url: string;
+            ranking: components["schemas"]["Ranking"];
+        };
+        /** SearchPage */
+        SearchPage: {
+            /** Items */
+            items: components["schemas"]["SearchHit"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Corpus Total */
+            corpus_total: number;
+            /** Indexed Total */
+            indexed_total: number;
+            /** Model Signature */
+            model_signature: string;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "semantic" | "hybrid";
+            /**
+             * Model Name
+             * @default all-MiniLM-L6-v2 · local quint8 · English
+             */
+            model_name: string;
+            /**
+             * Input Policy
+             * @default title-abstract-windows-v2
+             */
+            input_policy: string;
+            /**
+             * Lexical Method
+             * @default postgres-english-or-ts_rank_cd-normalization2
+             */
+            lexical_method: string;
+            /**
+             * Candidate Window
+             * @default 50
+             */
+            candidate_window: number;
+            /**
+             * Rank Constant
+             * @default 60
+             */
+            rank_constant: number;
         };
         /** UserView */
         UserView: {
@@ -1651,6 +1779,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaperPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_papers_api_search_get: {
+        parameters: {
+            query: {
+                q: string;
+                mode?: "semantic" | "hybrid";
+                category?: ("astro-ph.GA" | "astro-ph.CO" | "journal") | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchPage"];
                 };
             };
             /** @description Validation Error */

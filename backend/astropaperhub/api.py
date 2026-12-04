@@ -13,6 +13,7 @@ from .auth import router as auth_router
 from .library import router as library_router
 from .documents import router as documents_router
 from .claims import router as claims_router
+from .retrieval import Ranking, search_public, model_signature
 
 app = FastAPI(title="AstroPaperHub", version="0.2.0")
 app.include_router(auth_router)
@@ -93,20 +94,65 @@ def list_papers(
     total = session.scalar(select(func.count()).select_from(query.subquery()))
     rows = session.execute(query.order_by(WorkVersion.updated_at.desc(), Work.id.desc()).limit(limit).offset(offset))
     rows = list(rows)
-    ids = [version.id for _, _, version in rows]
-    check_ranks = select(MetadataCheck.id, func.row_number().over(
+    latest = latest_checks(session, [version.id for _, _, version in rows])
+    items = [paper_view(external, name, version, latest) for external, name, version in rows]
+    return PaperPage(items=items, total=total, limit=limit, offset=offset)
+
+
+def latest_checks(session, ids):
+    ranks = select(MetadataCheck.id, func.row_number().over(
         partition_by=MetadataCheck.work_version_id,
         order_by=(MetadataCheck.checked_at.desc(), MetadataCheck.id.desc()),
-    ).label("rank")).where(MetadataCheck.work_version_id.in_(ids)).subquery()
-    checks = session.scalars(select(MetadataCheck).join(check_ranks,
-        (MetadataCheck.id == check_ranks.c.id) & (check_ranks.c.rank == 1))).all()
-    latest = {check.work_version_id: CheckView.model_validate(check) for check in checks}
-    items = [Paper(external_id=external_id, source_name=source_name, work_version_id=version.id,
-        verification=latest.get(version.id, CheckView()), **{
+    ).label('rank')).where(MetadataCheck.work_version_id.in_(ids)).subquery()
+    checks = session.scalars(select(MetadataCheck).join(ranks,
+        (MetadataCheck.id == ranks.c.id) & (ranks.c.rank == 1))).all()
+    return {check.work_version_id: CheckView.model_validate(check) for check in checks}
+
+
+def paper_view(external_id, source_name, version, checks):
+    return Paper(external_id=external_id, source_name=source_name, work_version_id=version.id,
+        verification=checks.get(version.id, CheckView()), **{
         name: getattr(version, name) for name in Paper.model_fields
-        if name not in {"external_id", "source_name", "work_version_id", "verification"}
-    }) for external_id, source_name, version in rows]
-    return PaperPage(items=items, total=total, limit=limit, offset=offset)
+        if name not in {'external_id', 'source_name', 'work_version_id', 'verification'}
+    })
+
+
+class SearchHit(Paper):
+    ranking: Ranking
+
+
+class SearchPage(BaseModel):
+    items: list[SearchHit]
+    total: int
+    limit: int
+    offset: int
+    corpus_total: int
+    indexed_total: int
+    model_signature: str
+    mode: Literal['semantic', 'hybrid']
+    model_name: str = 'all-MiniLM-L6-v2 · local quint8 · English'
+    input_policy: str = 'title-abstract-windows-v2'
+    lexical_method: str = 'postgres-english-or-ts_rank_cd-normalization2'
+    candidate_window: int = 50
+    rank_constant: int = 60
+
+
+@app.get('/api/search', response_model=SearchPage)
+def search_papers(session: Annotated[Session, Depends(get_session)],
+                  q: Annotated[str, Query(min_length=1, max_length=200)],
+                  mode: Literal['semantic', 'hybrid'] = 'hybrid',
+                  category: Literal['astro-ph.GA', 'astro-ph.CO', 'journal'] | None = None,
+                  limit: Annotated[int, Query(ge=1, le=50)] = 20,
+                  offset: Annotated[int, Query(ge=0, le=100)] = 0):
+    if not q.strip():
+        raise HTTPException(422, 'Enter a nonempty research query')
+    rows, total, indexed = search_public(session, q.strip(), mode, category)
+    checks = latest_checks(session, [r[2].id for r in rows[offset:offset+limit]])
+    items = [SearchHit(**paper_view(external, name, version, checks).model_dump(), ranking=ranking)
+             for external, name, version, ranking in rows[offset:offset+limit]]
+    return SearchPage(items=items, total=len(rows), limit=limit, offset=offset, corpus_total=total,
+                      indexed_total=indexed, model_signature=model_signature(), mode=mode)
+
 
 
 @app.get("/api/versions/{version_id}/checks", response_model=list[CheckView])

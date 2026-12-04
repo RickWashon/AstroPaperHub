@@ -32,5 +32,8 @@
 - Claim / EvidenceRelation 是私人判断，不是客观引文或来源核验。关系只链接同一所有者的不可变 Anchor，(claim_id, anchor_id) 唯一；正文及全部关系共用 Claim.revision，写入先锁行核对，防止旧窗口覆盖。
 - 已被主张引用的锚点不能通过 API 删除，需先解除关系；链接与删除共用 Anchor 行锁。删除主张保留原文文件/锚点。移除收藏后仍能从证据关系打开对应文档版本与页码。详见 docs/private-claims.md。
 
-- 语义候选 all-MiniLM-L6-v2 使用官方固定修订的 quint8 ONNX，权重+tokenizer 23,513,036 字节计入交付；许可/哈希/配置在 models/minilm。推理完全本地，目前未接 Web API。
+- 语义候选 all-MiniLM-L6-v2 使用官方固定修订的 quint8 ONNX，权重+tokenizer 23,513,036 字节计入交付；许可/哈希/配置在 models/minilm。推理完全本地，已接实验 Web API。
 - 动态 int8 在混合批次内会改变同一文本的向量；本项目固定逐篇推理保证增量一致性。126 篇实测 29 篇缺摘要、85 篇超过 256 tokens；英文种子上纯语义未优于 BM25，中文探针目标第40。代理种子不是研究者标注，后续需长摘要处理与融合验证。
+
+- 0007 Embedding 仅存公开 WorkVersion 的标题摘要，唯一版本+模型签名；签名含模型修订、预处理和推理依赖版本。完整分窗、payload token 加权聚合、L2；逐窗口推理保持量化稳定。输入或最新版本变化时，旧索引不回退冒充当前结果，重跑 index_public.py 增量更新。
+- 实验检索采用 pgvector 余弦近邻与 PostgreSQL 英文 OR 词项 ts_rank_cd（按文档长度归一化2），每路50、等权 RRF k=60；不是 BM25，也不是个性化推荐。126篇/222窗口/38077 tokens 已入库，重跑0新增。种子上混合未优于语义/BM25，字面检索保持默认，科研质量仍待人工标注。

@@ -25,6 +25,7 @@ numpy==2.5.5
 onnxruntime==1.23.2
 opentelemetry-api==1.45.3
 packaging==26.4
+pgvector==0.4.2
 pluggy==1.7.0
 protobuf==7.36.2
 psycopg-binary==3.3.9

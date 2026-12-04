@@ -4,7 +4,8 @@ import type { components } from './api';
 import './style.css';
 import { Claims } from './claims';
 import { Identity, PersonalLibrary, ReadingEditor, type SelectedPaper } from './reading';
-type PaperPage = components['schemas']['PaperPage'];
+type PaperPage = components['schemas']['PaperPage'] | components['schemas']['SearchPage'];
+type SearchMode = 'literal'|'semantic'|'hybrid';
 
 const checkLabels = {pending:'待核验', matched:'三项书目字段匹配', differences:'存在差异 · 待人工复核', unavailable:'核验受阻'};
 const fieldLabels: Record<string, string> = {identity:'标识', title:'标题', authors:'作者（按顺序）'};
@@ -16,7 +17,8 @@ function App() {
   useEffect(()=>{setSelected(null);setTab('discovery');}, [user]);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
-  const [filter, setFilter] = useState({q:'', category:'', offset:0});
+  const [mode,setMode] = useState<SearchMode>('literal');
+  const [filter, setFilter] = useState<{q:string;category:string;offset:number;mode:SearchMode}>({q:'', category:'', offset:0,mode:'literal'});
   const [page, setPage] = useState<PaperPage | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -25,7 +27,9 @@ function App() {
     setLoading(true); setError(''); setPage(null);
     const params = new URLSearchParams({q:filter.q, offset:String(filter.offset), limit:'20'});
     if (filter.category) params.set('category', filter.category);
-    fetch(`/api/papers?${params}`, {signal:controller.signal})
+    if(filter.mode!=='literal'&&!filter.q.trim()) {setLoading(false);setError('请输入英文研究问题后使用实验检索。');return ()=>controller.abort();}
+    if(filter.mode!=='literal')params.set('mode',filter.mode);
+    fetch(`/api/${filter.mode==='literal'?'papers':'search'}?${params}`, {signal:controller.signal})
       .then(async response => {
         if (!response.ok) throw new Error(`查询失败：HTTP ${response.status}`);
         return response.json() as Promise<PaperPage>;
@@ -35,7 +39,7 @@ function App() {
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [filter]);
-  function search(event: FormEvent) {event.preventDefault(); setFilter({q:query, category, offset:0});}
+  function search(event: FormEvent) {event.preventDefault(); setFilter({q:query, category, offset:0,mode});}
   return <main>
     <header><a className="brand" href="/">AstroPaperHub <span>α</span></a><span>Paper Loop / 文献发现</span></header>
     <section className="intro"><p className="eyebrow">ASTRONOMY · ASTROPHYSICS</p><h1>从一篇论文，开始探索。</h1><p>发现论文、核对来源，积累自己的阅读记录与研究问题。</p></section>
@@ -45,14 +49,22 @@ function App() {
     <form onSubmit={search}>
       <label>标题与摘要<input value={query} onChange={e=>setQuery(e.target.value)} maxLength={200} placeholder="搜索星系、宇宙学或关键词" /></label>
       <label>研究领域<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">全部领域</option><option value="astro-ph.GA">星系天体物理 · GA</option><option value="astro-ph.CO">宇宙学 · CO</option><option value="journal">期刊论文</option></select></label>
+      <div className="search-mode"><label htmlFor="search-mode">检索方式</label><select id="search-mode" value={mode} onChange={e=>setMode(e.target.value as SearchMode)}><option value="literal">字面检索</option><option value="semantic">语义检索（实验）</option><option value="hybrid">混合检索（实验）</option></select></div>
       <button type="submit">搜索文献</button>
     </form>
     <div aria-live="polite">{loading && <p>正在加载文献…</p>}{error && <p role="alert" className="error">{error}。请检查后端服务后重新搜索。</p>}
-    {page && <><div className="results"><h2>文献列表</h2><span>{page.total} 篇 · 每篇展示已收录的最新资料</span></div>
+    {page && <>{'model_signature' in page&&<section className="verification" aria-label="检索依据">
+      <strong>实验性英文标题摘要检索 · 索引覆盖 {page.indexed_total} / {page.corpus_total} 篇</strong>
+      <p>{page.mode==='hybrid'?'融合语义近邻与 PostgreSQL 英文词项排名':'按语义近邻排名'}；每路最多 {page.candidate_window} 个候选。相似度不是正确性概率，也不代表来源已核实。</p>
+      <p>完整标题摘要按 token 分窗聚合；缺摘要时只使用标题。模型未通过天文领域或中文查询的研究者质量验收。</p>
+      <details><summary>模型与排序参数</summary><p>{page.model_name} · {page.input_policy}</p><p>词项方法：{page.lexical_method}（按文档长度归一化）</p><p className="digest">模型签名：{page.model_signature}</p><p>融合参数 k={page.rank_constant}；未设置已验证的相关性阈值，域外问题也可能返回候选。</p></details>
+    </section>}<div className="results"><h2>文献列表</h2><span>{page.total} {'model_signature' in page?'个排序候选':'篇'} · 每篇展示已收录的最新资料</span></div>
       {page.total === 0 && <p className="empty">没有匹配的文献。可调整搜索条件；首次使用请先运行 arXiv 导入命令。</p>}
       {page.items.map(paper=><article key={paper.work_id}>
         <div className="meta"><span>{paper.primary_category}</span><span>{paper.source_name === 'arxiv' ? 'arXiv' : 'DOI'}:{paper.external_id} · {paper.version === null ? '版本未标注' : `v${paper.version}`}</span><time>{new Date(paper.updated_at).toLocaleDateString('zh-CN')}</time></div>
         <h2><a href={paper.source_url} target="_blank" rel="noreferrer">{paper.title}</a></h2>
+        {'ranking' in paper&&<div className="search-evidence"><p>语义候选排名 {paper.ranking.semantic_rank??'未进入前50'} · 词项候选排名 {paper.ranking.lexical_rank??'未进入词项候选'} · 余弦相似度 {paper.ranking.cosine_similarity.toFixed(3)}</p>
+          <p>{paper.ranking.input_scope==='title_only'?'依据仅有的标题':'依据完整标题与摘要'} · 匹配词干：{paper.ranking.matched_terms.join(', ')||'无词项匹配'}</p></div>}
         <p className="authors">{paper.authors.join(', ')}</p>
         {paper.abstract ? <details><summary>阅读摘要</summary><p className="abstract">{paper.abstract}</p></details> : <p className="authors">来源未提供摘要</p>}
         <details className="verification">

@@ -21,3 +21,11 @@ def test_bm25_lexical_baseline_handles_no_match():
     scores = functions['bm25_scores'](['quasar lens', 'banana bread', 'quasar'], ['lens', 'unseen'])
     assert scores[0][0] > 0 and scores[0][1:] == [0, 0]
     assert scores[1] == [0, 0, 0]
+
+
+def test_rrf_uses_only_ranked_candidates_and_deterministic_ties():
+    fuse = functions['rrf_scores']
+    assert fuse(['a', 'b', 'c'], [.9, .8, .7], [0, 2, 0]) == [1/61, 1/62+1/61, 1/63]
+    scores = fuse([f'{i:03}' for i in range(60)], list(range(60)), [0]*60)
+    assert sum(value > 0 for value in scores) == 50
+    assert scores[0] == 0 and scores[-1] == 1/61

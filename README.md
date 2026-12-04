@@ -110,7 +110,7 @@ cat .local/invitations/owner.txt
 
 ## 检索基线（开发阶段）
 
-已加入固定哈希的本地 CPU 语义编码与 BM25 对照脚本，实测现有 126 篇公开标题摘要；当前 Web 搜索仍为字面检索，尚未接入语义接口。85 篇输入超过候选模型长度，中文探针失败，不能宣称语义推荐达标。实测、复现与局限见 [检索基线](docs/retrieval-baseline.md)。模型资源计入下述交付预算，不进入 Git 历史。
+已加入固定哈希的本地 CPU 语义编码与 BM25 对照脚本，实测现有126篇公开标题摘要；当前 Web 已加入实验语义/混合入口。首窗基线有85篇截断，现用完整分窗消除截断；中文探针仍失败，不能宣称检索质量达标。实测、复现与局限见 [检索基线](docs/retrieval-baseline.md)。模型资源计入下述交付预算，不进入 Git 历史。
 
 ## 应用交付体积上限
 
@@ -122,3 +122,19 @@ npm --prefix frontend run build
 ```
 
 CI 同样执行检查，超限返回非零状态。PDF 当前为每文件最多 20 MiB，尚未实现累计容量配额。
+
+## 实验性公开语义检索
+
+在“发现论文”输入英文研究问题，选择“语义检索（实验）”或“混合检索（实验）”，再搜索。页面显示索引覆盖、每篇的排名/匹配词干、是否仅有标题；来源核验保持独立。当前126篇已建索引，默认仍为字面检索。私人PDF/笔记不会进入这个公开索引；中文与天文领域质量尚未获研究者验收，混合排序不保证优于其他模式。
+
+升级/重新建索引（数据库已启动）：
+
+```bash
+.local/runtime/bin/python -m pip install -r requirements.lock
+.local/runtime/bin/python scripts/fetch_embedding_model.py
+.local/runtime/bin/alembic upgrade head
+.local/runtime/bin/python scripts/index_public.py
+# 重启 API，前端开发服务按前述方式启动
+```
+
+新增公开元数据后重跑索引命令；已完成且未变化的输入会跳过。运行方式、参数和真实评估见 [公开检索说明](docs/public-retrieval.md)。当前私人PDF上传需先关联已有论文，独立库外PDF条目和批量导入尚未实现。

@@ -18,7 +18,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from astropaperhub.db import engine
-from astropaperhub.embedding import Encoder, paper_text
+from astropaperhub.embedding import Encoder, paper_text, WINDOW_POLICY
 from astropaperhub.models import DataSource, Work, WorkVersion
 
 
@@ -65,10 +65,23 @@ def ranked_result(keys, scores, expected, *, positive_only=False):
             'seed_reciprocal_rank': 1 / rank if rank else (0 if expected else None)}
 
 
+def rrf_scores(keys, semantic, lexical):
+    # Fixed, untuned engineering policy: equal ranks, k=60, 50 candidates per leg.
+    scores = [0.0] * len(keys)
+    for values, positive_only in ((semantic, False), (lexical, True)):
+        order = sorted(range(len(keys)), key=lambda i: (-float(values[i]), keys[i]))
+        if positive_only:
+            order = [i for i in order if values[i] > 0]
+        for rank, i in enumerate(order[:50], 1):
+            scores[i] += 1 / (60 + rank)
+    return scores
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--queries', type=Path, default=Path('docs/evaluation/retrieval-seeds.json'))
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--complete', action='store_true', help='Encode all non-overlapping token windows')
     parser.add_argument('--max-papers', type=int, default=1000)
     args = parser.parse_args()
     if not 1 <= args.max_papers <= 10000:
@@ -91,30 +104,46 @@ def main():
         raise ValueError(f'Expected evaluation works absent from corpus: {sorted(missing)}')
     started = time.perf_counter(); encoder = Encoder(); load_seconds = time.perf_counter()-started
     started = time.perf_counter()
-    embeddings, truncated = encoder.encode(texts)
+    if args.complete:
+        embeddings, window_counts, token_counts = encoder.encode_complete(texts)
+        truncated = [False] * len(texts)
+    else:
+        embeddings, truncated = encoder.encode(texts)
+        window_counts = [1] * len(texts)
+        token_counts = None
     corpus_seconds = time.perf_counter()-started
     lexical = bm25_scores(texts, [q.query for q in evaluation.queries])
     results = []; latencies = []
     for q, bm25 in zip(evaluation.queries, lexical):
         for _ in range(3):
             started = time.perf_counter()
-            vector, flags = encoder.encode([q.query]); scores = embeddings @ vector[0]
+            if args.complete:
+                vector, _, _ = encoder.encode_complete([q.query]); flags = [False]
+            else:
+                vector, flags = encoder.encode([q.query])
+            scores = embeddings @ vector[0]
             latencies.append(time.perf_counter()-started)
         results.append({'id': q.id, 'language': q.language, 'query': q.query,
                         'expected': q.expected, 'query_truncated': flags[0],
                         'semantic': ranked_result(keys, scores, q.expected),
-                        'bm25': ranked_result(keys, bm25, q.expected, positive_only=True)})
+                        'bm25': ranked_result(keys, bm25, q.expected, positive_only=True),
+                        'hybrid': ranked_result(keys, rrf_scores(keys, scores, bm25), q.expected, positive_only=True)})
     metrics = {}
     for language in ('en', 'zh'):
         judged = [r for r in results if r['language'] == language and r['expected']]
         metrics[language] = {method: {metric: float(np.mean([r[method][metric] for r in judged]))
-            for metric in ('seed_recall_at_10', 'seed_reciprocal_rank')} for method in ('semantic', 'bm25')} if judged else None
+            for metric in ('seed_recall_at_10', 'seed_reciprocal_rank')} for method in ('semantic', 'bm25', 'hybrid')} if judged else None
     corpus_hash = hashlib.sha256(json.dumps(list(zip(keys, texts)), ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
     report = {'generated_at': datetime.now(timezone.utc).isoformat(), 'label_status': evaluation.label_status,
+        'schema_version': 2,
+        'encoding_policy': WINDOW_POLICY if args.complete else {'name': 'title-abstract-first256-v1'},
+        'fusion_policy': {'method': 'RRF', 'constant': 60, 'candidate_window': 50, 'equal_weight': True},
+        'lexical_policy': {'method': 'BM25', 'k1': 1.2, 'b': 0.75, 'tokens': 'lowercase ASCII words/numbers, no stopwords'},
         'model': encoder.manifest, 'query_file_sha256': hashlib.sha256(args.queries.read_bytes()).hexdigest(),
         'corpus': {'count': len(rows), 'text_sha256': corpus_hash,
                    'title_only': sum(not abstract or not abstract.strip() for _, _, _, abstract in rows),
                    'truncated': sum(truncated), 'truncated_keys': [key for key, flag in zip(keys, truncated) if flag],
+                   'window_counts': window_counts, 'payload_token_counts': token_counts,
                    'vector_bytes': embeddings.nbytes},
         'runtime': {name: version(name) for name in ('numpy', 'onnxruntime', 'tokenizers')},
         'performance': {'load_seconds': load_seconds, 'corpus_seconds': corpus_seconds,
@@ -126,7 +155,7 @@ def main():
         'metrics': metrics, 'queries': results,
         'limitations': ['Seed labels are incomplete and agent-authored; not a researcher relevance benchmark.',
                        'English general-purpose model; Chinese is a diagnostic, not supported quality.',
-                       '256-token truncation is counted; input is title plus abstract only, never private documents.',
+                       'Token window/truncation policy is recorded; input is public title/abstract only, never private documents.',
                        'No relevance cutoff calibrated; nearest results do not imply relevance or verified sources.',
                        'Performance is for this small corpus, not a 100k/500k/1m capacity measurement.']}
     args.output.parent.mkdir(parents=True, exist_ok=True)

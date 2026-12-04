@@ -1,0 +1,3958 @@
+{
+  "generated_at": "2026-12-04T07:09:22.783298+00:00",
+  "policy": {
+    "corpus_total": 126,
+    "indexed_total": 126,
+    "model_signature": "bad2a21fcdb6bef5e30c1b1088560b73672456f971a0125c5538e385e528ad2e",
+    "model_name": "all-MiniLM-L6-v2 · local quint8 · English",
+    "input_policy": "title-abstract-windows-v2",
+    "lexical_method": "postgres-english-or-ts_rank_cd-normalization2",
+    "candidate_window": 50,
+    "rank_constant": 60
+  },
+  "method": "Live public HTTP; pgvector cosine and PostgreSQL English OR-terms, ts_rank_cd normalization 2; equal-weight RRF. Not BM25.",
+  "label_status": "agent-authored engineering seeds; incomplete relevance judgments; not researcher validation",
+  "query_file_sha256": "af234b0ebef04dd24c020dff875a5195a3203964fad9b6ed7c417a347b8b7bbf",
+  "metrics": {
+    "en": {
+      "semantic": {
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.7916666666666666
+      },
+      "hybrid": {
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.71875
+      }
+    },
+    "zh": {
+      "semantic": {
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.030303030303030304
+      },
+      "hybrid": {
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.030303030303030304
+      }
+    }
+  },
+  "queries": [
+    {
+      "id": "quasar-echo",
+      "language": "en",
+      "query": "Delayed repeats in the brightness of an unresolved active galaxy caused by gravitational deflection of light",
+      "expected": [
+        "arxiv:2611.38153"
+      ],
+      "basis": "Title explicitly describes strong-lensing echoes in unresolved quasar light curves.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 285.80549359321594,
+        "expected_ranks": {
+          "arxiv:2611.38153": 6
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.16666666666666666,
+        "top10": [
+          {
+            "key": "arxiv:2611.41179",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5208484971270434,
+              "lexical_score": 0.0032258064,
+              "matched_terms": [
+                "bright",
+                "galaxi"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 365,
+              "input_sha256": "cf449f315abb7837ae5dcdc13d702ea37b4e632b74b7516da986c4d49f79abc5"
+            }
+          },
+          {
+            "key": "arxiv:2611.40683",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5197729754583263,
+              "lexical_score": 0.008247423,
+              "matched_terms": [
+                "galaxi",
+                "gravit"
+              ],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 345,
+              "input_sha256": "93963f205022fd61b937f6aad76e7802ab46de2e2217f98a017517ca39849e2e"
+            }
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5099079304988434,
+              "lexical_score": 0.00726257,
+              "matched_terms": [
+                "delay",
+                "galaxi",
+                "repeat"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 351,
+              "input_sha256": "e05de4e83f45304a06798fb0005bb4d319a5de519ba03eb4a17e7d01aa189a29"
+            }
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4890101704296439,
+              "lexical_score": 0.0035714286,
+              "matched_terms": [
+                "galaxi",
+                "gravit",
+                "light"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 210,
+              "input_sha256": "67e21c7918e62eec63e29be8f59f632cf60514e452b064f8bb55e63b59a61979"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202556978",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.48707431554794656,
+              "lexical_score": 0.003984064,
+              "matched_terms": [
+                "galaxi",
+                "light"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 484,
+              "input_sha256": "8b84c739ffe593f5c10acd2dea147b0282a323d6867372059d147574b77fbafb"
+            }
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4843924362191634,
+              "lexical_score": 0.007964602,
+              "matched_terms": [
+                "delay",
+                "galaxi",
+                "light",
+                "unresolv"
+              ],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 408,
+              "input_sha256": "ee1a3b61d8a78649d73694599781e1a286d15a732bcc621b2c7398aa16850322"
+            }
+          },
+          {
+            "key": "arxiv:2611.40009",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.47202265262604093,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 399,
+              "input_sha256": "59d21dd9d5cd0226d9a741ebf2866908f917bdadc62cfab8949c28980ab2f966"
+            }
+          },
+          {
+            "key": "arxiv:2611.38147",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4683934608580649,
+              "lexical_score": 0.0025641026,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 540,
+              "input_sha256": "7de0befc008acdba70a11bf3bcd8fa317b3a7646bbb3a997a66193e3206a3468"
+            }
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4665464619831323,
+              "lexical_score": 0.009166667,
+              "matched_terms": [
+                "bright",
+                "caus",
+                "galaxi",
+                "light"
+              ],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "f368ee647dfcb506eca5bd3d6cc8c2b469be53558fecfe7913c32870ff22ce00"
+            }
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4562905780922677,
+              "lexical_score": 0.0080568725,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 422,
+              "input_sha256": "42c040a9054000def099510f32e93dc3743b9edfe67d61c2f9a7f274d2d7084a"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 66,
+        "elapsed_ms": 112.43107914924622,
+        "expected_ranks": {
+          "arxiv:2611.38153": 4
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.25,
+        "top10": [
+          {
+            "key": "arxiv:2611.40683",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": 5,
+              "cosine_similarity": 0.5197729754583263,
+              "lexical_score": 0.008247423,
+              "matched_terms": [
+                "galaxi",
+                "gravit"
+              ],
+              "fusion_score": 0.0315136476426799,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 345,
+              "input_sha256": "93963f205022fd61b937f6aad76e7802ab46de2e2217f98a017517ca39849e2e"
+            }
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": 2,
+              "cosine_similarity": 0.4665464619831323,
+              "lexical_score": 0.009166667,
+              "matched_terms": [
+                "bright",
+                "caus",
+                "galaxi",
+                "light"
+              ],
+              "fusion_score": 0.030621785881252923,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "f368ee647dfcb506eca5bd3d6cc8c2b469be53558fecfe7913c32870ff22ce00"
+            }
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": 9,
+              "cosine_similarity": 0.5099079304988434,
+              "lexical_score": 0.00726257,
+              "matched_terms": [
+                "delay",
+                "galaxi",
+                "repeat"
+              ],
+              "fusion_score": 0.03036576949620428,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 351,
+              "input_sha256": "e05de4e83f45304a06798fb0005bb4d319a5de519ba03eb4a17e7d01aa189a29"
+            }
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": 7,
+              "cosine_similarity": 0.4843924362191634,
+              "lexical_score": 0.007964602,
+              "matched_terms": [
+                "delay",
+                "galaxi",
+                "light",
+                "unresolv"
+              ],
+              "fusion_score": 0.03007688828584351,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 408,
+              "input_sha256": "ee1a3b61d8a78649d73694599781e1a286d15a732bcc621b2c7398aa16850322"
+            }
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": 6,
+              "cosine_similarity": 0.4562905780922677,
+              "lexical_score": 0.0080568725,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.029437229437229435,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 422,
+              "input_sha256": "42c040a9054000def099510f32e93dc3743b9edfe67d61c2f9a7f274d2d7084a"
+            }
+          },
+          {
+            "key": "arxiv:2611.41179",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 23,
+              "cosine_similarity": 0.5208484971270434,
+              "lexical_score": 0.0032258064,
+              "matched_terms": [
+                "bright",
+                "galaxi"
+              ],
+              "fusion_score": 0.02844163539403516,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 365,
+              "input_sha256": "cf449f315abb7837ae5dcdc13d702ea37b4e632b74b7516da986c4d49f79abc5"
+            }
+          },
+          {
+            "key": "arxiv:2611.40009",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": 14,
+              "cosine_similarity": 0.47202265262604093,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.028438886647841874,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 399,
+              "input_sha256": "59d21dd9d5cd0226d9a741ebf2866908f917bdadc62cfab8949c28980ab2f966"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202556978",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": 18,
+              "cosine_similarity": 0.48707431554794656,
+              "lexical_score": 0.003984064,
+              "matched_terms": [
+                "galaxi",
+                "light"
+              ],
+              "fusion_score": 0.028205128205128206,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 484,
+              "input_sha256": "8b84c739ffe593f5c10acd2dea147b0282a323d6867372059d147574b77fbafb"
+            }
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": 20,
+              "cosine_similarity": 0.4890101704296439,
+              "lexical_score": 0.0035714286,
+              "matched_terms": [
+                "galaxi",
+                "gravit",
+                "light"
+              ],
+              "fusion_score": 0.028125,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 210,
+              "input_sha256": "67e21c7918e62eec63e29be8f59f632cf60514e452b064f8bb55e63b59a61979"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662360",
+            "ranking": {
+              "semantic_rank": 13,
+              "lexical_rank": 10,
+              "cosine_similarity": 0.44246644124588796,
+              "lexical_score": 0.0071698115,
+              "matched_terms": [
+                "activ",
+                "bright",
+                "galaxi"
+              ],
+              "fusion_score": 0.027984344422700584,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 554,
+              "input_sha256": "3f5ee5dea1e05dcb34433ccdfd29f2837e706d142654bdcd964ab89519c65cf3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hydrogen-cross",
+      "language": "en",
+      "query": "Cross correlating neutral hydrogen emission with ionized carbon to study the end of cosmic reionization",
+      "expected": [
+        "arxiv:2611.39902"
+      ],
+      "basis": "Title names 21cm–CII cross-correlations at the end of reionization.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 40.08336365222931,
+        "expected_ranks": {
+          "arxiv:2611.39902": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.39902",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5790964365005493,
+              "lexical_score": 0.016990291,
+              "matched_terms": [
+                "correl",
+                "cross",
+                "emiss",
+                "end",
+                "hydrogen",
+                "ioniz",
+                "neutral",
+                "reioniz"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 438,
+              "input_sha256": "46e34437fb719ee9198991d1db627195a5608ccd640b4cb95746e2ad2d4ee0f9"
+            }
+          },
+          {
+            "key": "arxiv:2611.38158",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5635535288916093,
+              "lexical_score": 0.009550562,
+              "matched_terms": [
+                "emiss",
+                "end",
+                "ioniz",
+                "reioniz"
+              ],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 400,
+              "input_sha256": "689e834abedb6baa549c09cd4060e1959b8ee754d696d540452433843b1517f0"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202660334",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5376391410827637,
+              "lexical_score": 0.005263158,
+              "matched_terms": [
+                "correl",
+                "emiss",
+                "hydrogen"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 298,
+              "input_sha256": "9be0567ba43992069a5ebc5194b1333c14d07f40ffca74bc51f6537a902ce4d4"
+            }
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4945323018590304,
+              "lexical_score": 0.0034313726,
+              "matched_terms": [
+                "correl",
+                "emiss"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 500,
+              "input_sha256": "9f8d26da0c4c4c34d2124fd220d70cdd545b03f69e80cfa9525a4faddd740320"
+            }
+          },
+          {
+            "key": "arxiv:2611.39228",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4891332533697266,
+              "lexical_score": 0.0035714286,
+              "matched_terms": [
+                "carbon",
+                "emiss"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 244,
+              "input_sha256": "1f86b37c6b4416522c74292f2049cdcbf0959f1bd8c2cb99c85b54f72e9b64a0"
+            }
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.48658591508865356,
+              "lexical_score": 0.0040178574,
+              "matched_terms": [
+                "emiss",
+                "ioniz",
+                "reioniz"
+              ],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 468,
+              "input_sha256": "a46eba405da28f90c51273681eebd45f7bf35a917367cdbd3625444fe755310d"
+            }
+          },
+          {
+            "key": "arxiv:2611.38140",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4792907238006592,
+              "lexical_score": 0.0016806723,
+              "matched_terms": [
+                "cosmic",
+                "cross"
+              ],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 530,
+              "input_sha256": "12aa7f3d8ec00a7fdded9a35b392dcb56d18bbb4eee93b66a2de229d18a806c6"
+            }
+          },
+          {
+            "key": "arxiv:2611.41847",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.47876936197280884,
+              "lexical_score": 0.0015625,
+              "matched_terms": [
+                "cosmic"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "29dc6e6341ffd8130040a6daf216fb1545243ff749524afdcf61fc83f9351d9e"
+            }
+          },
+          {
+            "key": "arxiv:2611.40843",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4719537811306853,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 225,
+              "input_sha256": "eec7eac43c557e2ebcba4bee714d472f69a1503a388900021556e2a8b4b64a34"
+            }
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4663354158401489,
+              "lexical_score": 0.0010309279,
+              "matched_terms": [
+                "cosmic",
+                "emiss"
+              ],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 352,
+              "input_sha256": "70a868450e304bad36557d9d32b1e45a00d9037c74d7a3b2bdb6a7b5f35f8018"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 68,
+        "elapsed_ms": 105.89389503002167,
+        "expected_ranks": {
+          "arxiv:2611.39902": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.39902",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 2,
+              "cosine_similarity": 0.5790964365005493,
+              "lexical_score": 0.016990291,
+              "matched_terms": [
+                "correl",
+                "cross",
+                "emiss",
+                "end",
+                "hydrogen",
+                "ioniz",
+                "neutral",
+                "reioniz"
+              ],
+              "fusion_score": 0.03252247488101534,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 438,
+              "input_sha256": "46e34437fb719ee9198991d1db627195a5608ccd640b4cb95746e2ad2d4ee0f9"
+            }
+          },
+          {
+            "key": "arxiv:2611.38158",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": 3,
+              "cosine_similarity": 0.5635535288916093,
+              "lexical_score": 0.009550562,
+              "matched_terms": [
+                "emiss",
+                "end",
+                "ioniz",
+                "reioniz"
+              ],
+              "fusion_score": 0.03200204813108039,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 400,
+              "input_sha256": "689e834abedb6baa549c09cd4060e1959b8ee754d696d540452433843b1517f0"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202660334",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": 5,
+              "cosine_similarity": 0.5376391410827637,
+              "lexical_score": 0.005263158,
+              "matched_terms": [
+                "correl",
+                "emiss",
+                "hydrogen"
+              ],
+              "fusion_score": 0.03125763125763126,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 298,
+              "input_sha256": "9be0567ba43992069a5ebc5194b1333c14d07f40ffca74bc51f6537a902ce4d4"
+            }
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": 6,
+              "cosine_similarity": 0.48658591508865356,
+              "lexical_score": 0.0040178574,
+              "matched_terms": [
+                "emiss",
+                "ioniz",
+                "reioniz"
+              ],
+              "fusion_score": 0.030303030303030304,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 468,
+              "input_sha256": "a46eba405da28f90c51273681eebd45f7bf35a917367cdbd3625444fe755310d"
+            }
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": 9,
+              "cosine_similarity": 0.4945323018590304,
+              "lexical_score": 0.0034313726,
+              "matched_terms": [
+                "correl",
+                "emiss"
+              ],
+              "fusion_score": 0.030117753623188408,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 500,
+              "input_sha256": "9f8d26da0c4c4c34d2124fd220d70cdd545b03f69e80cfa9525a4faddd740320"
+            }
+          },
+          {
+            "key": "arxiv:2611.39228",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": 8,
+              "cosine_similarity": 0.4891332533697266,
+              "lexical_score": 0.0035714286,
+              "matched_terms": [
+                "carbon",
+                "emiss"
+              ],
+              "fusion_score": 0.030090497737556562,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 244,
+              "input_sha256": "1f86b37c6b4416522c74292f2049cdcbf0959f1bd8c2cb99c85b54f72e9b64a0"
+            }
+          },
+          {
+            "key": "arxiv:2611.38567",
+            "ranking": {
+              "semantic_rank": 15,
+              "lexical_rank": 4,
+              "cosine_similarity": 0.44235289096832275,
+              "lexical_score": 0.005339806,
+              "matched_terms": [
+                "correl",
+                "cosmic",
+                "emiss",
+                "studi"
+              ],
+              "fusion_score": 0.028958333333333336,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 463,
+              "input_sha256": "dc75c143226eb0251a29e10c3e9383f82c6d2d78ae0d445a76f366d56e9aa1d2"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102484",
+            "ranking": {
+              "semantic_rank": 28,
+              "lexical_rank": 1,
+              "cosine_similarity": 0.39611151814460754,
+              "lexical_score": 0.025,
+              "matched_terms": [
+                "cosmic"
+              ],
+              "fusion_score": 0.027757078986587184,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 7,
+              "input_sha256": "940ebc6d1c35f9854603ae0075b3db518e4aefab69f08858db32e4f6bd73b39d"
+            }
+          },
+          {
+            "key": "arxiv:2611.41800",
+            "ranking": {
+              "semantic_rank": 16,
+              "lexical_rank": 11,
+              "cosine_similarity": 0.438085675239563,
+              "lexical_score": 0.003,
+              "matched_terms": [
+                "cosmic",
+                "reioniz"
+              ],
+              "fusion_score": 0.027242401779095628,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 217,
+              "input_sha256": "80795602c94c8d0cfcb3bdea3a79dab24a915d1a5b6d2e556bd4e227ec6adbfb"
+            }
+          },
+          {
+            "key": "arxiv:2611.39997",
+            "ranking": {
+              "semantic_rank": 14,
+              "lexical_rank": 17,
+              "cosine_similarity": 0.44518007174670937,
+              "lexical_score": 0.0022624435,
+              "matched_terms": [
+                "ioniz"
+              ],
+              "fusion_score": 0.026500526500526502,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 524,
+              "input_sha256": "4a5d13f47baaf7d0c8aa47b1d3336b209e31e41f9be5bd5ed5c4631d2be97bf9"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing-photometry",
+      "language": "en",
+      "query": "Estimate distances to quasars when some photometric measurements are missing",
+      "expected": [
+        "arxiv:2611.40725"
+      ],
+      "basis": "Title concerns missing-data handling for quasar photometric redshifts.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 37.64514625072479,
+        "expected_ranks": {
+          "arxiv:2611.40725": 6
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.16666666666666666,
+        "top10": [
+          {
+            "key": "arxiv:2611.39459",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.6497539475486862,
+              "lexical_score": 0.0066298344,
+              "matched_terms": [
+                "estim",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 367,
+              "input_sha256": "3b2e48c697388c90c9f377db5e232b382b593f7a9be2f66ed7e64a9da76eb2c4"
+            }
+          },
+          {
+            "key": "arxiv:2611.38188",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.6431992437362232,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "measur",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 325,
+              "input_sha256": "d73b20a9aa0a524c25668f17fa4aed7376d6adabc0871fc2eeec2dad56cb6913"
+            }
+          },
+          {
+            "key": "arxiv:2611.38152",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.6050618886947632,
+              "lexical_score": 0.0042105266,
+              "matched_terms": [
+                "measur",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 395,
+              "input_sha256": "c711c4e2a1b07b5c873221d5fa3ee53e801e12f6e119bc49310375fa4f6e97b5"
+            }
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5764957322778872,
+              "lexical_score": 0.0030973451,
+              "matched_terms": [
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 408,
+              "input_sha256": "ee1a3b61d8a78649d73694599781e1a286d15a732bcc621b2c7398aa16850322"
+            }
+          },
+          {
+            "key": "doi:10.1103/f5rg-k1y7",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5744936123792175,
+              "lexical_score": 0.008333334,
+              "matched_terms": [
+                "quasar"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 24,
+              "input_sha256": "36c80ca9deaa78b012b738d4de21a6da0b4ebe8a2407612b3f7c673bd95b0616"
+            }
+          },
+          {
+            "key": "arxiv:2611.40725",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.539209599589161,
+              "lexical_score": 0.0070652175,
+              "matched_terms": [
+                "estim",
+                "miss",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 409,
+              "input_sha256": "80bcd2a56e8351f74bf1a6be3e9f12c2ab352b6b8f0740e5ca433f3dd9f3e186"
+            }
+          },
+          {
+            "key": "arxiv:2611.38140",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.49213501811027527,
+              "lexical_score": 0.0029411765,
+              "matched_terms": [
+                "measur",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 530,
+              "input_sha256": "12aa7f3d8ec00a7fdded9a35b392dcb56d18bbb4eee93b66a2de229d18a806c6"
+            }
+          },
+          {
+            "key": "arxiv:2611.40755",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.469517437786904,
+              "lexical_score": 0.0038834952,
+              "matched_terms": [
+                "estim",
+                "measur",
+                "miss"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 391,
+              "input_sha256": "8d6cbd27b99f7e2dc952eca78c38bbb182d7e7d53db7cc9e8c6e0e462026043a"
+            }
+          },
+          {
+            "key": "arxiv:2611.38146",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.46437272217111203,
+              "lexical_score": 0.0012048193,
+              "matched_terms": [
+                "estim",
+                "measur"
+              ],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 288,
+              "input_sha256": "5bf92a2364f75077f240f673675c468c252016b9fec8515c07538db62dae8a9e"
+            }
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4605248272418976,
+              "lexical_score": 0.002955665,
+              "matched_terms": [
+                "estim",
+                "measur",
+                "photometr"
+              ],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 410,
+              "input_sha256": "27e35c596a69a76769d032b0416b76947a0d1c976b080b7abbb91676f5733ba5"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 69,
+        "elapsed_ms": 98.29610586166382,
+        "expected_ranks": {
+          "arxiv:2611.40725": 4
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.25,
+        "top10": [
+          {
+            "key": "arxiv:2611.39459",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 4,
+              "cosine_similarity": 0.6497539475486862,
+              "lexical_score": 0.0066298344,
+              "matched_terms": [
+                "estim",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.032018442622950824,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 367,
+              "input_sha256": "3b2e48c697388c90c9f377db5e232b382b593f7a9be2f66ed7e64a9da76eb2c4"
+            }
+          },
+          {
+            "key": "doi:10.1103/f5rg-k1y7",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": 1,
+              "cosine_similarity": 0.5744936123792175,
+              "lexical_score": 0.008333334,
+              "matched_terms": [
+                "quasar"
+              ],
+              "fusion_score": 0.03177805800756621,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 24,
+              "input_sha256": "36c80ca9deaa78b012b738d4de21a6da0b4ebe8a2407612b3f7c673bd95b0616"
+            }
+          },
+          {
+            "key": "arxiv:2611.38188",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": 5,
+              "cosine_similarity": 0.6431992437362232,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "measur",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.0315136476426799,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 325,
+              "input_sha256": "d73b20a9aa0a524c25668f17fa4aed7376d6adabc0871fc2eeec2dad56cb6913"
+            }
+          },
+          {
+            "key": "arxiv:2611.40725",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": 3,
+              "cosine_similarity": 0.539209599589161,
+              "lexical_score": 0.0070652175,
+              "matched_terms": [
+                "estim",
+                "miss",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.031024531024531024,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 409,
+              "input_sha256": "80bcd2a56e8351f74bf1a6be3e9f12c2ab352b6b8f0740e5ca433f3dd9f3e186"
+            }
+          },
+          {
+            "key": "arxiv:2611.38152",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": 7,
+              "cosine_similarity": 0.6050618886947632,
+              "lexical_score": 0.0042105266,
+              "matched_terms": [
+                "measur",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.030798389007344232,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 395,
+              "input_sha256": "c711c4e2a1b07b5c873221d5fa3ee53e801e12f6e119bc49310375fa4f6e97b5"
+            }
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": 10,
+              "cosine_similarity": 0.5764957322778872,
+              "lexical_score": 0.0030973451,
+              "matched_terms": [
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.029910714285714284,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 408,
+              "input_sha256": "ee1a3b61d8a78649d73694599781e1a286d15a732bcc621b2c7398aa16850322"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102454",
+            "ranking": {
+              "semantic_rank": 14,
+              "lexical_rank": 2,
+              "cosine_similarity": 0.42856529355049133,
+              "lexical_score": 0.0076923077,
+              "matched_terms": [
+                "estim"
+              ],
+              "fusion_score": 0.02964254577157803,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 19,
+              "input_sha256": "97493a692c70f5081a02d670840a8257a7a0a6a60e875ea7981acdef45320bd3"
+            }
+          },
+          {
+            "key": "arxiv:2611.40755",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": 8,
+              "cosine_similarity": 0.469517437786904,
+              "lexical_score": 0.0038834952,
+              "matched_terms": [
+                "estim",
+                "measur",
+                "miss"
+              ],
+              "fusion_score": 0.029411764705882353,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 391,
+              "input_sha256": "8d6cbd27b99f7e2dc952eca78c38bbb182d7e7d53db7cc9e8c6e0e462026043a"
+            }
+          },
+          {
+            "key": "arxiv:2611.38140",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": 12,
+              "cosine_similarity": 0.49213501811027527,
+              "lexical_score": 0.0029411765,
+              "matched_terms": [
+                "measur",
+                "photometr",
+                "quasar"
+              ],
+              "fusion_score": 0.028814262023217248,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 530,
+              "input_sha256": "12aa7f3d8ec00a7fdded9a35b392dcb56d18bbb4eee93b66a2de229d18a806c6"
+            }
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": 11,
+              "cosine_similarity": 0.4605248272418976,
+              "lexical_score": 0.002955665,
+              "matched_terms": [
+                "estim",
+                "measur",
+                "photometr"
+              ],
+              "fusion_score": 0.028370221327967807,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 410,
+              "input_sha256": "27e35c596a69a76769d032b0416b76947a0d1c976b080b7abbb91676f5733ba5"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "galactic-warp",
+      "language": "en",
+      "query": "Use stellar chemical abundances to trace the bent plane of our Galaxy",
+      "expected": [
+        "arxiv:2611.39812",
+        "arxiv:2611.39982"
+      ],
+      "basis": "Both titles connect element abundances to the Milky Way warp.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 37.366434931755066,
+        "expected_ranks": {
+          "arxiv:2611.39812": 2,
+          "arxiv:2611.39982": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.39982",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.7087258100509644,
+              "lexical_score": 0.008045977,
+              "matched_terms": [
+                "abund",
+                "chemic",
+                "galaxi",
+                "stellar",
+                "trace",
+                "use"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 376,
+              "input_sha256": "5141dc45613372a4204a82727d7760a882a60377568f315b37c90002c275458f"
+            }
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5962437987327576,
+              "lexical_score": 0.007423581,
+              "matched_terms": [
+                "abund",
+                "chemic",
+                "plane",
+                "trace",
+                "use"
+              ],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 544,
+              "input_sha256": "cd04a5397b7f04aa8e218d4dbaaa5b97213c5413f1cce3667b96f3ababb74421"
+            }
+          },
+          {
+            "key": "arxiv:2611.38853",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5779481106385028,
+              "lexical_score": 0.003940887,
+              "matched_terms": [
+                "abund",
+                "chemic",
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 458,
+              "input_sha256": "2cc57daf0a52e0107aa1d6b3e51df7ae6323e1fd8dc8fffdfffad097b76e5308"
+            }
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.530787467956543,
+              "lexical_score": 0.0049107145,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 468,
+              "input_sha256": "a46eba405da28f90c51273681eebd45f7bf35a917367cdbd3625444fe755310d"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202661684",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.525341808795929,
+              "lexical_score": 0.0026548672,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 472,
+              "input_sha256": "46776f841cf591f900b35f62769c256f8e9a6d43ea7db43a06d4bd9e3862e0f5"
+            }
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5248869344659496,
+              "lexical_score": 0.009004739,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 422,
+              "input_sha256": "42c040a9054000def099510f32e93dc3743b9edfe67d61c2f9a7f274d2d7084a"
+            }
+          },
+          {
+            "key": "arxiv:2611.38567",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5245561003684998,
+              "lexical_score": 0.0072815535,
+              "matched_terms": [
+                "abund",
+                "galaxi",
+                "stellar"
+              ],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 463,
+              "input_sha256": "dc75c143226eb0251a29e10c3e9383f82c6d2d78ae0d445a76f366d56e9aa1d2"
+            }
+          },
+          {
+            "key": "arxiv:2611.38157",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5118267827137252,
+              "lexical_score": 0.0031413613,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 364,
+              "input_sha256": "0cf96a20f30d17ff487e51e8c43e052106750f07f61d34ec1a6ac67ae1e2ff78"
+            }
+          },
+          {
+            "key": "arxiv:2611.38280",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.503360390663147,
+              "lexical_score": 0.008045977,
+              "matched_terms": [
+                "galaxi",
+                "trace",
+                "use"
+              ],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 385,
+              "input_sha256": "8e9c04b5242f1f65b2ae83a8b9690a98cbcf33ad053e5c2fcb24e9e315f2738a"
+            }
+          },
+          {
+            "key": "arxiv:2611.41179",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5032051951648355,
+              "lexical_score": 0.0069892476,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 365,
+              "input_sha256": "cf449f315abb7837ae5dcdc13d702ea37b4e632b74b7516da986c4d49f79abc5"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 62,
+        "elapsed_ms": 99.7631847858429,
+        "expected_ranks": {
+          "arxiv:2611.39812": 3,
+          "arxiv:2611.39982": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.39982",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 4,
+              "cosine_similarity": 0.7087258100509644,
+              "lexical_score": 0.008045977,
+              "matched_terms": [
+                "abund",
+                "chemic",
+                "galaxi",
+                "stellar",
+                "trace",
+                "use"
+              ],
+              "fusion_score": 0.032018442622950824,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 376,
+              "input_sha256": "5141dc45613372a4204a82727d7760a882a60377568f315b37c90002c275458f"
+            }
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": 2,
+              "cosine_similarity": 0.5248869344659496,
+              "lexical_score": 0.009004739,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.03128054740957967,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 422,
+              "input_sha256": "42c040a9054000def099510f32e93dc3743b9edfe67d61c2f9a7f274d2d7084a"
+            }
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": 7,
+              "cosine_similarity": 0.5962437987327576,
+              "lexical_score": 0.007423581,
+              "matched_terms": [
+                "abund",
+                "chemic",
+                "plane",
+                "trace",
+                "use"
+              ],
+              "fusion_score": 0.031054405392392875,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 544,
+              "input_sha256": "cd04a5397b7f04aa8e218d4dbaaa5b97213c5413f1cce3667b96f3ababb74421"
+            }
+          },
+          {
+            "key": "arxiv:2611.38280",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": 3,
+              "cosine_similarity": 0.503360390663147,
+              "lexical_score": 0.008045977,
+              "matched_terms": [
+                "galaxi",
+                "trace",
+                "use"
+              ],
+              "fusion_score": 0.03036576949620428,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 385,
+              "input_sha256": "8e9c04b5242f1f65b2ae83a8b9690a98cbcf33ad053e5c2fcb24e9e315f2738a"
+            }
+          },
+          {
+            "key": "arxiv:2611.38567",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": 9,
+              "cosine_similarity": 0.5245561003684998,
+              "lexical_score": 0.0072815535,
+              "matched_terms": [
+                "abund",
+                "galaxi",
+                "stellar"
+              ],
+              "fusion_score": 0.029418126757516764,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 463,
+              "input_sha256": "dc75c143226eb0251a29e10c3e9383f82c6d2d78ae0d445a76f366d56e9aa1d2"
+            }
+          },
+          {
+            "key": "arxiv:2611.41179",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": 11,
+              "cosine_similarity": 0.5032051951648355,
+              "lexical_score": 0.0069892476,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.028370221327967807,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 365,
+              "input_sha256": "cf449f315abb7837ae5dcdc13d702ea37b4e632b74b7516da986c4d49f79abc5"
+            }
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": 19,
+              "cosine_similarity": 0.530787467956543,
+              "lexical_score": 0.0049107145,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.028283227848101264,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 468,
+              "input_sha256": "a46eba405da28f90c51273681eebd45f7bf35a917367cdbd3625444fe755310d"
+            }
+          },
+          {
+            "key": "arxiv:2611.38853",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": 22,
+              "cosine_similarity": 0.5779481106385028,
+              "lexical_score": 0.003940887,
+              "matched_terms": [
+                "abund",
+                "chemic",
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.028068137824235385,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 458,
+              "input_sha256": "2cc57daf0a52e0107aa1d6b3e51df7ae6323e1fd8dc8fffdfffad097b76e5308"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662360",
+            "ranking": {
+              "semantic_rank": 16,
+              "lexical_rank": 13,
+              "cosine_similarity": 0.459291934967041,
+              "lexical_score": 0.006037736,
+              "matched_terms": [
+                "galaxi",
+                "stellar"
+              ],
+              "fusion_score": 0.026856524873828405,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 554,
+              "input_sha256": "3f5ee5dea1e05dcb34433ccdfd29f2837e706d142654bdcd964ab89519c65cf3"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202556978",
+            "ranking": {
+              "semantic_rank": 19,
+              "lexical_rank": 12,
+              "cosine_similarity": 0.45114332146306846,
+              "lexical_score": 0.0067729084,
+              "matched_terms": [
+                "galaxi",
+                "stellar",
+                "use"
+              ],
+              "fusion_score": 0.026547116736990152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 484,
+              "input_sha256": "8b84c739ffe593f5c10acd2dea147b0282a323d6867372059d147574b77fbafb"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "halo-dispersion",
+      "language": "en",
+      "query": "Analytical projected velocity dispersions for an isotropic Navarro Frenk White halo",
+      "expected": [
+        "arxiv:2611.40990"
+      ],
+      "basis": "Title identifies closed-form line-of-sight and aperture dispersions for isotropic NFW.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 38.32794725894928,
+        "expected_ranks": {
+          "arxiv:2611.40990": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.40990",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5627637170098007,
+              "lexical_score": 0.012735849,
+              "matched_terms": [
+                "analyt",
+                "dispers",
+                "frenk",
+                "halo",
+                "isotrop",
+                "navarro",
+                "project",
+                "veloc",
+                "white"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 546,
+              "input_sha256": "6939999df78e26fc3ed282add4048104120cb7e987510a5eb367cf289ebebcd2"
+            }
+          },
+          {
+            "key": "arxiv:2611.38296",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.37246308490854063,
+              "lexical_score": 0.002051282,
+              "matched_terms": [
+                "halo",
+                "veloc"
+              ],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 399,
+              "input_sha256": "bd27b6bc0e5c5e924ace529dc0ece3061ac66bbecfdc8bb10040f39dcc136a4c"
+            }
+          },
+          {
+            "key": "arxiv:2611.40629",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.3502234399052334,
+              "lexical_score": 0.0033613446,
+              "matched_terms": [
+                "dispers",
+                "veloc"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 478,
+              "input_sha256": "edae24bb698224628379716790796a48d6db962c7d4a29828c1eed9a44348931"
+            }
+          },
+          {
+            "key": "arxiv:2611.38161",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.3201821851621762,
+              "lexical_score": 0.0032085562,
+              "matched_terms": [
+                "dispers",
+                "halo",
+                "veloc"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 469,
+              "input_sha256": "b3685e157f9b88f4ca8a29524c0009bf9b325db6d0b43d548d603b3675503105"
+            }
+          },
+          {
+            "key": "arxiv:2611.40222",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.30077470245286264,
+              "lexical_score": 0.0023255814,
+              "matched_terms": [
+                "analyt",
+                "project"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 394,
+              "input_sha256": "a5874b611d32217307cc0e5f3f7f56a6c846e67d71cb5e85f5f36e587e8809e4"
+            }
+          },
+          {
+            "key": "arxiv:2611.38559",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.29818786393476393,
+              "lexical_score": 0.0012820513,
+              "matched_terms": [
+                "veloc"
+              ],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 350,
+              "input_sha256": "8630b178a00028acdd0b007805ace297e9e9e51416428faa89aa049d203701b3"
+            }
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.29710153954616003,
+              "lexical_score": 0.00043668124,
+              "matched_terms": [
+                "veloc"
+              ],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 544,
+              "input_sha256": "cd04a5397b7f04aa8e218d4dbaaa5b97213c5413f1cce3667b96f3ababb74421"
+            }
+          },
+          {
+            "key": "doi:10.1093/mnras/stag2213",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.29646835944245153,
+              "lexical_score": 0.0020408165,
+              "matched_terms": [
+                "halo"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 432,
+              "input_sha256": "cb0929ca8845b71af4ebb1f77ea025eec7d2fa008f938b41d21606964b9c8ff4"
+            }
+          },
+          {
+            "key": "arxiv:2611.41188",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2915153329661295,
+              "lexical_score": 0.0007042254,
+              "matched_terms": [
+                "halo"
+              ],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 292,
+              "input_sha256": "90a349e39617616383948019a3999fe0a23811bb54f0baa8f54d1f08b5a1bb4f"
+            }
+          },
+          {
+            "key": "arxiv:2611.39761",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.28559563841845814,
+              "lexical_score": 0.00047169812,
+              "matched_terms": [
+                "dispers"
+              ],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 517,
+              "input_sha256": "cfa46a4028ff6ea63b2e42fcf0dd270f67fc453a8892f2c82a2b09d5053c9dfd"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 61,
+        "elapsed_ms": 97.67617285251617,
+        "expected_ranks": {
+          "arxiv:2611.40990": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.40990",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 1,
+              "cosine_similarity": 0.5627637170098007,
+              "lexical_score": 0.012735849,
+              "matched_terms": [
+                "analyt",
+                "dispers",
+                "frenk",
+                "halo",
+                "isotrop",
+                "navarro",
+                "project",
+                "veloc",
+                "white"
+              ],
+              "fusion_score": 0.03278688524590164,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 546,
+              "input_sha256": "6939999df78e26fc3ed282add4048104120cb7e987510a5eb367cf289ebebcd2"
+            }
+          },
+          {
+            "key": "arxiv:2611.40629",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": 7,
+              "cosine_similarity": 0.3502234399052334,
+              "lexical_score": 0.0033613446,
+              "matched_terms": [
+                "dispers",
+                "veloc"
+              ],
+              "fusion_score": 0.030798389007344232,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 478,
+              "input_sha256": "edae24bb698224628379716790796a48d6db962c7d4a29828c1eed9a44348931"
+            }
+          },
+          {
+            "key": "arxiv:2611.38161",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": 8,
+              "cosine_similarity": 0.3201821851621762,
+              "lexical_score": 0.0032085562,
+              "matched_terms": [
+                "dispers",
+                "halo",
+                "veloc"
+              ],
+              "fusion_score": 0.030330882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 469,
+              "input_sha256": "b3685e157f9b88f4ca8a29524c0009bf9b325db6d0b43d548d603b3675503105"
+            }
+          },
+          {
+            "key": "arxiv:2611.38296",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": 15,
+              "cosine_similarity": 0.37246308490854063,
+              "lexical_score": 0.002051282,
+              "matched_terms": [
+                "halo",
+                "veloc"
+              ],
+              "fusion_score": 0.02946236559139785,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 399,
+              "input_sha256": "bd27b6bc0e5c5e924ace529dc0ece3061ac66bbecfdc8bb10040f39dcc136a4c"
+            }
+          },
+          {
+            "key": "arxiv:2611.40222",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": 12,
+              "cosine_similarity": 0.30077470245286264,
+              "lexical_score": 0.0023255814,
+              "matched_terms": [
+                "analyt",
+                "project"
+              ],
+              "fusion_score": 0.029273504273504274,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 394,
+              "input_sha256": "a5874b611d32217307cc0e5f3f7f56a6c846e67d71cb5e85f5f36e587e8809e4"
+            }
+          },
+          {
+            "key": "doi:10.1093/mnras/stag2213",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": 16,
+              "cosine_similarity": 0.29646835944245153,
+              "lexical_score": 0.0020408165,
+              "matched_terms": [
+                "halo"
+              ],
+              "fusion_score": 0.02786377708978328,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 432,
+              "input_sha256": "cb0929ca8845b71af4ebb1f77ea025eec7d2fa008f938b41d21606964b9c8ff4"
+            }
+          },
+          {
+            "key": "arxiv:2611.38559",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": 23,
+              "cosine_similarity": 0.29818786393476393,
+              "lexical_score": 0.0012820513,
+              "matched_terms": [
+                "veloc"
+              ],
+              "fusion_score": 0.02719970792259949,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 350,
+              "input_sha256": "8630b178a00028acdd0b007805ace297e9e9e51416428faa89aa049d203701b3"
+            }
+          },
+          {
+            "key": "arxiv:2611.38267",
+            "ranking": {
+              "semantic_rank": 25,
+              "lexical_rank": 5,
+              "cosine_similarity": 0.2575938846114947,
+              "lexical_score": 0.0045918366,
+              "matched_terms": [
+                "analyt",
+                "halo",
+                "project",
+                "veloc"
+              ],
+              "fusion_score": 0.027149321266968326,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 459,
+              "input_sha256": "6aa1c5798d27dde462265147459c8b8b1d93e1eb6f2dbf7526e44e8e3e9c1c9b"
+            }
+          },
+          {
+            "key": "doi:10.3847/1538-4357/aeb4ba",
+            "ranking": {
+              "semantic_rank": 15,
+              "lexical_rank": 13,
+              "cosine_similarity": 0.28074946999550066,
+              "lexical_score": 0.0022624435,
+              "matched_terms": [
+                "halo",
+                "project",
+                "veloc"
+              ],
+              "fusion_score": 0.027031963470319637,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 467,
+              "input_sha256": "a2192a1b3c1800195e1a151b91380dadbdd8012ee443d96f5c581b1b57c22f0f"
+            }
+          },
+          {
+            "key": "arxiv:2611.39350",
+            "ranking": {
+              "semantic_rank": 20,
+              "lexical_rank": 9,
+              "cosine_similarity": 0.27137724927799456,
+              "lexical_score": 0.0028571428,
+              "matched_terms": [
+                "veloc"
+              ],
+              "fusion_score": 0.026992753623188405,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 505,
+              "input_sha256": "f65e8cb6f2e669255108286e5ede4fd8647135a8ccf37a7b281b77e5bed923af"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "morphology-explanations",
+      "language": "en",
+      "query": "Why explanations of automated galaxy shape classification fail when transferring between surveys",
+      "expected": [
+        "doi:10.1016/j.dark.2026.102503"
+      ],
+      "basis": "Title-only record names interpretable morphology and explanations not transferring between surveys.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 37.978485226631165,
+        "expected_ranks": {
+          "doi:10.1016/j.dark.2026.102503": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "doi:10.1016/j.dark.2026.102503",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.6325918247523385,
+              "lexical_score": 0.03076923,
+              "matched_terms": [
+                "explan",
+                "galaxi",
+                "survey",
+                "transfer"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 26,
+              "input_sha256": "faad95a07d7ee14852d5b2189d35485a84bdeb977591b97ccf87d42121a13924"
+            }
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.49133452876394645,
+              "lexical_score": 0.009004739,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 422,
+              "input_sha256": "42c040a9054000def099510f32e93dc3743b9edfe67d61c2f9a7f274d2d7084a"
+            }
+          },
+          {
+            "key": "arxiv:2611.38417",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4843548843649107,
+              "lexical_score": 0.0019354839,
+              "matched_terms": [
+                "classif",
+                "transfer"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 287,
+              "input_sha256": "9d8772d9b34a80b0fa0ffb0cb0a11f7b7a875209f0db90d364401d7ba19e1714"
+            }
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.47005550652577144,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "f368ee647dfcb506eca5bd3d6cc8c2b469be53558fecfe7913c32870ff22ce00"
+            }
+          },
+          {
+            "key": "arxiv:2611.38956",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.468603761875406,
+              "lexical_score": 0.0032258064,
+              "matched_terms": [
+                "classif",
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 445,
+              "input_sha256": "4a282e2ea3ea0606dd2a1d8614c4c3112e46ba275812d55981868ff2e36d9d9c"
+            }
+          },
+          {
+            "key": "arxiv:2611.41847",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.46152922740404523,
+              "lexical_score": 0.00234375,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "29dc6e6341ffd8130040a6daf216fb1545243ff749524afdcf61fc83f9351d9e"
+            }
+          },
+          {
+            "key": "arxiv:2611.40879",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.44770852042981946,
+              "lexical_score": 0.0026737968,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 402,
+              "input_sha256": "1c951f76fc4702360fa304bb63e79cf7a64b188adaa982c0d93632f7bce86ab7"
+            }
+          },
+          {
+            "key": "arxiv:2611.38370",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4443954692961154,
+              "lexical_score": 0.0038095238,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 498,
+              "input_sha256": "e98b8aba3255c47f1ee78b21836e6699ad295bd540a8d3f44ffa1d636fb27455"
+            }
+          },
+          {
+            "key": "arxiv:2611.38152",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4442378315783848,
+              "lexical_score": 0.0015789474,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 395,
+              "input_sha256": "c711c4e2a1b07b5c873221d5fa3ee53e801e12f6e119bc49310375fa4f6e97b5"
+            }
+          },
+          {
+            "key": "arxiv:2611.40725",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.44325331868172024,
+              "lexical_score": 0.0032608695,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 409,
+              "input_sha256": "80bcd2a56e8351f74bf1a6be3e9f12c2ab352b6b8f0740e5ca433f3dd9f3e186"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 61,
+        "elapsed_ms": 99.54549372196198,
+        "expected_ranks": {
+          "doi:10.1016/j.dark.2026.102503": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "doi:10.1016/j.dark.2026.102503",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 1,
+              "cosine_similarity": 0.6325918247523385,
+              "lexical_score": 0.03076923,
+              "matched_terms": [
+                "explan",
+                "galaxi",
+                "survey",
+                "transfer"
+              ],
+              "fusion_score": 0.03278688524590164,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 26,
+              "input_sha256": "faad95a07d7ee14852d5b2189d35485a84bdeb977591b97ccf87d42121a13924"
+            }
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": 3,
+              "cosine_similarity": 0.49133452876394645,
+              "lexical_score": 0.009004739,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.03200204813108039,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 422,
+              "input_sha256": "42c040a9054000def099510f32e93dc3743b9edfe67d61c2f9a7f274d2d7084a"
+            }
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": 7,
+              "cosine_similarity": 0.47005550652577144,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.03055037313432836,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "f368ee647dfcb506eca5bd3d6cc8c2b469be53558fecfe7913c32870ff22ce00"
+            }
+          },
+          {
+            "key": "arxiv:2611.40683",
+            "ranking": {
+              "semantic_rank": 14,
+              "lexical_rank": 4,
+              "cosine_similarity": 0.4313934784297069,
+              "lexical_score": 0.007216495,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.029138513513513514,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 345,
+              "input_sha256": "93963f205022fd61b937f6aad76e7802ab46de2e2217f98a017517ca39849e2e"
+            }
+          },
+          {
+            "key": "arxiv:2611.40009",
+            "ranking": {
+              "semantic_rank": 11,
+              "lexical_rank": 8,
+              "cosine_similarity": 0.4382210671901734,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.028790389395194696,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 399,
+              "input_sha256": "59d21dd9d5cd0226d9a741ebf2866908f917bdadc62cfab8949c28980ab2f966"
+            }
+          },
+          {
+            "key": "arxiv:2611.38370",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": 13,
+              "cosine_similarity": 0.4443954692961154,
+              "lexical_score": 0.0038095238,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.028404512489927477,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 498,
+              "input_sha256": "e98b8aba3255c47f1ee78b21836e6699ad295bd540a8d3f44ffa1d636fb27455"
+            }
+          },
+          {
+            "key": "arxiv:2611.38956",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": 21,
+              "cosine_similarity": 0.468603761875406,
+              "lexical_score": 0.0032258064,
+              "matched_terms": [
+                "classif",
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.027730294396961064,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 445,
+              "input_sha256": "4a282e2ea3ea0606dd2a1d8614c4c3112e46ba275812d55981868ff2e36d9d9c"
+            }
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662360",
+            "ranking": {
+              "semantic_rank": 17,
+              "lexical_rank": 10,
+              "cosine_similarity": 0.41100654536446735,
+              "lexical_score": 0.0049056606,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.027272727272727275,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 554,
+              "input_sha256": "3f5ee5dea1e05dcb34433ccdfd29f2837e706d142654bdcd964ab89519c65cf3"
+            }
+          },
+          {
+            "key": "arxiv:2611.40725",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": 20,
+              "cosine_similarity": 0.44325331868172024,
+              "lexical_score": 0.0032608695,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.026785714285714288,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 409,
+              "input_sha256": "80bcd2a56e8351f74bf1a6be3e9f12c2ab352b6b8f0740e5ca433f3dd9f3e186"
+            }
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "ranking": {
+              "semantic_rank": 12,
+              "lexical_rank": 19,
+              "cosine_similarity": 0.4372527636734992,
+              "lexical_score": 0.0033519554,
+              "matched_terms": [
+                "galaxi",
+                "survey"
+              ],
+              "fusion_score": 0.026547116736990152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 351,
+              "input_sha256": "e05de4e83f45304a06798fb0005bb4d319a5de519ba03eb4a17e7d01aa189a29"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "symbolic-dark-energy",
+      "language": "en",
+      "query": "Discover interpretable equations to test whether dark energy changes with time",
+      "expected": [
+        "arxiv:2611.41500"
+      ],
+      "basis": "Title tests dynamical dark energy with symbolic regression.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 36.47850453853607,
+        "expected_ranks": {
+          "arxiv:2611.41500": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.41500",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.6039197084951585,
+              "lexical_score": 0.006779661,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 229,
+              "input_sha256": "dc39ac8a8b4d508a0d5235d980d6898b771b8e5c5a5a18fc3cc597133402d67f"
+            }
+          },
+          {
+            "key": "doi:10.1103/4xfd-8fkw",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.48729309515398267,
+              "lexical_score": 0.018181818,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 18,
+              "input_sha256": "2babf3d763e22fcff1eccbfa4507c2d9f70c647956faecd6b29cbd8a3a4b8879"
+            }
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.48089137673378335,
+              "lexical_score": 0.014285714,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 18,
+              "input_sha256": "0e85ec2426d92ae4e917cece0e544fbe97af8b528511a861b6ad1087d45f8363"
+            }
+          },
+          {
+            "key": "arxiv:2611.40843",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.47435874052539573,
+              "lexical_score": 0.006956522,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 225,
+              "input_sha256": "eec7eac43c557e2ebcba4bee714d472f69a1503a388900021556e2a8b4b64a34"
+            }
+          },
+          {
+            "key": "doi:10.1103/zbwq-mjq5",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4596754956632262,
+              "lexical_score": 0.00952381,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 39,
+              "input_sha256": "5b836edd2a68c5d26ff84ce4519f4a63ef842f3394ae0ae2a0dbd0387e5889ad"
+            }
+          },
+          {
+            "key": "arxiv:2611.41301",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.458579258365059,
+              "lexical_score": 0.0055555557,
+              "matched_terms": [
+                "chang",
+                "dark",
+                "energi",
+                "test",
+                "time"
+              ],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 416,
+              "input_sha256": "a5641cd7f44b02f021bf75d10dff8f748e486f14e30cc08e2cc6b52b2b8c4d48"
+            }
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.44222620473943997,
+              "lexical_score": 0.0054187193,
+              "matched_terms": [
+                "dark",
+                "energi",
+                "time"
+              ],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 410,
+              "input_sha256": "27e35c596a69a76769d032b0416b76947a0d1c976b080b7abbb91676f5733ba5"
+            }
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4054157790293833,
+              "lexical_score": 0.0015463918,
+              "matched_terms": [
+                "dark",
+                "equat",
+                "interpret"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 352,
+              "input_sha256": "70a868450e304bad36557d9d32b1e45a00d9037c74d7a3b2bdb6a7b5f35f8018"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102454",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.3982966900887085,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 19,
+              "input_sha256": "97493a692c70f5081a02d670840a8257a7a0a6a60e875ea7981acdef45320bd3"
+            }
+          },
+          {
+            "key": "doi:10.1093/mnras/stag2213",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.3982536555377457,
+              "lexical_score": 0.0005102041,
+              "matched_terms": [
+                "test"
+              ],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 432,
+              "input_sha256": "cb0929ca8845b71af4ebb1f77ea025eec7d2fa008f938b41d21606964b9c8ff4"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 70,
+        "elapsed_ms": 108.15611481666565,
+        "expected_ranks": {
+          "arxiv:2611.41500": 4
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.25,
+        "top10": [
+          {
+            "key": "doi:10.1103/4xfd-8fkw",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": 2,
+              "cosine_similarity": 0.48729309515398267,
+              "lexical_score": 0.018181818,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.03225806451612903,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 18,
+              "input_sha256": "2babf3d763e22fcff1eccbfa4507c2d9f70c647956faecd6b29cbd8a3a4b8879"
+            }
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": 3,
+              "cosine_similarity": 0.48089137673378335,
+              "lexical_score": 0.014285714,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.031746031746031744,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 18,
+              "input_sha256": "0e85ec2426d92ae4e917cece0e544fbe97af8b528511a861b6ad1087d45f8363"
+            }
+          },
+          {
+            "key": "doi:10.1103/zbwq-mjq5",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": 6,
+              "cosine_similarity": 0.4596754956632262,
+              "lexical_score": 0.00952381,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.030536130536130537,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 39,
+              "input_sha256": "5b836edd2a68c5d26ff84ce4519f4a63ef842f3394ae0ae2a0dbd0387e5889ad"
+            }
+          },
+          {
+            "key": "arxiv:2611.41500",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 14,
+              "cosine_similarity": 0.6039197084951585,
+              "lexical_score": 0.006779661,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.029906956136464335,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 229,
+              "input_sha256": "dc39ac8a8b4d508a0d5235d980d6898b771b8e5c5a5a18fc3cc597133402d67f"
+            }
+          },
+          {
+            "key": "arxiv:2611.40843",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": 13,
+              "cosine_similarity": 0.47435874052539573,
+              "lexical_score": 0.006956522,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.0293236301369863,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 225,
+              "input_sha256": "eec7eac43c557e2ebcba4bee714d472f69a1503a388900021556e2a8b4b64a34"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102511",
+            "ranking": {
+              "semantic_rank": 14,
+              "lexical_rank": 4,
+              "cosine_similarity": 0.3788826609989808,
+              "lexical_score": 0.0125,
+              "matched_terms": [
+                "dark"
+              ],
+              "fusion_score": 0.029138513513513514,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 12,
+              "input_sha256": "bdd30ca9016b4b145e075a33da43a443ecdf32ea03320b515d47faff3ed2557a"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102453",
+            "ranking": {
+              "semantic_rank": 13,
+              "lexical_rank": 5,
+              "cosine_similarity": 0.38509434461593894,
+              "lexical_score": 0.01,
+              "matched_terms": [
+                "dark"
+              ],
+              "fusion_score": 0.029083245521601686,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 26,
+              "input_sha256": "78feb198eead47f40ca9e804a7fb016f9591fc9170eea1b112439c789942158e"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102527",
+            "ranking": {
+              "semantic_rank": 20,
+              "lexical_rank": 1,
+              "cosine_similarity": 0.3601222801062727,
+              "lexical_score": 0.0375,
+              "matched_terms": [
+                "dark",
+                "energi"
+              ],
+              "fusion_score": 0.02889344262295082,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 17,
+              "input_sha256": "fca28f5ac7ff1d5dfed98d5481389c24e29eb3e828589f9f0e8a3e13a03b9cdb"
+            }
+          },
+          {
+            "key": "arxiv:2611.41301",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": 18,
+              "cosine_similarity": 0.458579258365059,
+              "lexical_score": 0.0055555557,
+              "matched_terms": [
+                "chang",
+                "dark",
+                "energi",
+                "test",
+                "time"
+              ],
+              "fusion_score": 0.027972027972027972,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 416,
+              "input_sha256": "a5641cd7f44b02f021bf75d10dff8f748e486f14e30cc08e2cc6b52b2b8c4d48"
+            }
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": 19,
+              "cosine_similarity": 0.44222620473943997,
+              "lexical_score": 0.0054187193,
+              "matched_terms": [
+                "dark",
+                "energi",
+                "time"
+              ],
+              "fusion_score": 0.027583600982429624,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 410,
+              "input_sha256": "27e35c596a69a76769d032b0416b76947a0d1c976b080b7abbb91676f5733ba5"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "radio-lens",
+      "language": "en",
+      "query": "Find gravitationally magnified millisecond radio flashes using optical galaxy catalogs",
+      "expected": [
+        "arxiv:2611.39700"
+      ],
+      "basis": "Title identifies strongly lensed fast radio bursts with optical catalogs.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 39.62157666683197,
+        "expected_ranks": {
+          "arxiv:2611.39700": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.39700",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.6245343685150146,
+              "lexical_score": 0.0106145255,
+              "matched_terms": [
+                "catalog",
+                "galaxi",
+                "millisecond",
+                "optic",
+                "radio",
+                "use"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 351,
+              "input_sha256": "e05de4e83f45304a06798fb0005bb4d319a5de519ba03eb4a17e7d01aa189a29"
+            }
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.5041046142578125,
+              "lexical_score": 0.009259259,
+              "matched_terms": [
+                "find",
+                "galaxi",
+                "use"
+              ],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 227,
+              "input_sha256": "78a042bb2eded7a1b97d676a156bac0d727e3edd3ae99bd067b2093a9f1ed36b"
+            }
+          },
+          {
+            "key": "arxiv:2611.40423",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.48317354917526245,
+              "lexical_score": 0.0032786885,
+              "matched_terms": [
+                "gravit"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 135,
+              "input_sha256": "1c8b9291c8758f2a0d4760387db67f0913e8e1a54175c95e7b6a26598a24506c"
+            }
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4638087175006447,
+              "lexical_score": 0.00088495575,
+              "matched_terms": [
+                "galaxi",
+                "magnifi"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 408,
+              "input_sha256": "ee1a3b61d8a78649d73694599781e1a286d15a732bcc621b2c7398aa16850322"
+            }
+          },
+          {
+            "key": "arxiv:2611.38344",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4617459774017334,
+              "lexical_score": 0.004968944,
+              "matched_terms": [
+                "galaxi",
+                "use"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 403,
+              "input_sha256": "395f41395dc1bfc15aa9b2de78fda602b694609af597c2cc247f52c93a9d48cf"
+            }
+          },
+          {
+            "key": "arxiv:2611.40009",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.46068909529978685,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 399,
+              "input_sha256": "59d21dd9d5cd0226d9a741ebf2866908f917bdadc62cfab8949c28980ab2f966"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102511",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.45155522516040736,
+              "lexical_score": 0.025,
+              "matched_terms": [
+                "galaxi",
+                "radio"
+              ],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 12,
+              "input_sha256": "bdd30ca9016b4b145e075a33da43a443ecdf32ea03320b515d47faff3ed2557a"
+            }
+          },
+          {
+            "key": "arxiv:2611.39459",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.44749362610261545,
+              "lexical_score": 0.0011049724,
+              "matched_terms": [
+                "galaxi",
+                "optic"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 367,
+              "input_sha256": "3b2e48c697388c90c9f377db5e232b382b593f7a9be2f66ed7e64a9da76eb2c4"
+            }
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4412938356399536,
+              "lexical_score": 0.0058035715,
+              "matched_terms": [
+                "galaxi",
+                "optic",
+                "use"
+              ],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 468,
+              "input_sha256": "a46eba405da28f90c51273681eebd45f7bf35a917367cdbd3625444fe755310d"
+            }
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.4388297927030862,
+              "lexical_score": 0.0026785715,
+              "matched_terms": [
+                "galaxi",
+                "gravit"
+              ],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 210,
+              "input_sha256": "67e21c7918e62eec63e29be8f59f632cf60514e452b064f8bb55e63b59a61979"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 66,
+        "elapsed_ms": 105.96741735935211,
+        "expected_ranks": {
+          "arxiv:2611.39700": 1
+        },
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0,
+        "top10": [
+          {
+            "key": "arxiv:2611.39700",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 2,
+              "cosine_similarity": 0.6245343685150146,
+              "lexical_score": 0.0106145255,
+              "matched_terms": [
+                "catalog",
+                "galaxi",
+                "millisecond",
+                "optic",
+                "radio",
+                "use"
+              ],
+              "fusion_score": 0.03252247488101534,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 351,
+              "input_sha256": "e05de4e83f45304a06798fb0005bb4d319a5de519ba03eb4a17e7d01aa189a29"
+            }
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": 4,
+              "cosine_similarity": 0.5041046142578125,
+              "lexical_score": 0.009259259,
+              "matched_terms": [
+                "find",
+                "galaxi",
+                "use"
+              ],
+              "fusion_score": 0.031754032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 227,
+              "input_sha256": "78a042bb2eded7a1b97d676a156bac0d727e3edd3ae99bd067b2093a9f1ed36b"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102511",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": 1,
+              "cosine_similarity": 0.45155522516040736,
+              "lexical_score": 0.025,
+              "matched_terms": [
+                "galaxi",
+                "radio"
+              ],
+              "fusion_score": 0.03131881575727918,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 12,
+              "input_sha256": "bdd30ca9016b4b145e075a33da43a443ecdf32ea03320b515d47faff3ed2557a"
+            }
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": 14,
+              "cosine_similarity": 0.4412938356399536,
+              "lexical_score": 0.0058035715,
+              "matched_terms": [
+                "galaxi",
+                "optic",
+                "use"
+              ],
+              "fusion_score": 0.028006267136701922,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 468,
+              "input_sha256": "a46eba405da28f90c51273681eebd45f7bf35a917367cdbd3625444fe755310d"
+            }
+          },
+          {
+            "key": "arxiv:2611.40009",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": 18,
+              "cosine_similarity": 0.46068909529978685,
+              "lexical_score": 0.005,
+              "matched_terms": [
+                "galaxi"
+              ],
+              "fusion_score": 0.027972027972027972,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 399,
+              "input_sha256": "59d21dd9d5cd0226d9a741ebf2866908f917bdadc62cfab8949c28980ab2f966"
+            }
+          },
+          {
+            "key": "arxiv:2611.38344",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": 20,
+              "cosine_similarity": 0.4617459774017334,
+              "lexical_score": 0.004968944,
+              "matched_terms": [
+                "galaxi",
+                "use"
+              ],
+              "fusion_score": 0.027884615384615386,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 403,
+              "input_sha256": "395f41395dc1bfc15aa9b2de78fda602b694609af597c2cc247f52c93a9d48cf"
+            }
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "ranking": {
+              "semantic_rank": 14,
+              "lexical_rank": 11,
+              "cosine_similarity": 0.43514962301104154,
+              "lexical_score": 0.006666667,
+              "matched_terms": [
+                "catalog",
+                "galaxi",
+                "use"
+              ],
+              "fusion_score": 0.027598020555767037,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "f368ee647dfcb506eca5bd3d6cc8c2b469be53558fecfe7913c32870ff22ce00"
+            }
+          },
+          {
+            "key": "arxiv:2611.40683",
+            "ranking": {
+              "semantic_rank": 21,
+              "lexical_rank": 7,
+              "cosine_similarity": 0.41374701261520386,
+              "lexical_score": 0.008247423,
+              "matched_terms": [
+                "galaxi",
+                "gravit"
+              ],
+              "fusion_score": 0.027271052146674038,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 345,
+              "input_sha256": "93963f205022fd61b937f6aad76e7802ab46de2e2217f98a017517ca39849e2e"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102491",
+            "ranking": {
+              "semantic_rank": 23,
+              "lexical_rank": 6,
+              "cosine_similarity": 0.4092358946800232,
+              "lexical_score": 0.008333334,
+              "matched_terms": [
+                "optic"
+              ],
+              "fusion_score": 0.02719970792259949,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 26,
+              "input_sha256": "e8ab77445696f7fc5cfa22279213a0e756483dbda333abe02f58c5c2d532f21f"
+            }
+          },
+          {
+            "key": "arxiv:2611.40423",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": 33,
+              "cosine_similarity": 0.48317354917526245,
+              "lexical_score": 0.0032786885,
+              "matched_terms": [
+                "gravit"
+              ],
+              "fusion_score": 0.026625704045058884,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 135,
+              "input_sha256": "1c8b9291c8758f2a0d4760387db67f0913e8e1a54175c95e7b6a26598a24506c"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "radio-lens-zh",
+      "language": "zh",
+      "query": "利用光学星系目录寻找被引力透镜放大的快速射电暴",
+      "expected": [
+        "arxiv:2611.39700"
+      ],
+      "basis": "Chinese probe of the same radio-lens topic; outside the candidate's English intended scope.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 35.760655999183655,
+        "expected_ranks": {
+          "arxiv:2611.39700": 33
+        },
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.030303030303030304,
+        "top10": [
+          {
+            "key": "arxiv:2611.38667",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2959550111280387,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "f368ee647dfcb506eca5bd3d6cc8c2b469be53558fecfe7913c32870ff22ce00"
+            }
+          },
+          {
+            "key": "arxiv:2611.40990",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2605210244655609,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 546,
+              "input_sha256": "6939999df78e26fc3ed282add4048104120cb7e987510a5eb367cf289ebebcd2"
+            }
+          },
+          {
+            "key": "arxiv:2611.39350",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.25341880321502686,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 505,
+              "input_sha256": "f65e8cb6f2e669255108286e5ede4fd8647135a8ccf37a7b281b77e5bed923af"
+            }
+          },
+          {
+            "key": "arxiv:2611.39459",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.22754055939735662,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 367,
+              "input_sha256": "3b2e48c697388c90c9f377db5e232b382b593f7a9be2f66ed7e64a9da76eb2c4"
+            }
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.22698646783828735,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 410,
+              "input_sha256": "27e35c596a69a76769d032b0416b76947a0d1c976b080b7abbb91676f5733ba5"
+            }
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.22189124589834364,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 210,
+              "input_sha256": "67e21c7918e62eec63e29be8f59f632cf60514e452b064f8bb55e63b59a61979"
+            }
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2170237898826599,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 227,
+              "input_sha256": "78a042bb2eded7a1b97d676a156bac0d727e3edd3ae99bd067b2093a9f1ed36b"
+            }
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.20578771829605103,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 544,
+              "input_sha256": "cd04a5397b7f04aa8e218d4dbaaa5b97213c5413f1cce3667b96f3ababb74421"
+            }
+          },
+          {
+            "key": "arxiv:2611.39206",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.20532289147377014,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 410,
+              "input_sha256": "6a8333803496bfee1f7afd9828f43e581bc3d70f7de4be0b04639a5f1327e105"
+            }
+          },
+          {
+            "key": "doi:10.1103/f5rg-k1y7",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.20185049165186375,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 24,
+              "input_sha256": "36c80ca9deaa78b012b738d4de21a6da0b4ebe8a2407612b3f7c673bd95b0616"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 50,
+        "elapsed_ms": 112.67924308776855,
+        "expected_ranks": {
+          "arxiv:2611.39700": 33
+        },
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.030303030303030304,
+        "top10": [
+          {
+            "key": "arxiv:2611.38667",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2959550111280387,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 263,
+              "input_sha256": "f368ee647dfcb506eca5bd3d6cc8c2b469be53558fecfe7913c32870ff22ce00"
+            }
+          },
+          {
+            "key": "arxiv:2611.40990",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2605210244655609,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 546,
+              "input_sha256": "6939999df78e26fc3ed282add4048104120cb7e987510a5eb367cf289ebebcd2"
+            }
+          },
+          {
+            "key": "arxiv:2611.39350",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.25341880321502686,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 505,
+              "input_sha256": "f65e8cb6f2e669255108286e5ede4fd8647135a8ccf37a7b281b77e5bed923af"
+            }
+          },
+          {
+            "key": "arxiv:2611.39459",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.22754055939735662,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 367,
+              "input_sha256": "3b2e48c697388c90c9f377db5e232b382b593f7a9be2f66ed7e64a9da76eb2c4"
+            }
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.22698646783828735,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 410,
+              "input_sha256": "27e35c596a69a76769d032b0416b76947a0d1c976b080b7abbb91676f5733ba5"
+            }
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.22189124589834364,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 210,
+              "input_sha256": "67e21c7918e62eec63e29be8f59f632cf60514e452b064f8bb55e63b59a61979"
+            }
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2170237898826599,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 227,
+              "input_sha256": "78a042bb2eded7a1b97d676a156bac0d727e3edd3ae99bd067b2093a9f1ed36b"
+            }
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.20578771829605103,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 544,
+              "input_sha256": "cd04a5397b7f04aa8e218d4dbaaa5b97213c5413f1cce3667b96f3ababb74421"
+            }
+          },
+          {
+            "key": "arxiv:2611.39206",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.20532289147377014,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 410,
+              "input_sha256": "6a8333803496bfee1f7afd9828f43e581bc3d70f7de4be0b04639a5f1327e105"
+            }
+          },
+          {
+            "key": "doi:10.1103/f5rg-k1y7",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.20185049165186375,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 24,
+              "input_sha256": "36c80ca9deaa78b012b738d4de21a6da0b4ebe8a2407612b3f7c673bd95b0616"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "out-of-domain",
+      "language": "en",
+      "query": "Banana bread recipe oven temperature and baking time",
+      "expected": [],
+      "basis": "Diagnostic irrelevant query; no automatic relevance threshold is inferred from this single example.",
+      "semantic": {
+        "candidate_total": 50,
+        "elapsed_ms": 40.63938558101654,
+        "expected_ranks": {},
+        "seed_recall_at_10": null,
+        "seed_reciprocal_rank": null,
+        "top10": [
+          {
+            "key": "arxiv:2611.38221",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2265732898370455,
+              "lexical_score": 0.0014423077,
+              "matched_terms": [
+                "temperatur",
+                "time"
+              ],
+              "fusion_score": 0.01639344262295082,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 550,
+              "input_sha256": "53be549a4cbcceaab6e625b2205abc5a02526225c9ec850f21bd161752616193"
+            }
+          },
+          {
+            "key": "arxiv:2611.40222",
+            "ranking": {
+              "semantic_rank": 2,
+              "lexical_rank": null,
+              "cosine_similarity": 0.21709791472846263,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.016129032258064516,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 394,
+              "input_sha256": "a5874b611d32217307cc0e5f3f7f56a6c846e67d71cb5e85f5f36e587e8809e4"
+            }
+          },
+          {
+            "key": "arxiv:2611.40269",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": null,
+              "cosine_similarity": 0.2129911653404737,
+              "lexical_score": 0.0014705883,
+              "matched_terms": [
+                "temperatur",
+                "time"
+              ],
+              "fusion_score": 0.015873015873015872,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 492,
+              "input_sha256": "042638707133a7bdcd5f8f5f5f96e32fb950f00a4b854aa4495d05e35db4f6c8"
+            }
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": null,
+              "cosine_similarity": 0.20330773572279637,
+              "lexical_score": 0.0015463918,
+              "matched_terms": [
+                "temperatur"
+              ],
+              "fusion_score": 0.015625,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 352,
+              "input_sha256": "70a868450e304bad36557d9d32b1e45a00d9037c74d7a3b2bdb6a7b5f35f8018"
+            }
+          },
+          {
+            "key": "arxiv:2611.39997",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": null,
+              "cosine_similarity": 0.16103437062995585,
+              "lexical_score": 0.0027149322,
+              "matched_terms": [
+                "temperatur"
+              ],
+              "fusion_score": 0.015384615384615385,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 524,
+              "input_sha256": "4a5d13f47baaf7d0c8aa47b1d3336b209e31e41f9be5bd5ed5c4631d2be97bf9"
+            }
+          },
+          {
+            "key": "arxiv:2611.39228",
+            "ranking": {
+              "semantic_rank": 6,
+              "lexical_rank": null,
+              "cosine_similarity": 0.15945651652048543,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.015151515151515152,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 244,
+              "input_sha256": "1f86b37c6b4416522c74292f2049cdcbf0959f1bd8c2cb99c85b54f72e9b64a0"
+            }
+          },
+          {
+            "key": "doi:10.1093/mnras/stag2213",
+            "ranking": {
+              "semantic_rank": 7,
+              "lexical_rank": null,
+              "cosine_similarity": 0.15261273666544362,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014925373134328358,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 432,
+              "input_sha256": "cb0929ca8845b71af4ebb1f77ea025eec7d2fa008f938b41d21606964b9c8ff4"
+            }
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": null,
+              "cosine_similarity": 0.14990311414292168,
+              "lexical_score": 0.0029411765,
+              "matched_terms": [
+                "temperatur",
+                "time"
+              ],
+              "fusion_score": 0.014705882352941176,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 500,
+              "input_sha256": "9f8d26da0c4c4c34d2124fd220d70cdd545b03f69e80cfa9525a4faddd740320"
+            }
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": null,
+              "cosine_similarity": 0.14842355251312367,
+              "lexical_score": 0.007142857,
+              "matched_terms": [
+                "temperatur"
+              ],
+              "fusion_score": 0.014492753623188406,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 18,
+              "input_sha256": "0e85ec2426d92ae4e917cece0e544fbe97af8b528511a861b6ad1087d45f8363"
+            }
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102478",
+            "ranking": {
+              "semantic_rank": 10,
+              "lexical_rank": null,
+              "cosine_similarity": 0.14632792516613902,
+              "lexical_score": 0.0,
+              "matched_terms": [],
+              "fusion_score": 0.014285714285714285,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 14,
+              "input_sha256": "d8041b9e8a1c11254c9fe87bb4e5c6dad5a13464c13450fb5b8eb5ee57da83ff"
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "candidate_total": 66,
+        "elapsed_ms": 95.46560049057007,
+        "expected_ranks": {},
+        "seed_recall_at_10": null,
+        "seed_reciprocal_rank": null,
+        "top10": [
+          {
+            "key": "arxiv:2611.39997",
+            "ranking": {
+              "semantic_rank": 5,
+              "lexical_rank": 3,
+              "cosine_similarity": 0.16103437062995585,
+              "lexical_score": 0.0027149322,
+              "matched_terms": [
+                "temperatur"
+              ],
+              "fusion_score": 0.03125763125763126,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 524,
+              "input_sha256": "4a5d13f47baaf7d0c8aa47b1d3336b209e31e41f9be5bd5ed5c4631d2be97bf9"
+            }
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "ranking": {
+              "semantic_rank": 9,
+              "lexical_rank": 1,
+              "cosine_similarity": 0.14842355251312367,
+              "lexical_score": 0.007142857,
+              "matched_terms": [
+                "temperatur"
+              ],
+              "fusion_score": 0.030886196246139225,
+              "input_scope": "title_only",
+              "window_count": 1,
+              "token_count": 18,
+              "input_sha256": "0e85ec2426d92ae4e917cece0e544fbe97af8b528511a861b6ad1087d45f8363"
+            }
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "ranking": {
+              "semantic_rank": 8,
+              "lexical_rank": 2,
+              "cosine_similarity": 0.14990311414292168,
+              "lexical_score": 0.0029411765,
+              "matched_terms": [
+                "temperatur",
+                "time"
+              ],
+              "fusion_score": 0.030834914611005692,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 500,
+              "input_sha256": "9f8d26da0c4c4c34d2124fd220d70cdd545b03f69e80cfa9525a4faddd740320"
+            }
+          },
+          {
+            "key": "arxiv:2611.38221",
+            "ranking": {
+              "semantic_rank": 1,
+              "lexical_rank": 11,
+              "cosine_similarity": 0.2265732898370455,
+              "lexical_score": 0.0014423077,
+              "matched_terms": [
+                "temperatur",
+                "time"
+              ],
+              "fusion_score": 0.03047794966520434,
+              "input_scope": "title_abstract",
+              "window_count": 3,
+              "token_count": 550,
+              "input_sha256": "53be549a4cbcceaab6e625b2205abc5a02526225c9ec850f21bd161752616193"
+            }
+          },
+          {
+            "key": "arxiv:2611.40269",
+            "ranking": {
+              "semantic_rank": 3,
+              "lexical_rank": 10,
+              "cosine_similarity": 0.2129911653404737,
+              "lexical_score": 0.0014705883,
+              "matched_terms": [
+                "temperatur",
+                "time"
+              ],
+              "fusion_score": 0.030158730158730156,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 492,
+              "input_sha256": "042638707133a7bdcd5f8f5f5f96e32fb950f00a4b854aa4495d05e35db4f6c8"
+            }
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "ranking": {
+              "semantic_rank": 4,
+              "lexical_rank": 9,
+              "cosine_similarity": 0.20330773572279637,
+              "lexical_score": 0.0015463918,
+              "matched_terms": [
+                "temperatur"
+              ],
+              "fusion_score": 0.030117753623188408,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 352,
+              "input_sha256": "70a868450e304bad36557d9d32b1e45a00d9037c74d7a3b2bdb6a7b5f35f8018"
+            }
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "ranking": {
+              "semantic_rank": 21,
+              "lexical_rank": 6,
+              "cosine_similarity": 0.11588485593290021,
+              "lexical_score": 0.0022346368,
+              "matched_terms": [
+                "time"
+              ],
+              "fusion_score": 0.02749719416386083,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 351,
+              "input_sha256": "e05de4e83f45304a06798fb0005bb4d319a5de519ba03eb4a17e7d01aa189a29"
+            }
+          },
+          {
+            "key": "arxiv:2611.39525",
+            "ranking": {
+              "semantic_rank": 23,
+              "lexical_rank": 8,
+              "cosine_similarity": 0.10843647370121057,
+              "lexical_score": 0.0016304348,
+              "matched_terms": [
+                "temperatur"
+              ],
+              "fusion_score": 0.026754075124025514,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 333,
+              "input_sha256": "9e1ef73df41a90a77b966547336bf4e6440671dffe45f9ca175f9c91f72d6772"
+            }
+          },
+          {
+            "key": "arxiv:2611.40034",
+            "ranking": {
+              "semantic_rank": 11,
+              "lexical_rank": 19,
+              "cosine_similarity": 0.14375827982923028,
+              "lexical_score": 0.00088495575,
+              "matched_terms": [
+                "time"
+              ],
+              "fusion_score": 0.026742734890354787,
+              "input_scope": "title_abstract",
+              "window_count": 1,
+              "token_count": 211,
+              "input_sha256": "a5985f1cfa4105275c950a0c79fdab6555cf5c790437c1c88c84782ece4df82b"
+            }
+          },
+          {
+            "key": "arxiv:2611.38546",
+            "ranking": {
+              "semantic_rank": 15,
+              "lexical_rank": 22,
+              "cosine_similarity": 0.13502482950391415,
+              "lexical_score": 0.0007042254,
+              "matched_terms": [
+                "time"
+              ],
+              "fusion_score": 0.025528455284552845,
+              "input_scope": "title_abstract",
+              "window_count": 2,
+              "token_count": 312,
+              "input_sha256": "34c750bdb6e77553ebb565907d6842323a21e111b68776c60c582c9bf39d076f"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

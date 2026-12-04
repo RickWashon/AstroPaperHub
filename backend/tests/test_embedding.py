@@ -40,3 +40,31 @@ def test_model_missing_or_corrupt_fails_explicitly(tmp_path):
     (tmp_path/manifest['files'][0]['path']).write_bytes(b'not a model')
     with pytest.raises(ValueError, match='integrity failure'):
         Encoder(tmp_path)
+
+
+def test_complete_windows_cover_all_payload_tokens_and_preserve_short_vectors(monkeypatch):
+    from tokenizers import Tokenizer
+    model = Encoder()
+    text = 'quasar observations ' * 300 + ' The final paragraph discusses stellar chemistry.'
+    raw = Tokenizer.from_file(str(MODEL_ROOT/'tokenizer.json'))
+    raw.no_truncation(); raw.no_padding()
+    original = raw.encode(text, add_special_tokens=False).ids
+    seen = []
+    real_window = model._window_vector
+    def observe(window):
+        assert len(window.ids) <= 256
+        seen.extend(token for token, special in zip(window.ids, window.special_tokens_mask) if not special)
+        return real_window(window)
+    monkeypatch.setattr(model, '_window_vector', observe)
+    complete, windows, tokens = model.encode_complete([text])
+    assert seen == original  # Neither omitted tail nor double-counted overlap.
+    assert windows[0] > 1 and tokens == [len(original)]
+    np.testing.assert_allclose(np.linalg.norm(complete, axis=1), 1, atol=1e-6)
+    prefix, _ = model.encode([text])
+    assert not np.array_equal(complete, prefix)
+    short = 'Weak lensing galaxy survey.'
+    first, _ = model.encode([short]); full, counts, _ = model.encode_complete([short])
+    np.testing.assert_allclose(first, full, atol=1e-7)
+    assert counts == [1]
+    again, _, _ = model.encode_complete(['An unrelated banana.', text])
+    np.testing.assert_array_equal(again[1], complete[0])
