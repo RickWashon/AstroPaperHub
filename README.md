@@ -23,6 +23,7 @@ MAMBA_ROOT_PREFIX="$PWD/.local/mamba" .local/bin/micromamba create -y -p "$PWD/.
 export PATH="$PWD/.local/runtime/bin:$PATH"
 python -m pip install -r requirements.lock
 python -m pip install --no-deps -e .
+python scripts/fetch_embedding_model.py
 npm --prefix frontend ci
 python scripts/configure-local.py
 bash scripts/local-db.sh start
@@ -107,9 +108,13 @@ cat .local/invitations/owner.txt
 
 在“我的主张”建立研究判断，选择不同论文的既有原文锚点，标明支持/反驳/相关并填写理由。可返回指定 PDF 版本和页码，修改判断或解除关系；内容默认私有，不改变公共文献事实。JSON v3 导出包含主张、关系与可追溯出处。完整步骤与约束见 [私人主张说明](docs/private-claims.md)。
 
+## 检索基线（开发阶段）
+
+已加入固定哈希的本地 CPU 语义编码与 BM25 对照脚本，实测现有 126 篇公开标题摘要；当前 Web 搜索仍为字面检索，尚未接入语义接口。85 篇输入超过候选模型长度，中文探针失败，不能宣称语义推荐达标。实测、复现与局限见 [检索基线](docs/retrieval-baseline.md)。模型资源计入下述交付预算，不进入 Git 历史。
+
 ## 应用交付体积上限
 
-应用交付文件限制为 **100 MB（100,000,000 字节）**。源码、配置、文档等 Git 跟踪文件与 `frontend/dist` 一起计入；开发工具/依赖、数据库和私人 PDF 分开统计。构建产物内打包的依赖仍计入，不按压缩包大小计算。完整开发环境实际可能明显大于 100 MB。
+应用交付文件限制为 **100 MB（100,000,000 字节）**。源码、配置、文档等 Git 跟踪文件、`frontend/dist` 与 `models/minilm` 固定模型资源一起计入；开发工具/依赖、数据库和私人 PDF 分开统计。下载的模型权重和构建产物内打包的依赖仍计入，不按压缩包大小计算。完整开发环境实际可能明显大于 100 MB。
 
 ```bash
 npm --prefix frontend run build

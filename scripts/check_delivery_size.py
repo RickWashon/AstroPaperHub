@@ -18,6 +18,14 @@ def main():
             raise ValueError(f'Delivery must contain actual files, not links: {path.relative_to(root)}')
         if path.is_file():
             paths.add(path)
+    # Downloaded model weights remain application delivery, even though not in Git.
+    model_root = root / 'models/minilm'
+    manifest = json.loads((model_root / 'manifest.json').read_text())
+    for entry in manifest['files']:
+        path = model_root / entry['path']
+        if not path.is_file():
+            raise FileNotFoundError(f'Fetch required model artifact before delivery check: {path}')
+    paths.update(path for path in model_root.rglob('*') if path.is_file() or path.is_symlink())
     sizes = []
     for path in paths:
         if path.is_symlink():
@@ -25,7 +33,7 @@ def main():
         stat = path.stat()
         sizes.append(max(stat.st_size, stat.st_blocks * 512))
     total = sum(sizes)
-    print(json.dumps({'scope': 'git-tracked files plus frontend/dist; uncompressed',
+    print(json.dumps({'scope': 'git-tracked files, frontend/dist and model resources; uncompressed',
                       'file_count': len(paths), 'bytes': total, 'limit_bytes': LIMIT_BYTES,
                       'within_budget': total <= LIMIT_BYTES}))
     return 0 if total <= LIMIT_BYTES else 1

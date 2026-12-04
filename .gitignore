@@ -11,3 +11,7 @@ node_modules/
 dist/
 playwright-report/
 test-results/
+# Downloaded application resources; counted by the delivery-size gate.
+models/minilm/model_quint8_avx2.onnx
+models/minilm/tokenizer.json
+models/minilm/*.part

@@ -28,6 +28,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: pip install -r requirements.lock
       - run: pip install --no-deps -e .
+      - run: python scripts/fetch_embedding_model.py
       - run: alembic upgrade head
       - run: alembic check
       - run: pytest -q
