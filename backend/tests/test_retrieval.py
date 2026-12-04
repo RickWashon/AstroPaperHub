@@ -16,7 +16,11 @@ def test_incremental_index_tracks_versions_and_rejects_stale_input(session):
     # Isolate the public index in this rollback transaction, independent of local corpus state.
     session.execute(delete(Embedding)); session.flush()
     paper = sample().model_copy(update={'title':'Quasar gravitational lensing time delays', 'abstract':'quasar ' * 500})
-    import_papers(session, [paper])
+    # Keep one current index while the target changes versions. Without this
+    # explicit second work, an empty CI database correctly returns 503 instead
+    # of exercising partial-coverage search as the populated dev database does.
+    other = sample().model_copy(update={'external_id':'9901.00002', 'title':'Independent current indexed paper'})
+    import_papers(session, [paper, other])
     result = index_public(session)
     assert result['written'] > 0
     assert index_public(session)['written'] == 0
