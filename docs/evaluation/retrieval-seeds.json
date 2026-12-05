@@ -1,0 +1,16 @@
+{
+  "label_status": "agent-authored engineering seeds; incomplete relevance judgments; not researcher validation",
+  "corpus": "Radar batch 2026-12-01; expected 126 latest public works",
+  "queries": [
+    {"id":"quasar-echo","language":"en","query":"Delayed repeats in the brightness of an unresolved active galaxy caused by gravitational deflection of light", "expected":["arxiv:2611.38153"],"basis":"Title explicitly describes strong-lensing echoes in unresolved quasar light curves."},
+    {"id":"hydrogen-cross","language":"en","query":"Cross correlating neutral hydrogen emission with ionized carbon to study the end of cosmic reionization", "expected":["arxiv:2611.39902"],"basis":"Title names 21cm–CII cross-correlations at the end of reionization."},
+    {"id":"missing-photometry","language":"en","query":"Estimate distances to quasars when some photometric measurements are missing", "expected":["arxiv:2611.40725"],"basis":"Title concerns missing-data handling for quasar photometric redshifts."},
+    {"id":"galactic-warp","language":"en","query":"Use stellar chemical abundances to trace the bent plane of our Galaxy", "expected":["arxiv:2611.39812","arxiv:2611.39982"],"basis":"Both titles connect element abundances to the Milky Way warp."},
+    {"id":"halo-dispersion","language":"en","query":"Analytical projected velocity dispersions for an isotropic Navarro Frenk White halo", "expected":["arxiv:2611.40990"],"basis":"Title identifies closed-form line-of-sight and aperture dispersions for isotropic NFW."},
+    {"id":"morphology-explanations","language":"en","query":"Why explanations of automated galaxy shape classification fail when transferring between surveys", "expected":["doi:10.1016/j.dark.2026.102503"],"basis":"Title-only record names interpretable morphology and explanations not transferring between surveys."},
+    {"id":"symbolic-dark-energy","language":"en","query":"Discover interpretable equations to test whether dark energy changes with time", "expected":["arxiv:2611.41500"],"basis":"Title tests dynamical dark energy with symbolic regression."},
+    {"id":"radio-lens","language":"en","query":"Find gravitationally magnified millisecond radio flashes using optical galaxy catalogs", "expected":["arxiv:2611.39700"],"basis":"Title identifies strongly lensed fast radio bursts with optical catalogs."},
+    {"id":"radio-lens-zh","language":"zh","query":"利用光学星系目录寻找被引力透镜放大的快速射电暴", "expected":["arxiv:2611.39700"],"basis":"Chinese probe of the same radio-lens topic; outside the candidate's English intended scope."},
+    {"id":"out-of-domain","language":"en","query":"Banana bread recipe oven temperature and baking time", "expected":[],"basis":"Diagnostic irrelevant query; no automatic relevance threshold is inferred from this single example."}
+  ]
+}

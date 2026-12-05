@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-05T13:08:15.618049+00:00",
+  "counts": {
+    "current_snapshots": 37,
+    "current_entries": 2458,
+    "with_doi": 2051,
+    "without_usable_doi": 407,
+    "audited_snapshots": 37,
+    "local_target_entries": 1,
+    "self_reference_entries": 1,
+    "incoming_pages_checked": 126
+  },
+  "method": "Read-only HTTP audit against SHA256-verified archived Crossref bytes; no synthetic papers.",
+  "limits": "Source-deposited reference entries, not full-text validation or global citation coverage."
+}

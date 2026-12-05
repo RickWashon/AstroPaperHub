@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-04T07:24:01.540553+00:00",
+  "corpus_count": 126,
+  "requests": 126,
+  "relations_checked": 1260,
+  "title_only_sources": 29,
+  "model_signature": "bad2a21fcdb6bef5e30c1b1088560b73672456f971a0125c5538e385e528ad2e",
+  "checks": [
+    "source and target match current public metadata version",
+    "input SHA256 matches normalized public title and abstract",
+    "no self edges or duplicate targets",
+    "independent verification state preserved",
+    "10 neighbors and full coverage for every source"
+  ],
+  "latency_ms": {
+    "p50": 16.509249806404114,
+    "p95": 18.518388271331787,
+    "max": 88.55020999908447
+  },
+  "limits": "Sequential warm local HTTP over 126 public works; not concurrency/capacity or scientific relevance validation. Purely algorithmic nearest neighbors.",
+  "samples": [
+    {
+      "source": "doi:10.1016/j.dark.2026.102538",
+      "source_title": "Fluctuation-corrected thermodynamics, thermodynamic topology, and ringdown of dyonic Simpson-Visser black holes",
+      "nearest": [
+        {
+          "key": "doi:10.1016/j.dark.2026.102479",
+          "title": "Velocity-dependent self-interacting dark matter cusps around Schwarzschild black holes",
+          "cosine_similarity": 0.5846655267875759
+        },
+        {
+          "key": "arxiv:2611.41581",
+          "title": "Inflationary Origins of Not-Quite-Primordial Black Holes",
+          "cosine_similarity": 0.5495139032892056
+        },
+        {
+          "key": "doi:10.1016/j.dark.2026.102453",
+          "title": "The extremality threshold: how dark matter and holographic thermodynamics constrain the weak gravity conjecture",
+          "cosine_similarity": 0.5471568107605019
+        }
+      ]
+    },
+    {
+      "source": "doi:10.1016/j.dark.2026.102534",
+      "source_title": "Observational constraints on a Hubble-driven Λ(t)CDM cosmology with DESI DR2 data",
+      "nearest": [
+        {
+          "key": "arxiv:2611.40843",
+          "title": "Evolving dark energy after DESI: Nearby supernovae and an AdS future",
+          "cosine_similarity": 0.561887707597751
+        },
+        {
+          "key": "doi:10.1016/j.dark.2026.102513",
+          "title": "Cosmological constraints on a constant jerk scenario: Is ΛCDM still preferred?",
+          "cosine_similarity": 0.548699611580422
+        },
+        {
+          "key": "doi:10.1103/q6mq-9kkx",
+          "title": "Models with nonminimal coupling in the primordial Universe and cosmological observations",
+          "cosine_similarity": 0.5188627529822148
+        }
+      ]
+    },
+    {
+      "source": "doi:10.1016/j.dark.2026.102527",
+      "source_title": "Reconstructing a Born–Infeld scalar for unified dark matter and dark energy",
+      "nearest": [
+        {
+          "key": "arxiv:2611.41800",
+          "title": "Evolution of Cosmological Magnetic Fields from Ultralight Dark Matter",
+          "cosine_similarity": 0.5351513305216244
+        },
+        {
+          "key": "arxiv:2611.40399",
+          "title": "Spectator fields in the post-inflationary Starobinsky model after ACT",
+          "cosine_similarity": 0.5299365800656936
+        },
+        {
+          "key": "arxiv:2611.40843",
+          "title": "Evolving dark energy after DESI: Nearby supernovae and an AdS future",
+          "cosine_similarity": 0.5238377423479864
+        }
+      ]
+    }
+  ]
+}

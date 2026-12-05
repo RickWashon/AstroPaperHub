@@ -1,0 +1,1799 @@
+{
+  "generated_at": "2026-12-04T06:05:23.339502+00:00",
+  "label_status": "agent-authored engineering seeds; incomplete relevance judgments; not researcher validation",
+  "schema_version": 2,
+  "encoding_policy": {
+    "name": "title-abstract-windows-v2",
+    "max_tokens": 256,
+    "stride": 0,
+    "input": "stripped title + two newlines + stripped nonempty abstract; title only if missing",
+    "aggregation": "payload-token-weighted mean of normalized window vectors, then L2",
+    "batch_size": 1,
+    "dimensions": 384
+  },
+  "fusion_policy": {
+    "method": "RRF",
+    "constant": 60,
+    "candidate_window": 50,
+    "equal_weight": true
+  },
+  "lexical_policy": {
+    "method": "BM25",
+    "k1": 1.2,
+    "b": 0.75,
+    "tokens": "lowercase ASCII words/numbers, no stopwords"
+  },
+  "model": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "license": "Apache-2.0",
+    "dimensions": 384,
+    "max_tokens": 256,
+    "pooling": "attention-mask mean, then L2 normalization",
+    "input_policy": "title-abstract-v1: strip title; append two newlines and stripped abstract when nonempty; no replacement for missing abstract",
+    "files": [
+      {
+        "path": "model_quint8_avx2.onnx",
+        "source_path": "onnx/model_quint8_avx2.onnx",
+        "bytes": 23046789,
+        "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+      },
+      {
+        "path": "tokenizer.json",
+        "source_path": "tokenizer.json",
+        "bytes": 466247,
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      }
+    ],
+    "inference_batch_size": 1
+  },
+  "query_file_sha256": "af234b0ebef04dd24c020dff875a5195a3203964fad9b6ed7c417a347b8b7bbf",
+  "corpus": {
+    "count": 126,
+    "text_sha256": "d8f6c273f55045788aacb8186a7c05a245e5c04949f489b0c584010de75d816e",
+    "title_only": 29,
+    "truncated": 0,
+    "truncated_keys": [],
+    "window_counts": [
+      3,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      3,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "payload_token_counts": [
+      530,
+      288,
+      540,
+      395,
+      408,
+      364,
+      400,
+      469,
+      387,
+      422,
+      352,
+      325,
+      468,
+      410,
+      285,
+      550,
+      459,
+      385,
+      399,
+      645,
+      403,
+      498,
+      531,
+      287,
+      447,
+      359,
+      247,
+      312,
+      350,
+      425,
+      463,
+      263,
+      458,
+      445,
+      278,
+      283,
+      410,
+      244,
+      505,
+      397,
+      367,
+      333,
+      690,
+      351,
+      517,
+      544,
+      438,
+      376,
+      524,
+      399,
+      211,
+      418,
+      500,
+      394,
+      492,
+      219,
+      307,
+      328,
+      135,
+      227,
+      298,
+      478,
+      345,
+      409,
+      392,
+      391,
+      210,
+      225,
+      402,
+      426,
+      546,
+      314,
+      181,
+      350,
+      365,
+      292,
+      302,
+      384,
+      416,
+      338,
+      372,
+      229,
+      428,
+      355,
+      409,
+      240,
+      217,
+      415,
+      263,
+      23,
+      22,
+      26,
+      19,
+      20,
+      16,
+      14,
+      18,
+      7,
+      26,
+      26,
+      26,
+      21,
+      26,
+      12,
+      17,
+      29,
+      28,
+      27,
+      17,
+      24,
+      31,
+      484,
+      298,
+      472,
+      412,
+      492,
+      554,
+      432,
+      12,
+      18,
+      24,
+      15,
+      17,
+      18,
+      39,
+      467
+    ],
+    "vector_bytes": 193536
+  },
+  "runtime": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.1"
+  },
+  "performance": {
+    "load_seconds": 0.17215795814990997,
+    "corpus_seconds": 5.696120008826256,
+    "papers_per_second": 22.12032046459,
+    "batch_size": 1,
+    "cpu_intra_threads": 2,
+    "cpu_inter_threads": 1,
+    "warm_query_count": 30,
+    "query_p50_ms": 2.131745219230652,
+    "query_p95_ms": 2.691297978162765,
+    "process_peak_rss_kib": 993260
+  },
+  "metrics": {
+    "en": {
+      "semantic": {
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.7916666666666667
+      },
+      "bm25": {
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.8888888888888888
+      },
+      "hybrid": {
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.84375
+      }
+    },
+    "zh": {
+      "semantic": {
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.030303030303030304
+      },
+      "bm25": {
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.0
+      },
+      "hybrid": {
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.030303030303030304
+      }
+    }
+  },
+  "queries": [
+    {
+      "id": "quasar-echo",
+      "language": "en",
+      "query": "Delayed repeats in the brightness of an unresolved active galaxy caused by gravitational deflection of light",
+      "expected": [
+        "arxiv:2611.38153"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.41179",
+            "score": 0.5208484530448914
+          },
+          {
+            "key": "arxiv:2611.40683",
+            "score": 0.519773006439209
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "score": 0.5099080204963684
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "score": 0.48901015520095825
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202556978",
+            "score": 0.4870743155479431
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "score": 0.4843924641609192
+          },
+          {
+            "key": "arxiv:2611.40009",
+            "score": 0.47202268242836
+          },
+          {
+            "key": "arxiv:2611.38147",
+            "score": 0.468393474817276
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "score": 0.4665464758872986
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "score": 0.4562906324863434
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.16666666666666666
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "arxiv:2611.38153",
+            "score": 19.670134464666287
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "score": 12.223532083518606
+          },
+          {
+            "key": "arxiv:2611.41800",
+            "score": 9.418053575270491
+          },
+          {
+            "key": "arxiv:2611.40269",
+            "score": 7.951183738083735
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "score": 7.847173810458793
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202661684",
+            "score": 7.231629579953203
+          },
+          {
+            "key": "arxiv:2611.41567",
+            "score": 6.980269021633162
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662360",
+            "score": 6.61643614351004
+          },
+          {
+            "key": "arxiv:2611.38221",
+            "score": 6.569195044474107
+          },
+          {
+            "key": "arxiv:2611.41179",
+            "score": 6.497916269904768
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.38153",
+            "score": 0.031544957774465976
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "score": 0.031009615384615385
+          },
+          {
+            "key": "arxiv:2611.41179",
+            "score": 0.030679156908665108
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "score": 0.030621785881252923
+          },
+          {
+            "key": "arxiv:2611.40683",
+            "score": 0.02946236559139785
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202556978",
+            "score": 0.02854251012145749
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662360",
+            "score": 0.028404512489927477
+          },
+          {
+            "key": "arxiv:2611.41567",
+            "score": 0.027745885954841176
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "score": 0.027500922849760058
+          },
+          {
+            "key": "arxiv:2611.41800",
+            "score": 0.02736726874657909
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "hydrogen-cross",
+      "language": "en",
+      "query": "Cross correlating neutral hydrogen emission with ionized carbon to study the end of cosmic reionization",
+      "expected": [
+        "arxiv:2611.39902"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39902",
+            "score": 0.5790964365005493
+          },
+          {
+            "key": "arxiv:2611.38158",
+            "score": 0.563553512096405
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202660334",
+            "score": 0.5376391410827637
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "score": 0.4945323169231415
+          },
+          {
+            "key": "arxiv:2611.39228",
+            "score": 0.48913323879241943
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "score": 0.48658591508865356
+          },
+          {
+            "key": "arxiv:2611.38140",
+            "score": 0.4792907238006592
+          },
+          {
+            "key": "arxiv:2611.41847",
+            "score": 0.4787693917751312
+          },
+          {
+            "key": "arxiv:2611.40843",
+            "score": 0.471953809261322
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "score": 0.4663354158401489
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39902",
+            "score": 29.233873023261683
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "score": 12.869482384902238
+          },
+          {
+            "key": "arxiv:2611.38158",
+            "score": 11.420854081815408
+          },
+          {
+            "key": "arxiv:2611.38221",
+            "score": 11.254359413109048
+          },
+          {
+            "key": "arxiv:2611.39228",
+            "score": 9.985531179856203
+          },
+          {
+            "key": "arxiv:2611.40125",
+            "score": 8.361115673109756
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202660334",
+            "score": 8.237998656652314
+          },
+          {
+            "key": "arxiv:2611.38567",
+            "score": 8.207156904304352
+          },
+          {
+            "key": "arxiv:2611.41800",
+            "score": 7.328416882055416
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662360",
+            "score": 7.0940510414297275
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39902",
+            "score": 0.03278688524590164
+          },
+          {
+            "key": "arxiv:2611.38158",
+            "score": 0.03200204813108039
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "score": 0.03128054740957967
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202660334",
+            "score": 0.030798389007344232
+          },
+          {
+            "key": "arxiv:2611.39228",
+            "score": 0.03076923076923077
+          },
+          {
+            "key": "arxiv:2611.38140",
+            "score": 0.028814262023217248
+          },
+          {
+            "key": "arxiv:2611.38567",
+            "score": 0.02803921568627451
+          },
+          {
+            "key": "arxiv:2611.38373",
+            "score": 0.027783137179239824
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "score": 0.027673192771084338
+          },
+          {
+            "key": "arxiv:2611.41800",
+            "score": 0.027650648360030512
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "missing-photometry",
+      "language": "en",
+      "query": "Estimate distances to quasars when some photometric measurements are missing",
+      "expected": [
+        "arxiv:2611.40725"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39459",
+            "score": 0.6497539281845093
+          },
+          {
+            "key": "arxiv:2611.38188",
+            "score": 0.6431992053985596
+          },
+          {
+            "key": "arxiv:2611.38152",
+            "score": 0.6050618886947632
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "score": 0.5764957666397095
+          },
+          {
+            "key": "doi:10.1103/f5rg-k1y7",
+            "score": 0.5744935870170593
+          },
+          {
+            "key": "arxiv:2611.40725",
+            "score": 0.5392096042633057
+          },
+          {
+            "key": "arxiv:2611.38140",
+            "score": 0.49213504791259766
+          },
+          {
+            "key": "arxiv:2611.40755",
+            "score": 0.46951740980148315
+          },
+          {
+            "key": "arxiv:2611.38146",
+            "score": 0.4643726646900177
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "score": 0.4605247974395752
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.16666666666666666
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "arxiv:2611.40725",
+            "score": 11.483006212822323
+          },
+          {
+            "key": "arxiv:2611.39459",
+            "score": 10.72403855762261
+          },
+          {
+            "key": "arxiv:2611.38152",
+            "score": 8.196887447057904
+          },
+          {
+            "key": "arxiv:2611.38188",
+            "score": 8.030438840202986
+          },
+          {
+            "key": "arxiv:2611.38464",
+            "score": 7.677023582696947
+          },
+          {
+            "key": "arxiv:2611.38140",
+            "score": 7.147467116062284
+          },
+          {
+            "key": "arxiv:2611.38344",
+            "score": 6.784613660031134
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662150",
+            "score": 6.413807615105306
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "score": 6.307079567526073
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "score": 6.232124832263654
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39459",
+            "score": 0.03252247488101534
+          },
+          {
+            "key": "arxiv:2611.38188",
+            "score": 0.031754032258064516
+          },
+          {
+            "key": "arxiv:2611.38152",
+            "score": 0.031746031746031744
+          },
+          {
+            "key": "arxiv:2611.40725",
+            "score": 0.031544957774465976
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "score": 0.030117753623188408
+          },
+          {
+            "key": "arxiv:2611.38140",
+            "score": 0.03007688828584351
+          },
+          {
+            "key": "arxiv:2611.40755",
+            "score": 0.028594771241830064
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "score": 0.02857142857142857
+          },
+          {
+            "key": "arxiv:2611.38370",
+            "score": 0.027783137179239824
+          },
+          {
+            "key": "arxiv:2611.38344",
+            "score": 0.027583600982429624
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.25
+      }
+    },
+    {
+      "id": "galactic-warp",
+      "language": "en",
+      "query": "Use stellar chemical abundances to trace the bent plane of our Galaxy",
+      "expected": [
+        "arxiv:2611.39812",
+        "arxiv:2611.39982"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39982",
+            "score": 0.7087258100509644
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "score": 0.5962437391281128
+          },
+          {
+            "key": "arxiv:2611.38853",
+            "score": 0.5779480934143066
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "score": 0.530787467956543
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202661684",
+            "score": 0.5253417491912842
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "score": 0.524886965751648
+          },
+          {
+            "key": "arxiv:2611.38567",
+            "score": 0.5245561003684998
+          },
+          {
+            "key": "arxiv:2611.38157",
+            "score": 0.5118268132209778
+          },
+          {
+            "key": "arxiv:2611.38280",
+            "score": 0.5033603310585022
+          },
+          {
+            "key": "arxiv:2611.41179",
+            "score": 0.5032052397727966
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39812",
+            "score": 18.55322906720644
+          },
+          {
+            "key": "arxiv:2611.39982",
+            "score": 16.814001763903722
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "score": 8.879386493328816
+          },
+          {
+            "key": "arxiv:2611.39206",
+            "score": 8.837838644863027
+          },
+          {
+            "key": "arxiv:2611.38280",
+            "score": 8.792220799714762
+          },
+          {
+            "key": "arxiv:2611.38853",
+            "score": 8.707434953947345
+          },
+          {
+            "key": "arxiv:2611.38441",
+            "score": 8.48105766318002
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202556978",
+            "score": 6.641228685751275
+          },
+          {
+            "key": "arxiv:2611.38157",
+            "score": 6.301495401476577
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662150",
+            "score": 6.284453517714944
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39812",
+            "score": 0.03252247488101534
+          },
+          {
+            "key": "arxiv:2611.39982",
+            "score": 0.03252247488101534
+          },
+          {
+            "key": "arxiv:2611.38853",
+            "score": 0.031024531024531024
+          },
+          {
+            "key": "arxiv:2611.38280",
+            "score": 0.029877369007803793
+          },
+          {
+            "key": "arxiv:2611.38157",
+            "score": 0.02919863597612958
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "score": 0.02904040404040404
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "score": 0.02844551282051282
+          },
+          {
+            "key": "arxiv:2611.41179",
+            "score": 0.027443609022556388
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202556978",
+            "score": 0.027364110201042444
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202661684",
+            "score": 0.027149321266968326
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "halo-dispersion",
+      "language": "en",
+      "query": "Analytical projected velocity dispersions for an isotropic Navarro Frenk White halo",
+      "expected": [
+        "arxiv:2611.40990"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.40990",
+            "score": 0.5627637505531311
+          },
+          {
+            "key": "arxiv:2611.38296",
+            "score": 0.3724631071090698
+          },
+          {
+            "key": "arxiv:2611.40629",
+            "score": 0.35022351145744324
+          },
+          {
+            "key": "arxiv:2611.38161",
+            "score": 0.320182204246521
+          },
+          {
+            "key": "arxiv:2611.40222",
+            "score": 0.3007746934890747
+          },
+          {
+            "key": "arxiv:2611.38559",
+            "score": 0.29818791151046753
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "score": 0.29710155725479126
+          },
+          {
+            "key": "doi:10.1093/mnras/stag2213",
+            "score": 0.2964683771133423
+          },
+          {
+            "key": "arxiv:2611.41188",
+            "score": 0.2915153503417969
+          },
+          {
+            "key": "arxiv:2611.39761",
+            "score": 0.28559568524360657
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "arxiv:2611.40990",
+            "score": 31.646480696212016
+          },
+          {
+            "key": "arxiv:2611.38267",
+            "score": 10.528252235639517
+          },
+          {
+            "key": "arxiv:2611.41269",
+            "score": 9.902584468174943
+          },
+          {
+            "key": "arxiv:2611.40629",
+            "score": 7.802206432626603
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202661684",
+            "score": 6.3240840511219245
+          },
+          {
+            "key": "arxiv:2611.41746",
+            "score": 5.728100574729182
+          },
+          {
+            "key": "arxiv:2611.38161",
+            "score": 5.678009558585236
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662150",
+            "score": 5.544901564809285
+          },
+          {
+            "key": "arxiv:2611.38296",
+            "score": 5.232835716020872
+          },
+          {
+            "key": "arxiv:2611.39350",
+            "score": 5.22568998672786
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.40990",
+            "score": 0.03278688524590164
+          },
+          {
+            "key": "arxiv:2611.40629",
+            "score": 0.03149801587301587
+          },
+          {
+            "key": "arxiv:2611.38296",
+            "score": 0.030621785881252923
+          },
+          {
+            "key": "arxiv:2611.38161",
+            "score": 0.03055037313432836
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202661684",
+            "score": 0.02946912242686891
+          },
+          {
+            "key": "arxiv:2611.38267",
+            "score": 0.027893738140417457
+          },
+          {
+            "key": "doi:10.3847/1538-4357/aeb4ba",
+            "score": 0.027417840375586856
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662050",
+            "score": 0.027046783625730993
+          },
+          {
+            "key": "arxiv:2611.38559",
+            "score": 0.026916221033868093
+          },
+          {
+            "key": "arxiv:2611.39350",
+            "score": 0.026785714285714288
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "morphology-explanations",
+      "language": "en",
+      "query": "Why explanations of automated galaxy shape classification fail when transferring between surveys",
+      "expected": [
+        "doi:10.1016/j.dark.2026.102503"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "doi:10.1016/j.dark.2026.102503",
+            "score": 0.6325918436050415
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "score": 0.49133455753326416
+          },
+          {
+            "key": "arxiv:2611.38417",
+            "score": 0.4843548834323883
+          },
+          {
+            "key": "arxiv:2611.38667",
+            "score": 0.4700555205345154
+          },
+          {
+            "key": "arxiv:2611.38956",
+            "score": 0.46860378980636597
+          },
+          {
+            "key": "arxiv:2611.41847",
+            "score": 0.4615292251110077
+          },
+          {
+            "key": "arxiv:2611.40879",
+            "score": 0.4477085471153259
+          },
+          {
+            "key": "arxiv:2611.38370",
+            "score": 0.4443954527378082
+          },
+          {
+            "key": "arxiv:2611.38152",
+            "score": 0.4442378282546997
+          },
+          {
+            "key": "arxiv:2611.40725",
+            "score": 0.44325339794158936
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "doi:10.1016/j.dark.2026.102503",
+            "score": 17.998681494770047
+          },
+          {
+            "key": "arxiv:2611.38956",
+            "score": 8.26357103407421
+          },
+          {
+            "key": "arxiv:2611.40745",
+            "score": 7.978824427667478
+          },
+          {
+            "key": "arxiv:2611.38370",
+            "score": 5.568903175258095
+          },
+          {
+            "key": "arxiv:2611.41847",
+            "score": 5.543904872131551
+          },
+          {
+            "key": "arxiv:2611.38146",
+            "score": 5.3831498419383985
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202660334",
+            "score": 5.230113544594906
+          },
+          {
+            "key": "arxiv:2611.41134",
+            "score": 5.148946975019563
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "score": 4.992717452151381
+          },
+          {
+            "key": "arxiv:2611.40599",
+            "score": 4.734417505469361
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "doi:10.1016/j.dark.2026.102503",
+            "score": 0.03278688524590164
+          },
+          {
+            "key": "arxiv:2611.38956",
+            "score": 0.0315136476426799
+          },
+          {
+            "key": "arxiv:2611.41847",
+            "score": 0.030536130536130537
+          },
+          {
+            "key": "arxiv:2611.38370",
+            "score": 0.030330882352941176
+          },
+          {
+            "key": "arxiv:2611.38417",
+            "score": 0.028693528693528692
+          },
+          {
+            "key": "arxiv:2611.40745",
+            "score": 0.02792120864410021
+          },
+          {
+            "key": "arxiv:2611.38171",
+            "score": 0.027893738140417457
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "score": 0.026992753623188405
+          },
+          {
+            "key": "arxiv:2611.38146",
+            "score": 0.026779422128259338
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662360",
+            "score": 0.02668564312399929
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "symbolic-dark-energy",
+      "language": "en",
+      "query": "Discover interpretable equations to test whether dark energy changes with time",
+      "expected": [
+        "arxiv:2611.41500"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.41500",
+            "score": 0.6039197444915771
+          },
+          {
+            "key": "doi:10.1103/4xfd-8fkw",
+            "score": 0.4872931241989136
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "score": 0.4808913767337799
+          },
+          {
+            "key": "arxiv:2611.40843",
+            "score": 0.47435879707336426
+          },
+          {
+            "key": "doi:10.1103/zbwq-mjq5",
+            "score": 0.4596755802631378
+          },
+          {
+            "key": "arxiv:2611.41301",
+            "score": 0.45857930183410645
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "score": 0.44222623109817505
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "score": 0.4054158329963684
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102454",
+            "score": 0.3982967138290405
+          },
+          {
+            "key": "doi:10.1093/mnras/stag2213",
+            "score": 0.3982536792755127
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "arxiv:2611.38373",
+            "score": 10.53226880310848
+          },
+          {
+            "key": "arxiv:2611.41301",
+            "score": 7.5867322220733175
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "score": 7.388667337886274
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102503",
+            "score": 7.02991055073955
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "score": 6.472947182723992
+          },
+          {
+            "key": "arxiv:2611.38464",
+            "score": 6.319121507255006
+          },
+          {
+            "key": "arxiv:2611.40843",
+            "score": 5.839572887145372
+          },
+          {
+            "key": "arxiv:2611.41832",
+            "score": 5.552906684602163
+          },
+          {
+            "key": "arxiv:2611.41500",
+            "score": 5.443519227821222
+          },
+          {
+            "key": "arxiv:2611.40401",
+            "score": 5.389113487770082
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.1111111111111111
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.41301",
+            "score": 0.03128054740957967
+          },
+          {
+            "key": "arxiv:2611.41500",
+            "score": 0.030886196246139225
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "score": 0.030798389007344232
+          },
+          {
+            "key": "arxiv:2611.40843",
+            "score": 0.03055037313432836
+          },
+          {
+            "key": "arxiv:2611.38373",
+            "score": 0.029551337359792925
+          },
+          {
+            "key": "doi:10.1103/4xfd-8fkw",
+            "score": 0.029116045245077504
+          },
+          {
+            "key": "doi:10.1103/zbwq-mjq5",
+            "score": 0.02854251012145749
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "score": 0.028531243721117136
+          },
+          {
+            "key": "arxiv:2611.41832",
+            "score": 0.026333789329685362
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102527",
+            "score": 0.026013513513513515
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "radio-lens",
+      "language": "en",
+      "query": "Find gravitationally magnified millisecond radio flashes using optical galaxy catalogs",
+      "expected": [
+        "arxiv:2611.39700"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39700",
+            "score": 0.6245343685150146
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "score": 0.5041046142578125
+          },
+          {
+            "key": "arxiv:2611.40423",
+            "score": 0.48317357897758484
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "score": 0.46380874514579773
+          },
+          {
+            "key": "arxiv:2611.38344",
+            "score": 0.4617459774017334
+          },
+          {
+            "key": "arxiv:2611.40009",
+            "score": 0.46068909764289856
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102511",
+            "score": 0.4515552520751953
+          },
+          {
+            "key": "arxiv:2611.39459",
+            "score": 0.44749361276626587
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "score": 0.4412938356399536
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "score": 0.43882977962493896
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39700",
+            "score": 19.967410275320255
+          },
+          {
+            "key": "arxiv:2611.40125",
+            "score": 7.718415010331746
+          },
+          {
+            "key": "arxiv:2611.38956",
+            "score": 7.456774804578293
+          },
+          {
+            "key": "doi:10.1051/0004-6361/202662050",
+            "score": 7.1594574807023825
+          },
+          {
+            "key": "arxiv:2611.38296",
+            "score": 6.557691093562428
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102511",
+            "score": 5.995710768750071
+          },
+          {
+            "key": "arxiv:2611.38559",
+            "score": 5.847991096940326
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "score": 5.81806187538757
+          },
+          {
+            "key": "arxiv:2611.38146",
+            "score": 5.76510090312959
+          },
+          {
+            "key": "arxiv:2611.38464",
+            "score": 5.613331968430982
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.39700",
+            "score": 0.03278688524590164
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102511",
+            "score": 0.03007688828584351
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "score": 0.030017921146953404
+          },
+          {
+            "key": "arxiv:2611.38199",
+            "score": 0.02919863597612958
+          },
+          {
+            "key": "arxiv:2611.38153",
+            "score": 0.028612012987012988
+          },
+          {
+            "key": "arxiv:2611.38956",
+            "score": 0.027236652236652236
+          },
+          {
+            "key": "arxiv:2611.38562",
+            "score": 0.02684684684684685
+          },
+          {
+            "key": "arxiv:2611.38188",
+            "score": 0.02651914295749912
+          },
+          {
+            "key": "arxiv:2611.39459",
+            "score": 0.026470588235294117
+          },
+          {
+            "key": "arxiv:2611.38296",
+            "score": 0.026373626373626377
+          }
+        ],
+        "seed_recall_at_10": 1.0,
+        "seed_reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "radio-lens-zh",
+      "language": "zh",
+      "query": "利用光学星系目录寻找被引力透镜放大的快速射电暴",
+      "expected": [
+        "arxiv:2611.39700"
+      ],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.38667",
+            "score": 0.29595503211021423
+          },
+          {
+            "key": "arxiv:2611.40990",
+            "score": 0.2605210542678833
+          },
+          {
+            "key": "arxiv:2611.39350",
+            "score": 0.25341880321502686
+          },
+          {
+            "key": "arxiv:2611.39459",
+            "score": 0.2275405377149582
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "score": 0.22698646783828735
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "score": 0.22189123928546906
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "score": 0.2170237898826599
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "score": 0.20578771829605103
+          },
+          {
+            "key": "arxiv:2611.39206",
+            "score": 0.20532287657260895
+          },
+          {
+            "key": "doi:10.1103/f5rg-k1y7",
+            "score": 0.2018505036830902
+          }
+        ],
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.030303030303030304
+      },
+      "bm25": {
+        "top10": [],
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.38667",
+            "score": 0.01639344262295082
+          },
+          {
+            "key": "arxiv:2611.40990",
+            "score": 0.016129032258064516
+          },
+          {
+            "key": "arxiv:2611.39350",
+            "score": 0.015873015873015872
+          },
+          {
+            "key": "arxiv:2611.39459",
+            "score": 0.015625
+          },
+          {
+            "key": "arxiv:2611.38207",
+            "score": 0.015384615384615385
+          },
+          {
+            "key": "arxiv:2611.40789",
+            "score": 0.015151515151515152
+          },
+          {
+            "key": "arxiv:2611.40539",
+            "score": 0.014925373134328358
+          },
+          {
+            "key": "arxiv:2611.39812",
+            "score": 0.014705882352941176
+          },
+          {
+            "key": "arxiv:2611.39206",
+            "score": 0.014492753623188406
+          },
+          {
+            "key": "doi:10.1103/f5rg-k1y7",
+            "score": 0.014285714285714285
+          }
+        ],
+        "seed_recall_at_10": 0.0,
+        "seed_reciprocal_rank": 0.030303030303030304
+      }
+    },
+    {
+      "id": "out-of-domain",
+      "language": "en",
+      "query": "Banana bread recipe oven temperature and baking time",
+      "expected": [],
+      "query_truncated": false,
+      "semantic": {
+        "top10": [
+          {
+            "key": "arxiv:2611.38221",
+            "score": 0.22657328844070435
+          },
+          {
+            "key": "arxiv:2611.40222",
+            "score": 0.2170979082584381
+          },
+          {
+            "key": "arxiv:2611.40269",
+            "score": 0.2129911631345749
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "score": 0.20330774784088135
+          },
+          {
+            "key": "arxiv:2611.39997",
+            "score": 0.16103437542915344
+          },
+          {
+            "key": "arxiv:2611.39228",
+            "score": 0.1594565212726593
+          },
+          {
+            "key": "doi:10.1093/mnras/stag2213",
+            "score": 0.15261273086071014
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "score": 0.14990311861038208
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "score": 0.14842355251312256
+          },
+          {
+            "key": "doi:10.1016/j.dark.2026.102478",
+            "score": 0.146327942609787
+          }
+        ],
+        "seed_recall_at_10": null,
+        "seed_reciprocal_rank": null
+      },
+      "bm25": {
+        "top10": [
+          {
+            "key": "arxiv:2611.40401",
+            "score": 8.909493755974818
+          },
+          {
+            "key": "arxiv:2611.39041",
+            "score": 4.134943117859874
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "score": 4.013127441088106
+          },
+          {
+            "key": "arxiv:2611.38173",
+            "score": 3.747895061449687
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "score": 3.6326714909181033
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "score": 3.3211931022980044
+          },
+          {
+            "key": "arxiv:2611.39525",
+            "score": 3.2853796215577162
+          },
+          {
+            "key": "arxiv:2611.41800",
+            "score": 3.233580595166993
+          },
+          {
+            "key": "arxiv:2611.40269",
+            "score": 3.2008634445108353
+          },
+          {
+            "key": "arxiv:2611.38221",
+            "score": 3.0864296471456365
+          }
+        ],
+        "seed_recall_at_10": null,
+        "seed_reciprocal_rank": null
+      },
+      "hybrid": {
+        "top10": [
+          {
+            "key": "arxiv:2611.38173",
+            "score": 0.03125
+          },
+          {
+            "key": "arxiv:2611.38221",
+            "score": 0.030679156908665108
+          },
+          {
+            "key": "arxiv:2611.40269",
+            "score": 0.03036576949620428
+          },
+          {
+            "key": "doi:10.1103/s1p6-sp1f",
+            "score": 0.03036576949620428
+          },
+          {
+            "key": "arxiv:2611.40201",
+            "score": 0.030090497737556562
+          },
+          {
+            "key": "arxiv:2611.39997",
+            "score": 0.02946912242686891
+          },
+          {
+            "key": "arxiv:2611.39700",
+            "score": 0.02749719416386083
+          },
+          {
+            "key": "arxiv:2611.39525",
+            "score": 0.026973565905412694
+          },
+          {
+            "key": "arxiv:2611.38546",
+            "score": 0.02632034632034632
+          },
+          {
+            "key": "arxiv:2611.40725",
+            "score": 0.02439384979302188
+          }
+        ],
+        "seed_recall_at_10": null,
+        "seed_reciprocal_rank": null
+      }
+    }
+  ],
+  "limitations": [
+    "Seed labels are incomplete and agent-authored; not a researcher relevance benchmark.",
+    "English general-purpose model; Chinese is a diagnostic, not supported quality.",
+    "Token window/truncation policy is recorded; input is public title/abstract only, never private documents.",
+    "No relevance cutoff calibrated; nearest results do not imply relevance or verified sources.",
+    "Performance is for this small corpus, not a 100k/500k/1m capacity measurement."
+  ]
+}
