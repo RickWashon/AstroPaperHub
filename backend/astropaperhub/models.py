@@ -192,3 +192,20 @@ class Embedding(Base):
     window_count: Mapped[int]
     token_count: Mapped[int]
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class PersonalGraphNode(Base):
+    __tablename__ = 'personal_graph_nodes'
+    __table_args__ = (
+        CheckConstraint('center_work_id <> work_id', name='ck_graph_not_self'),
+        CheckConstraint('revision > 0', name='ck_graph_revision'),
+        CheckConstraint('(x IS NULL AND y IS NULL) OR (x IS NOT NULL AND y IS NOT NULL AND x BETWEEN 0 AND 1 AND y BETWEEN 0 AND 1)', name='ck_graph_position'),
+    )
+    user_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+    center_work_id: Mapped[int] = mapped_column(ForeignKey('works.id', ondelete='CASCADE'), primary_key=True)
+    work_id: Mapped[int] = mapped_column(ForeignKey('works.id', ondelete='CASCADE'), primary_key=True)
+    x: Mapped[float | None]
+    y: Mapped[float | None]
+    judgment: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
+    revision: Mapped[int]
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

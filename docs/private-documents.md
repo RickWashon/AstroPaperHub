@@ -21,7 +21,7 @@ OpenAPI 为完整契约；所有下列操作均使用 Cookie 身份，写入同�
 | GET /api/me/documents/{id}/pages/{page} | 返回该具体文档页的固定提取文字 |
 | GET/POST /api/me/documents/{id}/anchors | 列表 / 建立页码或文本锚点与笔记 |
 | PUT/DELETE /api/me/anchors/{id} | 带修订号改笔记 / 删除锚点与笔记 |
-| GET /api/me/library/export | schema_version=3；导出本人全部阅读记录、文档信息、解析警告、锚点与主张证据关系 |
+| GET /api/me/library/export | schema_version=4；导出本人全部阅读记录、文档信息、解析警告、锚点与主张证据关系 |
 
 所有权从会话取得；别人的文件、文字、锚点返回 404，未登录返回 401。私人响应 no-store，没有公开静态路径和外部 AI 请求。JSON 导出不包含 PDF 字节；原文件单独下载。移除收藏保留文档与原文证据，重新收藏可访问；目前没有文件删除界面、导入导出重导或团组分享。
 
@@ -47,3 +47,5 @@ PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright test documents.spec.t
 浏览器默认使用自编的两个实际 PDF，不拦截 API、不伪造响应；临时身份在真实已导入论文上测试文件关联，结束删除其记录和文件。传入真实文件时，文件仅由测试临时身份使用；测试关联用于验证流程，不能作为论文身份核实。测试覆盖两用户各自上传、页码/文字锚点、编辑、返回原页、不同文件版本隔离、JSON 导出与拒绝跨用户读取。
 
 2026-12-03 从 [arXiv 公共 PDF](https://arxiv.org/pdf/1807.06209) 下载 Planck 2018 results. VI. Cosmological parameters，9,317,371 字节 / 73 页；SHA256 `8e172730faf07c9f4ff3fdcc7043f76ed67df6f76066d47df30d693025b6ce77`。原文件仅保存在忽略目录。独立解析实测 15.88 秒、最大 RSS 234,800 KiB、提取 429,712 字符；pypdf 提示复杂图形超过 5000 次 form XObject 调用，部分内容被跳过，因此增加警告保存与显示。原 15 秒 CPU 限制实测拒绝该文件，现调整为 30 秒 CPU / 40 秒墙钟。浏览器验收结果以 NOTES 为准。此前 A&A 出版社 PDF 请求 HTTP 403；arXiv PDF 可用不等于 arXiv 元数据 API 已恢复。
+
+JSON v4另包含私人图谱位置和相关性依据（graph_nodes），见 [私人图谱](private-graph.md)。

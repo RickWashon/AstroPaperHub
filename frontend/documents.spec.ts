@@ -89,7 +89,7 @@ with Session(engine) as s,s.begin():
     const event=page.waitForEvent('download');await page.getByRole('button',{name:'导出我的记录'}).click();
     const downloaded=await event;
     const exported=JSON.parse(readFileSync((await downloaded.path())!,'utf8'));
-    expect(exported.schema_version).toBe(3);
+    expect(exported.schema_version).toBe(4);
     expect(exported.documents).toHaveLength(2);
     const proof=exported.documents.find((d:{id:number})=>d.id===first.id);
     expect(proof.extraction_warnings).toEqual(first.extraction_warnings);

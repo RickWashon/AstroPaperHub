@@ -99,7 +99,7 @@ with Session(engine) as s,s.begin():
     await page.getByRole('button',{name:'我的文献',exact:true}).click();
     const download=page.waitForEvent('download');await page.getByRole('button',{name:'导出我的记录'}).click();
     const exported=JSON.parse(readFileSync((await (await download).path())!,'utf8'));
-    expect(exported.schema_version).toBe(3);expect(exported.claims[0].evidence).toHaveLength(2);
+    expect(exported.schema_version).toBe(4);expect(exported.claims[0].evidence).toHaveLength(2);
     expect(exported.claims[0].evidence[0].source.sha256).toBe(assets[0].sha256);
     await other.getByRole('button',{name:'我的主张',exact:true}).click();await expect(other.getByText('0 条私人主张')).toBeVisible();
     expect((await (await b.request.get('http://127.0.0.1:5173/api/me/library/export')).json()).claims).toEqual([]);

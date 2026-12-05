@@ -9,7 +9,7 @@
 3. 选择文件和页码，选中提取文字（可选），填写证据笔记，点击“保存原文证据”。不同论文重复此流程。
 4. 关闭阅读弹窗，进入“我的主张”，点击“新建主张”，填写并保存。右侧选择锚点，填写关系和理由后关联。
 5. 左侧查看已关联证据、修改判断或解除关系；“打开证据原文”直接打开对应 PDF 版本和物理页，并标出目标锚点。即使论文已移除收藏，既有证据仍可访问；再次上传需重新收藏。
-6. 在“我的文献”点击“导出我的记录”，JSON v3 同时包含阅读记录、所有私人文档/锚点、主张和证据关系。PDF 字节仍单独授权下载。
+6. 在“我的文献”点击“导出我的记录”，JSON v4 同时包含阅读记录、所有私人文档/锚点、主张和证据关系。PDF 字节仍单独授权下载。
 
 目前只支持关联已收录论文的文件；没有任意 PDF 自动识别入库、OCR、自动证据判断、全文问答或团组共享。
 
@@ -28,7 +28,7 @@ Claim 保存 owner、body、revision、created_at、updated_at；EvidenceRelatio
 - POST `/api/me/claims/{id}/evidence`：链接自己的 anchor_id，附关系、理由、revision。
 - PUT/DELETE `/api/me/claims/{id}/evidence/{relation_id}`：更新判断或解除关系，附 revision。
 - GET `/api/me/evidence-anchors?q=&limit=20&offset=0`：自己的锚点及文件/论文信息，可按论文标题筛选。
-- GET `/api/me/library/export`：schema_version=3，新增 claims（包含 evidence/source）。原有 documents 保留全部锚点。
+- GET `/api/me/library/export`：schema_version=4，新增 claims（包含 evidence/source）。原有 documents 保留全部锚点。
 
 ```bash
 .local/runtime/bin/pytest backend/tests/test_claims.py -q
@@ -37,3 +37,5 @@ PLAYWRIGHT_BROWSERS_PATH=../.local/browsers npx playwright test claims.spec.ts -
 ```
 
 测试用自编实际 PDF、真实数据库/存储和 HTTP，不伪造来源核验。浏览器使用临时身份在真实目录中的两篇论文上验证流程；测试文件不是该论文的已核实全文，结束清理临时身份和文件。实测结果见 NOTES.md。
+
+JSON v4另包含私人图谱位置和相关性依据（graph_nodes），见 [私人图谱](private-graph.md)。

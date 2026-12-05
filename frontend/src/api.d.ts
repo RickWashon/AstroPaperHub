@@ -285,6 +285,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/graphs/{center_work_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Graph */
+        get: operations["read_graph_api_me_graphs__center_work_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/graphs/{center_work_id}/nodes/{work_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Node */
+        put: operations["save_node_api_me_graphs__center_work_id__nodes__work_id__put"];
+        post?: never;
+        /** Reset Node */
+        delete: operations["reset_node_api_me_graphs__center_work_id__nodes__work_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -681,6 +716,86 @@ export interface components {
             /** Authority */
             authority: string | string[];
         };
+        /** GraphJudgment */
+        GraphJudgment: {
+            /**
+             * Relevance
+             * @enum {string}
+             */
+            relevance: "relevant" | "uncertain" | "not_relevant";
+            /** Reason */
+            reason: string;
+            basis: components["schemas"]["GraphJudgmentBasis"];
+        };
+        /** GraphJudgmentBasis */
+        GraphJudgmentBasis: {
+            /** Source Version Id */
+            source_version_id: number;
+            /** Target Version Id */
+            target_version_id: number;
+            /** Source Input Sha256 */
+            source_input_sha256: string;
+            /** Target Input Sha256 */
+            target_input_sha256: string;
+            /** Model Signature */
+            model_signature: string;
+        };
+        /** GraphNodeExport */
+        GraphNodeExport: {
+            /** Revision */
+            revision: number;
+            position: components["schemas"]["GraphPosition"] | null;
+            judgment: components["schemas"]["GraphJudgment"] | null;
+            /** Center Work Id */
+            center_work_id: number;
+            /** Work Id */
+            work_id: number;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Center Source Name */
+            center_source_name: string;
+            /** Center External Id */
+            center_external_id: string;
+            /** Source Name */
+            source_name: string;
+            /** External Id */
+            external_id: string;
+        };
+        /** GraphNodeInput */
+        GraphNodeInput: {
+            /** Revision */
+            revision: number;
+            position: components["schemas"]["GraphPosition"] | null;
+            judgment: components["schemas"]["GraphJudgment"] | null;
+        };
+        /** GraphNodeView */
+        GraphNodeView: {
+            /** Revision */
+            revision: number;
+            position: components["schemas"]["GraphPosition"] | null;
+            judgment: components["schemas"]["GraphJudgment"] | null;
+            /** Center Work Id */
+            center_work_id: number;
+            /** Work Id */
+            work_id: number;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Judgment Current */
+            judgment_current: boolean | null;
+        };
+        /** GraphPosition */
+        GraphPosition: {
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -739,10 +854,12 @@ export interface components {
         LibraryExport: {
             /**
              * Schema Version
-             * @default 3
+             * @default 4
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
+            /** Graph Nodes */
+            graph_nodes: components["schemas"]["GraphNodeExport"][];
             /** Claims */
             claims: components["schemas"]["ClaimDetail"][];
             /** Documents */
@@ -858,6 +975,11 @@ export interface components {
             limit: number;
             /** Offset */
             offset: number;
+        };
+        /** PersonalGraphPage */
+        PersonalGraphPage: {
+            /** Items */
+            items: components["schemas"]["GraphNodeView"][];
         };
         /** Ranking */
         Ranking: {
@@ -1887,6 +2009,107 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClaimDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_graph_api_me_graphs__center_work_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                center_work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonalGraphPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_node_api_me_graphs__center_work_id__nodes__work_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                center_work_id: number;
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GraphNodeInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphNodeView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_node_api_me_graphs__center_work_id__nodes__work_id__delete: {
+        parameters: {
+            query: {
+                revision: number;
+            };
+            header?: never;
+            path: {
+                center_work_id: number;
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphNodeView"];
                 };
             };
             /** @description Validation Error */

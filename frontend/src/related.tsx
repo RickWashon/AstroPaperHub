@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {components} from './api';
 import type {SelectedPaper} from './reading';
+import {PersonalGraphControls,usePersonalGraph} from './personalGraph';
 
 type RelatedPage=components['schemas']['RelatedPage'];
 type IndexedPaper=components['schemas']['IndexedPaper'];
@@ -25,6 +26,9 @@ export function Related({workId,canRead,onRead,onClose}:{workId:number;canRead:b
   const [error,setError]=useState('');
   const [active,setActive]=useState<number|null>(null);
   const current=trail[trail.length-1];
+  const personal=usePersonalGraph(current,canRead);
+  const drag=useRef<{id:number;x:number;y:number;moved:boolean}|null>(null);
+  const suppressClick=useRef(false);
   useEffect(()=>{dialog.current!.showModal();},[]);
   useEffect(()=>{
     const controller=new AbortController();setPage(null);setError('');setActive(null);
@@ -36,11 +40,19 @@ export function Related({workId,canRead,onRead,onClose}:{workId:number;canRead:b
       .catch((e:Error)=>{if(!controller.signal.aborted)setError(e.message);});
     return ()=>controller.abort();
   },[current]);
-  function locate(id:number){setActive(id);document.getElementById(`related-${id}`)!.scrollIntoView({block:'nearest'});}
-  return <dialog ref={dialog} className="related-dialog" aria-labelledby="related-title" onCancel={e=>{e.preventDefault();onClose();}}>
-    <div className="identity-row"><h2 id="related-title">论文语义关联 · 实验</h2><button onClick={onClose}>关闭关联</button></div>
+  function locate(id:number){if(canRead&&!personal.select(id))return;setActive(id);document.getElementById(`related-${id}`)!.scrollIntoView({block:'nearest'});}
+  function close(){if(personal.canLeave())onClose();}
+  function navigate(next:number[]){if(personal.canLeave())setTrail(next);}
+  function position(id:number,i:number){
+    const saved=personal.draft?.work_id===id?personal.draft.input.position:personal.nodes[id]?.position;
+    const angle=-Math.PI/2+i*2*Math.PI/page!.items.length;
+    return saved?{x:saved.x*400,y:saved.y*400}:{x:200+155*Math.cos(angle),y:200+155*Math.sin(angle)};
+  }
+  function move(id:number,x:number,y:number){personal.change(id,{position:{x:Math.min(.95,Math.max(.05,x/400)),y:Math.min(.95,Math.max(.05,y/400))}});}
+  return <dialog ref={dialog} className="related-dialog" aria-labelledby="related-title" onCancel={e=>{e.preventDefault();close();}}>
+    <div className="identity-row"><h2 id="related-title">论文语义关联 · 实验</h2><button onClick={close} disabled={personal.busy}>关闭关联</button></div>
     <p>连线表示公开标题摘要的算法语义相似，不是引文、支持或反驳关系，也不是论文重要性评价。</p>
-    {trail.length>1&&<button className="secondary" onClick={()=>setTrail(trail.slice(0,-1))}>返回上一篇</button>}
+    {trail.length>1&&<button className="secondary" disabled={personal.busy} onClick={()=>navigate(trail.slice(0,-1))}>返回上一篇</button>}
     {error&&<p role="alert" className="error">{error}</p>}
     {!page&&!error&&<p role="status">正在查找当前版本的语义近邻…</p>}
     {page&&<>
@@ -55,22 +67,33 @@ export function Related({workId,canRead,onRead,onClose}:{workId:number;canRead:b
         <section className="related-map" aria-label="局部关联图">
           <svg viewBox="0 0 400 400" role="group" aria-label="语义相似连线与论文节点">
             {page.items.map((paper,i)=>{
-              const angle=-Math.PI/2+i*2*Math.PI/page.items.length,x=200+155*Math.cos(angle),y=200+155*Math.sin(angle);
+              const {x,y}=position(paper.work_id,i);
               return <g key={paper.work_id}>
                 <line x1="200" y1="200" x2={x} y2={y}/>
                 <g role="button" tabIndex={0} aria-label={`定位关联论文 ${i+1}：${paper.title}`} aria-pressed={active===paper.work_id}
-                  onClick={()=>locate(paper.work_id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();locate(paper.work_id);}}}>
+                  onClick={()=>{if(suppressClick.current){suppressClick.current=false;return;}locate(paper.work_id);}}
+                  onPointerDown={e=>{if(e.button!==0||!canRead||!personal.ready||personal.busy||active!==paper.work_id)return;
+                    drag.current={id:paper.work_id,x:e.clientX,y:e.clientY,moved:false};e.currentTarget.setPointerCapture(e.pointerId);}}
+                  onPointerMove={e=>{const d=drag.current;if(!d||d.id!==paper.work_id)return;
+                    if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>3)d.moved=true;
+                    if(d.moved){const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.ownerSVGElement!.getScreenCTM()!.inverse());move(d.id,pt.x,pt.y);}}}
+                  onPointerUp={e=>{if(drag.current){suppressClick.current=drag.current.moved;drag.current=null;e.currentTarget.releasePointerCapture(e.pointerId);}}}
+                  onPointerCancel={()=>{drag.current=null;suppressClick.current=false;}}
+                  onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();locate(paper.work_id);}
+                    else if(canRead&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+                      e.preventDefault();if(personal.select(paper.work_id)){setActive(paper.work_id);move(paper.work_id,x+(e.key==='ArrowRight'?10:e.key==='ArrowLeft'?-10:0),y+(e.key==='ArrowDown'?10:e.key==='ArrowUp'?-10:0));}}}}>
                   <title>{paper.title}</title><circle cx={x} cy={y} r="19"/><text x={x} y={y} dy=".35em">{i+1}</text>
                 </g>
               </g>;
             })}
             <circle className="center" cx="200" cy="200" r="42"/><text x="200" y="200" dy=".35em">当前论文</text>
           </svg>
-          <p className="muted">虚线：算法语义相似。编号对应右侧近邻排序；圆形布局仅便于浏览，距离和位置不代表相似度或重要性。</p>
+          <p className="muted">虚线：算法语义相似。编号对应公共近邻排序；默认圆形或私人位置都不代表相似度或重要性。</p>
+          {canRead&&<PersonalGraphControls graph={personal} page={page}/>}
           <details><summary>模型与关联依据</summary><p>{page.model_name} · {page.input_policy} · {page.method}</p>
             <p className="digest">模型签名：{page.model_signature}</p>
             <p>两端均使用所列元数据记录的已存向量。共同英文词干可帮助核对内容，但不是模型因果解释。缺摘要只用标题；未校准相关阈值，近邻也可能不相关。</p>
-            <p>仅查询当前论文邻域，没有计算所有论文两两关系；该图不包含私人PDF、笔记或主张。</p>
+            <p>仅查询当前论文邻域，没有计算所有论文两两关系；公共关联不读取私人PDF、笔记或主张。</p>
           </details>
           {!canRead&&<p>关闭面板并登录后，可将关联论文保存到私人阅读记录。</p>}
         </section>
@@ -82,8 +105,9 @@ export function Related({workId,canRead,onRead,onClose}:{workId:number;canRead:b
             <p className="muted">共同英文词干：{paper.shared_terms.join(', ')||'无'} · {paper.embedding.input_scope==='title_only'?'仅有标题':'完整标题与摘要'}</p>
             <Basis paper={paper}/>
             <details><summary>关联论文摘要</summary><p className="abstract">{paper.abstract||'来源未提供摘要'}</p></details>
-            <div className="actions"><button className="secondary" onClick={()=>setTrail([...trail,paper.work_id])}>从这篇继续探索</button>
-              {canRead&&<button onClick={()=>onRead(paper)}>收藏 / 阅读笔记</button>}</div>
+            {personal.nodes[paper.work_id]?.judgment&&<p className="personal-relevance">我的判断：{{relevant:'相关',uncertain:'待核对',not_relevant:'对我的研究不相关'}[personal.nodes[paper.work_id].judgment!.relevance]}{personal.nodes[paper.work_id].judgment_current===false?'（依据已变化）':''}</p>}
+            <div className="actions"><button className="secondary" disabled={personal.busy} onClick={()=>navigate([...trail,paper.work_id])}>从这篇继续探索</button>
+              {canRead&&<><button className="secondary" disabled={!personal.ready||personal.busy} onClick={()=>locate(paper.work_id)}>调整我的相关性</button><button onClick={()=>onRead(paper)}>收藏 / 阅读笔记</button></>}</div>
           </article>)}
         </section>
       </div>

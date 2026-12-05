@@ -13,7 +13,7 @@
 | CitationRelation | 可核查来源的客观引文；source/target Work 与来源证据 |
 | SemanticRelation | 当前为即时算法邻域视图，未建持久表：两端版本/Embedding/输入hash、模型/参数/余弦/生成时间，不伪装引文 |
 | Embedding | 已建：公开版本、输入哈希、模型/修订/预处理/维度、标题摘要向量；私人全文块索引未建 |
-| Collection / PersonalPaperState | PersonalPaperState 已建；多 Collection、相关性/布局尚未实现 |
+| Collection / PersonalPaperState | PersonalPaperState 已建；多 Collection 尚未实现，图谱判断/布局由 PersonalGraphNode 独立保存 |
 | Annotation / Anchor | 已建：所有权继承 DocumentAsset；Anchor 绑定具体文件、页码/文本区间，Annotation 保存笔记；坐标后续实现 |
 | Claim / EvidenceRelation | 已建：私人主张与支持/反驳/相关判断；关系指向同一所有者的确切 Anchor |
 | Submission / Discussion | 提交权限与 WorkVersion；讨论范围明确为个人/团组/评阅 |
@@ -51,3 +51,7 @@ Claim 保存 owner、正文和聚合 revision；EvidenceRelation 唯一 (claim_i
 ## 0007 公开标题摘要索引
 
 Embedding 唯一 (work_version_id, model_signature)，保存输入 SHA256、模型清单/运行时/分窗策略、确切来源标题摘要、384维向量、窗口数与token数。HNSW 使用 cosine，GIN 对生成的英文 tsvector 建索引。源版本删除级联索引；旧模型或旧论文版本记录保留，但查询只使用当前模型签名、最新 WorkVersion 且来源字段仍一致的条目。写入分20篇提交，重跑跳过已完成输入；不建立全库两两距离矩阵，不读取私人表，不改变核验事实。
+
+## 0008 私人图谱节点
+
+PersonalGraphNode唯一用户+中心Work+目标Work，禁止自身，归一化x/y同时空或在0–1内，revision>0；外键用户/Work删除级联。judgment为边界类型校验的JSON，保存私人相关性/理由及两端版本/输入hash/模型签名，位置与判断均不改公共Embedding。移动时保留旧判断依据，修改判断需验证当前输入；读取时计算judgment_current。移除收藏不删除节点；恢复默认清空内容并递增修订保留空行，避免修订复用；JSON v4导出非空私人节点，含外部标识。详情见private-graph.md。

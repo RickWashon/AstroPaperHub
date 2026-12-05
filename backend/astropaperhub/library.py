@@ -12,6 +12,7 @@ from .auth import current_user, require_origin
 from .db import get_session
 from .documents import DocumentExport, export_documents
 from .claims import ClaimDetail, export_claims
+from .personal_graph import GraphNodeExport, export_graph_nodes
 from .models import PersonalPaperState, User, Work, WorkVersion, DataSource
 
 router = APIRouter(prefix='/api/me/library', tags=['private reading'])
@@ -85,7 +86,8 @@ def list_library(session: DB, user: Owner, reading_status: Status | None = None,
 
 
 class LibraryExport(BaseModel):
-    schema_version: Literal[3] = 3
+    schema_version: Literal[4] = 4
+    graph_nodes: list[GraphNodeExport]
     claims: list[ClaimDetail]
     documents: list[DocumentExport]
     exported_at: datetime
@@ -97,7 +99,7 @@ class LibraryExport(BaseModel):
 def export_library(session: DB, user: Owner, response: Response):
     response.headers['Content-Disposition'] = 'attachment; filename="astropaperhub-library.json"'
     rows = session.execute(library_query(user.id).order_by(PersonalPaperState.work_id))
-    return LibraryExport(claims=export_claims(session,user.id),documents=export_documents(session,user.id),exported_at=datetime.now(timezone.utc), handle=user.handle,
+    return LibraryExport(graph_nodes=export_graph_nodes(session,user.id),claims=export_claims(session,user.id),documents=export_documents(session,user.id),exported_at=datetime.now(timezone.utc), handle=user.handle,
         items=[as_item(row) for row in rows])
 
 

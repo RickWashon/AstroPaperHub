@@ -59,7 +59,7 @@ def test_cross_paper_provenance_revision_and_export(docs):
     assert a.get('/api/me/evidence-anchors?limit=1&offset=1').json()['items'][0]['id'] == anchor['id']
     assert a.get('/api/me/evidence-anchors?q=absent').json()['items'] == []
     exported = a.get('/api/me/library/export').json()
-    assert exported['schema_version'] == 3 and exported['claims'] == [claim]
+    assert exported['schema_version'] == 4 and exported['claims'] == [claim]
     assert b.get('/api/me/library/export').json()['claims'] == []
     assert session.scalar(select(func.count()).select_from(WorkVersion)) == original
     assert a.delete(path + '?revision=1', headers=ORIGIN).status_code == 409

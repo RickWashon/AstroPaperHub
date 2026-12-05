@@ -1290,6 +1290,188 @@
         }
       }
     },
+    "/api/me/graphs/{center_work_id}": {
+      "get": {
+        "tags": [
+          "private graph"
+        ],
+        "summary": "Read Graph",
+        "operationId": "read_graph_api_me_graphs__center_work_id__get",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "center_work_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Center Work Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalGraphPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/graphs/{center_work_id}/nodes/{work_id}": {
+      "put": {
+        "tags": [
+          "private graph"
+        ],
+        "summary": "Save Node",
+        "operationId": "save_node_api_me_graphs__center_work_id__nodes__work_id__put",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "center_work_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Center Work Id"
+            }
+          },
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Work Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphNodeInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphNodeView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "private graph"
+        ],
+        "summary": "Reset Node",
+        "operationId": "reset_node_api_me_graphs__center_work_id__nodes__work_id__delete",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "center_work_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Center Work Id"
+            }
+          },
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Work Id"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Revision"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphNodeView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "summary": "Health",
@@ -2445,6 +2627,272 @@
         ],
         "title": "FieldCheck"
       },
+      "GraphJudgment": {
+        "properties": {
+          "relevance": {
+            "type": "string",
+            "enum": [
+              "relevant",
+              "uncertain",
+              "not_relevant"
+            ],
+            "title": "Relevance"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Reason"
+          },
+          "basis": {
+            "$ref": "#/components/schemas/GraphJudgmentBasis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "relevance",
+          "reason",
+          "basis"
+        ],
+        "title": "GraphJudgment"
+      },
+      "GraphJudgmentBasis": {
+        "properties": {
+          "source_version_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Source Version Id"
+          },
+          "target_version_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Target Version Id"
+          },
+          "source_input_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Input Sha256"
+          },
+          "target_input_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Target Input Sha256"
+          },
+          "model_signature": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Model Signature"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_version_id",
+          "target_version_id",
+          "source_input_sha256",
+          "target_input_sha256",
+          "model_signature"
+        ],
+        "title": "GraphJudgmentBasis"
+      },
+      "GraphNodeExport": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphPosition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "judgment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphJudgment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "center_work_id": {
+            "type": "integer",
+            "title": "Center Work Id"
+          },
+          "work_id": {
+            "type": "integer",
+            "title": "Work Id"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "center_source_name": {
+            "type": "string",
+            "title": "Center Source Name"
+          },
+          "center_external_id": {
+            "type": "string",
+            "title": "Center External Id"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "external_id": {
+            "type": "string",
+            "title": "External Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision",
+          "position",
+          "judgment",
+          "center_work_id",
+          "work_id",
+          "updated_at",
+          "center_source_name",
+          "center_external_id",
+          "source_name",
+          "external_id"
+        ],
+        "title": "GraphNodeExport"
+      },
+      "GraphNodeInput": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphPosition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "judgment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphJudgment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision",
+          "position",
+          "judgment"
+        ],
+        "title": "GraphNodeInput"
+      },
+      "GraphNodeView": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphPosition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "judgment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphJudgment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "center_work_id": {
+            "type": "integer",
+            "title": "Center Work Id"
+          },
+          "work_id": {
+            "type": "integer",
+            "title": "Work Id"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "judgment_current": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Judgment Current"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision",
+          "position",
+          "judgment",
+          "center_work_id",
+          "work_id",
+          "updated_at",
+          "judgment_current"
+        ],
+        "title": "GraphNodeView"
+      },
+      "GraphPosition": {
+        "properties": {
+          "x": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "GraphPosition"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2607,9 +3055,16 @@
         "properties": {
           "schema_version": {
             "type": "integer",
-            "const": 3,
+            "const": 4,
             "title": "Schema Version",
-            "default": 3
+            "default": 4
+          },
+          "graph_nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNodeExport"
+            },
+            "type": "array",
+            "title": "Graph Nodes"
           },
           "claims": {
             "items": {
@@ -2644,6 +3099,7 @@
         },
         "type": "object",
         "required": [
+          "graph_nodes",
           "claims",
           "documents",
           "exported_at",
@@ -2937,6 +3393,22 @@
           "offset"
         ],
         "title": "PaperPage"
+      },
+      "PersonalGraphPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNodeView"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "PersonalGraphPage"
       },
       "Ranking": {
         "properties": {

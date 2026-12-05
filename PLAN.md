@@ -3,7 +3,7 @@
 ## 当前范围
 
 已验收：用户指定的 Astro Radar 126 条来源快照 → PostgreSQL → FastAPI → React 的导入展示切片。不是完整 Paper Loop，也不等同于原始来源已核实。独立核验：37 条期刊 DOI/标题/作者与 Crossref 匹配；89 条 arXiv 因官方 HTTP 403 受阻。
-已实现代码：核心来源/论文/版本表、独立核验历史表、Alembic 0001–0007 迁移、CLI 导入、只读查询、React 检索页面、契约生成和自动化测试。验收状态以 NOTES.md / TASKS.md 为准。
+已实现代码：核心来源/论文/版本表、独立核验历史表、Alembic 0001–0008 迁移、CLI 导入、只读查询、React 检索页面、契约生成和自动化测试。验收状态以 NOTES.md / TASKS.md 为准。
 已新增：ADS/OpenAlex/Semantic Scholar 统一查询与 Secrets 工作流；真实 Secret 创建/授权探测待完成，不参与现有入库。
 已新增：邀请身份、私人收藏/阅读状态/标签/论文级笔记、JSON 导出；双用户隔离已验收。已接入合法 PDF 私有导入、内容哈希版本、页码/文本锚点与证据导出；验收结果见 NOTES。已加入私人 Claim/Evidence、跨文献支持/反驳/相关判断与精确原文回跳。已接入本地完整标题摘要分窗编码、增量 pgvector 索引与实验语义/混合检索，保留字面检索默认；已加入论文语义邻域与桌面局部图；研究者检索质量验收、个性化推荐、完整引文/语义/方法图谱、协作、评阅仍未完成。
 
@@ -21,7 +21,7 @@ FastAPI 生成 docs/openapi.json；frontend/src/api.d.ts 自动生成，不手�
 
 新增 GET /api/search：英文语义/混合检索，q 必填、limit≤50、offset≤100；每路最多50候选，等权 RRF k=60。total 是候选数，不是全部相关论文数；返回索引覆盖、模型/输入策略、词项方法及逐项排名依据。缺当前索引返回503，过期版本/输入不用于检索；详情见 docs/public-retrieval.md。
 
-新增 GET /api/papers/{work_id}/related：中心及近邻的元数据版本、输入hash、模型依据与来源核验；同一SQL快照读取两端，排除自身和失效索引，最多20个目标，Web默认10。当前即时算法关联视图不持久化SemanticRelation，不生成全库两两矩阵。桌面SVG局部图可继续探索并进入私人阅读；个人相关性和布局仍待实现。
+新增 GET /api/papers/{work_id}/related：中心及近邻的元数据版本、输入hash、模型依据与来源核验；同一SQL快照读取两端，排除自身和失效索引，最多20个目标，Web默认10。当前即时算法关联视图不持久化SemanticRelation，不生成全库两两矩阵。桌面SVG局部图可继续探索并进入私人阅读；已加入独立私人相关性/布局及节点级修订，输入变化后需用户复核判断；JSON v4导出。
 
 ## 个人阅读与证据工作流
 
