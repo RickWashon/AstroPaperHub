@@ -4,6 +4,7 @@ import type { components } from './api';
 import './style.css';
 import { Claims } from './claims';
 import { Related } from './related';
+import { Citations } from './citations';
 import { Identity, PersonalLibrary, ReadingEditor, type SelectedPaper } from './reading';
 type PaperPage = components['schemas']['PaperPage'] | components['schemas']['SearchPage'];
 type SearchMode = 'literal'|'semantic'|'hybrid';
@@ -14,9 +15,10 @@ function App() {
   const [user, setUser] = useState<components['schemas']['UserView'] | null>();
   const [tab,setTab] = useState<'discovery'|'library'|'claims'>('discovery');
   const [selected,setSelected] = useState<SelectedPaper|null>(null);
+  const [citations,setCitations] = useState<number|null>(null);
   const [related,setRelated] = useState<number|null>(null);
   const [libraryRevision,setLibraryRevision] = useState(0);
-  useEffect(()=>{setSelected(null);setRelated(null);setTab('discovery');}, [user]);
+  useEffect(()=>{setSelected(null);setRelated(null);setCitations(null);setTab('discovery');}, [user]);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [mode,setMode] = useState<SearchMode>('literal');
@@ -47,7 +49,7 @@ function App() {
     <section className="intro"><p className="eyebrow">ASTRONOMY · ASTROPHYSICS</p><h1>从一篇论文，开始探索。</h1><p>发现论文、核对来源，积累自己的阅读记录与研究问题。</p></section>
     <Identity user={user} onChange={setUser}/>
     <nav className="tabs" aria-label="工作区"><button aria-pressed={tab==='discovery'} onClick={()=>setTab('discovery')}>发现论文</button><button aria-pressed={tab==='library'} disabled={!user} onClick={()=>setTab('library')}>我的文献</button><button aria-pressed={tab==='claims'} disabled={!user} onClick={()=>setTab('claims')}>我的主张</button></nav>
-    {tab==='claims' && user ? <Claims key={user.handle} onSource={setSelected}/> : tab==='library' && user ? <PersonalLibrary key={user.handle} revision={libraryRevision} onSelect={setSelected} onRelated={setRelated}/> : <>
+    {tab==='claims' && user ? <Claims key={user.handle} onSource={setSelected}/> : tab==='library' && user ? <PersonalLibrary key={user.handle} revision={libraryRevision} onSelect={setSelected} onRelated={setRelated} onCitations={setCitations}/> : <>
     <form onSubmit={search}>
       <label>标题与摘要<input value={query} onChange={e=>setQuery(e.target.value)} maxLength={200} placeholder="搜索星系、宇宙学或关键词" /></label>
       <label>研究领域<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">全部领域</option><option value="astro-ph.GA">星系天体物理 · GA</option><option value="astro-ph.CO">宇宙学 · CO</option><option value="journal">期刊论文</option></select></label>
@@ -82,11 +84,12 @@ function App() {
           {paper.verification.response_sha256 && <p className="digest">响应 SHA256：{paper.verification.response_sha256}</p>}
         </details>
         <a className="source" href={paper.source_url} target="_blank" rel="noreferrer">查看原文</a>{paper.metadata_source_url && <> · <a className="source" href={paper.metadata_source_url} target="_blank" rel="noreferrer">元数据来源</a></>}
-        <div className="actions"><button className="secondary" onClick={()=>setRelated(paper.work_id)}>查看语义关联</button>{user && <button onClick={()=>setSelected(paper)}>收藏 / 阅读笔记</button>}</div>
+        <div className="actions"><button className="secondary" onClick={()=>setRelated(paper.work_id)}>查看语义关联</button><button className="secondary" onClick={()=>setCitations(paper.work_id)}>查看引文关系</button>{user && <button onClick={()=>setSelected(paper)}>收藏 / 阅读笔记</button>}</div>
       </article>)}
       <nav aria-label="分页"><button disabled={page.offset===0} onClick={()=>setFilter({...filter, offset:Math.max(0, page.offset-20)})}>上一页</button><button disabled={page.offset+page.limit>=page.total} onClick={()=>setFilter({...filter, offset:page.offset+20})}>下一页</button></nav>
     </>}</div></>}
     {related!==null&&<Related key={related} workId={related} canRead={!!user} onRead={setSelected} onClose={()=>setRelated(null)}/>}
+    {citations!==null&&<Citations key={citations} workId={citations} canRead={!!user} onRead={setSelected} onClose={()=>setCitations(null)}/>}
     {selected && user && <ReadingEditor key={`${user.handle}-${selected.work_id}`} paper={selected} onClose={()=>setSelected(null)} onSaved={()=>setLibraryRevision(v=>v+1)}/>}
     <footer>Astro Radar 是本批次发现入口；来源核验状态独立记录 · 本地开发原型</footer>
   </main>;

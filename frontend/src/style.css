@@ -75,3 +75,7 @@ dialog:has(.documents) { width:min(1320px,calc(100% - 48px)); }
 .personal-relevance {color:#85d9cf}
 .related-map [role="button"] {touch-action:none}
 @media(max-width:900px){.related-workspace{grid-template-columns:1fr}.related-map{position:static;max-height:none}.related-dialog{width:calc(100% - 24px)}}
+
+.citation-map line {stroke-dasharray:none;stroke:#e7be71}
+.citation-map marker path {fill:#e7be71}
+.citation-fields {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}

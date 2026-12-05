@@ -285,6 +285,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/papers/{work_id}/citations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Citations */
+        get: operations["citations_api_papers__work_id__citations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/citation-snapshots/{check_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Citation Snapshot */
+        get: operations["citation_snapshot_api_citation_snapshots__check_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/versions/{version_id}/citation-snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Snapshot History */
+        get: operations["snapshot_history_api_versions__version_id__citation_snapshots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/me/graphs/{center_work_id}": {
         parameters: {
             query?: never;
@@ -480,6 +531,103 @@ export interface components {
             };
             /** Error */
             error: string | null;
+        };
+        /** CitationEntry */
+        CitationEntry: {
+            /**
+             * Relation Kind
+             * @default deposited_citation
+             * @constant
+             */
+            relation_kind: "deposited_citation";
+            /** Ordinal */
+            ordinal: number;
+            /** Target Doi */
+            target_doi: string | null;
+            /** Target Work Id */
+            target_work_id: number | null;
+            /** Identity Warning */
+            identity_warning: "self_reference" | null;
+            /** Reference */
+            reference: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            citing: components["schemas"]["CitationPaper"];
+            evidence: components["schemas"]["CitationEvidence"];
+        };
+        /** CitationEvidence */
+        CitationEvidence: {
+            /** Check Id */
+            check_id: number;
+            check: components["schemas"]["CheckView"];
+            /** List Present */
+            list_present: boolean;
+            /** Declared Count */
+            declared_count: number | null;
+            /** Entry Count */
+            entry_count: number;
+            /**
+             * Imported At
+             * Format: date-time
+             */
+            imported_at: string;
+        };
+        /** CitationHistoryPage */
+        CitationHistoryPage: {
+            evidence: components["schemas"]["CitationEvidence"];
+            /** Items */
+            items: components["schemas"]["CitationEntry"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /** CitationPage */
+        CitationPage: {
+            source: components["schemas"]["CitationPaper"];
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "outgoing" | "incoming";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "available" | "missing_list" | "not_collected" | "unavailable" | "differences" | "unsupported";
+            latest_check: components["schemas"]["CheckView"];
+            /** Covered Sources */
+            covered_sources: number;
+            /** Corpus Total */
+            corpus_total: number;
+            evidence: components["schemas"]["CitationEvidence"] | null;
+            /** Items */
+            items: components["schemas"]["CitationEntry"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /**
+             * Scope
+             * @default current_local_crossref_snapshots
+             * @constant
+             */
+            scope: "current_local_crossref_snapshots";
+        };
+        /** CitationPaper */
+        CitationPaper: {
+            /** Work Id */
+            work_id: number;
+            /** Work Version Id */
+            work_version_id: number;
+            /** Title */
+            title: string;
+            /** Doi */
+            doi: string | null;
         };
         /** ClaimDetail */
         ClaimDetail: {
@@ -850,6 +998,7 @@ export interface components {
              */
             token: string;
         };
+        JsonValue: unknown;
         /** LibraryExport */
         LibraryExport: {
             /**
@@ -2009,6 +2158,109 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClaimDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    citations_api_papers__work_id__citations_get: {
+        parameters: {
+            query?: {
+                direction?: "outgoing" | "incoming";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitationPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    citation_snapshot_api_citation_snapshots__check_id__get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                check_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitationHistoryPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    snapshot_history_api_versions__version_id__citation_snapshots_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                version_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitationEvidence"][];
                 };
             };
             /** @description Validation Error */

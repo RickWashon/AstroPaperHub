@@ -13,6 +13,7 @@ from .auth import router as auth_router
 from .library import router as library_router
 from .documents import router as documents_router
 from .claims import router as claims_router
+from .citations import router as citations_router
 from .personal_graph import router as personal_graph_router
 from .retrieval import Ranking, search_public, model_signature, related_public
 
@@ -21,6 +22,7 @@ app.include_router(auth_router)
 app.include_router(library_router)
 app.include_router(documents_router)
 app.include_router(claims_router)
+app.include_router(citations_router)
 app.include_router(personal_graph_router)
 
 

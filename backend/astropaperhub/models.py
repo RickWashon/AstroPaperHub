@@ -209,3 +209,22 @@ class PersonalGraphNode(Base):
     judgment: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     revision: Mapped[int]
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class CitationSnapshot(Base):
+    __tablename__ = 'citation_snapshots'
+    check_id: Mapped[int] = mapped_column(ForeignKey('metadata_checks.id', ondelete='CASCADE'), primary_key=True)
+    list_present: Mapped[bool]
+    declared_count: Mapped[int | None]
+    entry_count: Mapped[int]
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (CheckConstraint('entry_count >= 0 AND (declared_count IS NULL OR declared_count >= 0)', name='ck_citation_counts'),)
+
+
+class CitationRelation(Base):
+    __tablename__ = 'citation_relations'
+    check_id: Mapped[int] = mapped_column(ForeignKey('citation_snapshots.check_id', ondelete='CASCADE'), primary_key=True)
+    ordinal: Mapped[int] = mapped_column(primary_key=True)
+    target_doi: Mapped[str | None] = mapped_column(Text, index=True)
+    reference: Mapped[dict] = mapped_column(JSONB)
+    __table_args__ = (CheckConstraint('ordinal > 0', name='ck_citation_ordinal'),)

@@ -1290,6 +1290,213 @@
         }
       }
     },
+    "/api/papers/{work_id}/citations": {
+      "get": {
+        "summary": "Citations",
+        "operationId": "citations_api_papers__work_id__citations_get",
+        "parameters": [
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Work Id"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "outgoing",
+                "incoming"
+              ],
+              "type": "string",
+              "default": "outgoing",
+              "title": "Direction"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitationPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/citation-snapshots/{check_id}": {
+      "get": {
+        "summary": "Citation Snapshot",
+        "operationId": "citation_snapshot_api_citation_snapshots__check_id__get",
+        "parameters": [
+          {
+            "name": "check_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Check Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitationHistoryPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/versions/{version_id}/citation-snapshots": {
+      "get": {
+        "summary": "Snapshot History",
+        "operationId": "snapshot_history_api_versions__version_id__citation_snapshots_get",
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Version Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CitationEvidence"
+                  },
+                  "title": "Response Snapshot History Api Versions  Version Id  Citation Snapshots Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/me/graphs/{center_work_id}": {
       "get": {
         "tags": [
@@ -2027,6 +2234,281 @@
           "error"
         ],
         "title": "CheckView"
+      },
+      "CitationEntry": {
+        "properties": {
+          "relation_kind": {
+            "type": "string",
+            "const": "deposited_citation",
+            "title": "Relation Kind",
+            "default": "deposited_citation"
+          },
+          "ordinal": {
+            "type": "integer",
+            "title": "Ordinal"
+          },
+          "target_doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Doi"
+          },
+          "target_work_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Work Id"
+          },
+          "identity_warning": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "self_reference"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identity Warning"
+          },
+          "reference": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Reference"
+          },
+          "citing": {
+            "$ref": "#/components/schemas/CitationPaper"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/CitationEvidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ordinal",
+          "target_doi",
+          "target_work_id",
+          "identity_warning",
+          "reference",
+          "citing",
+          "evidence"
+        ],
+        "title": "CitationEntry"
+      },
+      "CitationEvidence": {
+        "properties": {
+          "check_id": {
+            "type": "integer",
+            "title": "Check Id"
+          },
+          "check": {
+            "$ref": "#/components/schemas/CheckView"
+          },
+          "list_present": {
+            "type": "boolean",
+            "title": "List Present"
+          },
+          "declared_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Declared Count"
+          },
+          "entry_count": {
+            "type": "integer",
+            "title": "Entry Count"
+          },
+          "imported_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Imported At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "check_id",
+          "check",
+          "list_present",
+          "declared_count",
+          "entry_count",
+          "imported_at"
+        ],
+        "title": "CitationEvidence"
+      },
+      "CitationHistoryPage": {
+        "properties": {
+          "evidence": {
+            "$ref": "#/components/schemas/CitationEvidence"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CitationEntry"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evidence",
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "CitationHistoryPage"
+      },
+      "CitationPage": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/CitationPaper"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "outgoing",
+              "incoming"
+            ],
+            "title": "Direction"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "missing_list",
+              "not_collected",
+              "unavailable",
+              "differences",
+              "unsupported"
+            ],
+            "title": "Status"
+          },
+          "latest_check": {
+            "$ref": "#/components/schemas/CheckView"
+          },
+          "covered_sources": {
+            "type": "integer",
+            "title": "Covered Sources"
+          },
+          "corpus_total": {
+            "type": "integer",
+            "title": "Corpus Total"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CitationEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CitationEntry"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "scope": {
+            "type": "string",
+            "const": "current_local_crossref_snapshots",
+            "title": "Scope",
+            "default": "current_local_crossref_snapshots"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "direction",
+          "status",
+          "latest_check",
+          "covered_sources",
+          "corpus_total",
+          "evidence",
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "CitationPage"
+      },
+      "CitationPaper": {
+        "properties": {
+          "work_id": {
+            "type": "integer",
+            "title": "Work Id"
+          },
+          "work_version_id": {
+            "type": "integer",
+            "title": "Work Version Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "work_id",
+          "work_version_id",
+          "title",
+          "doi"
+        ],
+        "title": "CitationPaper"
       },
       "ClaimDetail": {
         "properties": {
@@ -3051,6 +3533,7 @@
         ],
         "title": "InvitationLogin"
       },
+      "JsonValue": {},
       "LibraryExport": {
         "properties": {
           "schema_version": {
